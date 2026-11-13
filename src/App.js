@@ -88,7 +88,7 @@ const mmssToSeconds = (mmss) => {
 };
 
 // ============================================================================
-// === 🦉 HEADER TECH INNOVEO (TRANSPARENCE MAXIMISÉE) ===
+// === 🔪 HEADER TECH VENDREDI 13 (TRANSPARENCE MAXIMISÉE) ===
 // ============================================================================
 function TechHeader({ isConnected }) {
   const [time, setTime] = useState(new Date());
@@ -107,7 +107,7 @@ function TechHeader({ isConnected }) {
   const seconds = time.getSeconds().toString().padStart(2, '0');
   const dateStr = time.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
-  const TechElement = ({ color = '#00D4FF' }) => (
+  const TechElement = ({ color = '#FF0000' }) => (
     <Box sx={{ 
       display: 'flex', 
       flexDirection: 'column', 
@@ -126,7 +126,7 @@ function TechHeader({ isConnected }) {
       <Box sx={{ 
         width: '14px', 
         height: '14px', 
-        background: `radial-gradient(circle, ${color} 0%, #006699 100%)`,
+        background: `radial-gradient(circle, ${color} 0%, #4a0000 100%)`,
         borderRadius: '50%',
         border: `2px solid ${color}`,
         boxShadow: `0 0 20px ${color}, inset 0 0 10px rgba(255,255,255,0.3)`,
@@ -154,12 +154,12 @@ function TechHeader({ isConnected }) {
       <TechElement color={color} />
       <Box sx={{ 
         mx: 1.5, px: 2.5, py: 1.5, 
-        background: 'rgba(0, 15, 25, 0.25)', // ✅ Plus transparent
+        background: 'rgba(20, 0, 0, 0.4)', 
         borderRadius: '16px', 
-        border: `1.5px solid ${color}60`, // ✅ Bordure plus subtile
+        border: `1.5px solid ${color}60`, 
         boxShadow: `0 0 25px ${color}40, inset 0 0 20px ${color}15`, 
         minWidth: '90px', textAlign: 'center', position: 'relative', overflow: 'hidden',
-        backdropFilter: 'blur(12px)' // ✅ Blur légèrement réduit pour plus de clarté du fond
+        backdropFilter: 'blur(8px)' 
       }}>
         <Box sx={{ 
           position: 'absolute', top: 0, left: 0, right: 0, height: '50%', 
@@ -191,22 +191,21 @@ function TechHeader({ isConnected }) {
   return (
     <Box sx={{
       position: 'relative',
-      // ✅ TRANSPARENCE ACCRUE (0.40→0.25, 0.30→0.20, 0.25→0.15)
-      background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.25) 0%, rgba(0, 30, 50, 0.20) 30%, rgba(0, 50, 80, 0.15) 70%, rgba(0, 20, 30, 0.25) 100%)',
-      backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
+      background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.4) 0%, rgba(40, 0, 0, 0.3) 30%, rgba(60, 0, 0, 0.2) 70%, rgba(20, 0, 0, 0.4) 100%)',
+      backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
       padding: { xs: '1.5rem 1rem', md: '2rem 2rem' }, borderRadius: '24px',
-      border: '1px solid rgba(0, 212, 255, 0.3)', borderTop: '2px solid #FFD700', borderBottom: '2px solid #00D4FF',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(0, 212, 255, 0.05)',
+      border: '1px solid rgba(255, 0, 0, 0.3)', borderTop: '2px solid #FF7518', borderBottom: '2px solid #FF0000',
+      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 0, 0, 0.1)',
       overflow: 'hidden', mb: 3,
     }}>
-      <Box sx={{ position: 'absolute', top: 8, left: 8, fontSize: '1.5rem', opacity: 0.4, animation: 'circuit-pulse 4s ease-in-out infinite' }}>📡</Box>
-      <Box sx={{ position: 'absolute', top: 8, right: 8, fontSize: '1.5rem', opacity: 0.4, animation: 'circuit-pulse 4s ease-in-out infinite 2s' }}>🛰️</Box>
-      <Box sx={{ position: 'absolute', bottom: 8, left: 8, fontSize: '1.2rem', opacity: 0.3 }}>🔌</Box>
-      <Box sx={{ position: 'absolute', bottom: 8, right: 8, fontSize: '1.2rem', opacity: 0.3 }}>⚡</Box>
+      <Box sx={{ position: 'absolute', top: 8, left: 8, fontSize: '1.5rem', opacity: 0.5, animation: 'circuit-pulse 4s ease-in-out infinite' }}>🕸️</Box>
+      <Box sx={{ position: 'absolute', top: 8, right: 8, fontSize: '1.5rem', opacity: 0.5, animation: 'circuit-pulse 4s ease-in-out infinite 2s' }}>🔪</Box>
+      <Box sx={{ position: 'absolute', bottom: 8, left: 8, fontSize: '1.2rem', opacity: 0.4 }}>🕯️</Box>
+      <Box sx={{ position: 'absolute', bottom: 8, right: 8, fontSize: '1.2rem', opacity: 0.4 }}>🔪</Box>
       
       <Box sx={{ 
         position: 'absolute', top: '50%', left: '5%', right: '5%', height: '1px', 
-        background: 'linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), rgba(245, 197, 24, 0.2), transparent)', 
+        background: 'linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.3), rgba(255, 117, 24, 0.3), transparent)', 
         transform: 'translateY(-50%)' 
       }} />
       
@@ -216,10 +215,10 @@ function TechHeader({ isConnected }) {
         return (
           <Box key={i} sx={{ 
             position: 'absolute', width: `${3 + Math.random() * 4}px`, height: `${3 + Math.random() * 4}px`,
-            background: `radial-gradient(circle, ${['#FFD700', '#00D4FF', '#00BFFF', '#F5C518'][i % 4]}, transparent)`,
+            background: `radial-gradient(circle, ${['#FF7518', '#FF0000', '#4B0082', '#8B0000'][i % 4]}, transparent)`,
             borderRadius: '50%', bottom: '10%', left: `${10 + (i * 12)}%`, opacity: 0,
             animation: `data-sparkle ${duration}s ease-out ${delay}s infinite`,
-            boxShadow: `0 0 10px ${['#FFD700', '#00D4FF', '#00BFFF'][i % 3]}`,
+            boxShadow: `0 0 10px ${['#FF7518', '#FF0000', '#4B0082'][i % 3]}`,
           }} />
         );
       })}
@@ -227,35 +226,35 @@ function TechHeader({ isConnected }) {
       <Box sx={{ position: 'relative', zIndex: 2 }}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', justifyContent: 'space-between', mb: 2, gap: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <Box sx={{ fontSize: '2.5rem', animation: 'owl-glow 2s ease-in-out infinite', filter: 'drop-shadow(0 0 15px rgba(0, 212, 255, 0.8))' }}>🦉</Box>
+            <Box sx={{ fontSize: '2.5rem', animation: 'owl-glow 2s ease-in-out infinite', filter: 'drop-shadow(0 0 15px rgba(255, 117, 24, 0.8))' }}>🔪</Box>
             <Box>
               <Typography sx={{ 
-                fontFamily: '"Orbitron", sans-serif', fontSize: { xs: '2rem', md: '2.5rem' }, fontWeight: 900, 
-                background: 'linear-gradient(135deg, #FFD700 0%, #00D4FF 50%, #00BFFF 100%)', 
+                fontFamily: '"Orbitron", sans-serif', fontSize: { xs: '1.8rem', md: '2.5rem' }, fontWeight: 900, 
+                background: 'linear-gradient(135deg, #FF7518 0%, #FF0000 50%, #4B0082 100%)', 
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', 
-                letterSpacing: '0.08em', textShadow: '0 0 30px rgba(0, 212, 255, 0.5)', lineHeight: 1 
+                letterSpacing: '0.08em', textShadow: '0 0 30px rgba(255, 0, 0, 0.5)', lineHeight: 1 
               }}>
-                INNOVEO
+                CHANCE OU MALCHANCE ?
               </Typography>
               <Typography sx={{ 
-                fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1.4rem', md: '1.8rem' }, color: '#00D4FF', 
-                letterSpacing: '1px', fontWeight: 600, textShadow: '0 0 10px rgba(0, 212, 255, 0.6)', 
+                fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1.2rem', md: '1.6rem' }, color: '#FF7518', 
+                letterSpacing: '1px', fontWeight: 600, textShadow: '0 0 10px rgba(255, 117, 24, 0.6)', 
                 display: 'flex', alignItems: 'center', gap: 0.5 
               }}>
-                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>◈</span> 
-                L'intelligence au service de vos données... 
-                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>◈</span>
+                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>🕸️</span> 
+                Transformons les présages en opportunités et les superstitions en solutions..... 
+                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>🕸️</span>
               </Typography>
             </Box>
           </Box>
 
           <Box sx={{ 
-            px: 3, py: 1.5, background: 'rgba(0, 0, 0, 0.20)', borderRadius: '16px', 
-            border: '1px solid rgba(0, 212, 255, 0.3)', boxShadow: '0 0 20px rgba(0, 212, 255, 0.15)' 
+            px: 3, py: 1.5, background: 'rgba(0, 0, 0, 0.4)', borderRadius: '16px', 
+            border: '1px solid rgba(255, 0, 0, 0.3)', boxShadow: '0 0 20px rgba(255, 0, 0, 0.15)' 
           }}>
             <Typography sx={{ 
-              fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1rem', md: '1.3rem' }, color: '#00D4FF', 
-              fontWeight: 700, textTransform: 'capitalize', letterSpacing: '1.5px', textShadow: '0 0 12px rgba(0, 212, 255, 0.8)' 
+              fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1rem', md: '1.3rem' }, color: '#FF0000', 
+              fontWeight: 700, textTransform: 'capitalize', letterSpacing: '1.5px', textShadow: '0 0 12px rgba(255, 0, 0, 0.8)' 
             }}>
                📅 {dateStr}
             </Typography>
@@ -263,33 +262,33 @@ function TechHeader({ isConnected }) {
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2, gap: 1 }}>
-          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4))' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>⚡</Typography>
-          <Box sx={{ width: '8px', height: '8px', background: '#FFD700', borderRadius: '50%', boxShadow: '0 0 10px #FFD700' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>📡</Typography>
-          <Box sx={{ width: '8px', height: '8px', background: '#00D4FF', borderRadius: '50%', boxShadow: '0 0 10px #00D4FF' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>⚡</Typography>
-          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(0, 212, 255, 0.4), transparent)' }} />
+          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.4))' }} />
+          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>🕯️</Typography>
+          <Box sx={{ width: '8px', height: '8px', background: '#FF7518', borderRadius: '50%', boxShadow: '0 0 10px #FF7518' }} />
+          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>🔪</Typography>
+          <Box sx={{ width: '8px', height: '8px', background: '#FF0000', borderRadius: '50%', boxShadow: '0 0 10px #FF0000' }} />
+          <Typography sx={{ fontSize: '1rem', opacity: 0.6 }}>🕯️</Typography>
+          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(255, 0, 0, 0.4), transparent)' }} />
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: { xs: 1, md: 2 }, py: 1 }}>
-          <TimeDigit value={hours} label="Heures" color="#FFD700" pulseValue={energyPulse.h} />
+          <TimeDigit value={hours} label="Heures" color="#FF7518" pulseValue={energyPulse.h} />
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mx: 1 }}>
-            <Box sx={{ width: '12px', height: '12px', background: '#00D4FF', borderRadius: '50%', boxShadow: '0 0 15px #00D4FF, 0 0 30px #00D4FF', animation: 'separator-pulse 1s ease-in-out infinite' }} />
-            <Box sx={{ width: '12px', height: '12px', background: '#00D4FF', borderRadius: '50%', boxShadow: '0 0 15px #00D4FF, 0 0 30px #00D4FF', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
+            <Box sx={{ width: '12px', height: '12px', background: '#FF0000', borderRadius: '50%', boxShadow: '0 0 15px #FF0000, 0 0 30px #FF0000', animation: 'separator-pulse 1s ease-in-out infinite' }} />
+            <Box sx={{ width: '12px', height: '12px', background: '#FF0000', borderRadius: '50%', boxShadow: '0 0 15px #FF0000, 0 0 30px #FF0000', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
           </Box>
-          <TimeDigit value={minutes} label="Minutes" color="#00D4FF" pulseValue={energyPulse.m} />
+          <TimeDigit value={minutes} label="Minutes" color="#FF0000" pulseValue={energyPulse.m} />
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mx: 1 }}>
-            <Box sx={{ width: '12px', height: '12px', background: '#00BFFF', borderRadius: '50%', boxShadow: '0 0 15px #00BFFF, 0 0 30px #00BFFF', animation: 'separator-pulse 1s ease-in-out infinite' }} />
-            <Box sx={{ width: '12px', height: '12px', background: '#00BFFF', borderRadius: '50%', boxShadow: '0 0 15px #00BFFF, 0 0 30px #00BFFF', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
+            <Box sx={{ width: '12px', height: '12px', background: '#4B0082', borderRadius: '50%', boxShadow: '0 0 15px #4B0082, 0 0 30px #4B0082', animation: 'separator-pulse 1s ease-in-out infinite' }} />
+            <Box sx={{ width: '12px', height: '12px', background: '#4B0082', borderRadius: '50%', boxShadow: '0 0 15px #4B0082, 0 0 30px #4B0082', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
           </Box>
-          <TimeDigit value={seconds} label="Secondes" color="#00BFFF" pulseValue={energyPulse.s} />
+          <TimeDigit value={seconds} label="Secondes" color="#4B0082" pulseValue={energyPulse.s} />
         </Box>
       </Box>
 
       <style>{`
         @keyframes antenna-pulse { 0%, 100% { opacity: 0.6; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.1); } }
-        @keyframes owl-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(0, 212, 255, 1)); transform: scale(1.05); } }
+        @keyframes owl-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 117, 24, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(255, 117, 24, 1)); transform: scale(1.05); } }
         @keyframes tech-twinkle { 0%, 100% { opacity: 0.5; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
         @keyframes separator-pulse { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
         @keyframes data-sparkle { 0% { transform: translateY(0) scale(0); opacity: 0; } 20% { opacity: 1; transform: translateY(-20px) scale(1); } 100% { transform: translateY(-100px) scale(0); opacity: 0; } }
@@ -299,11 +298,11 @@ function TechHeader({ isConnected }) {
   );
 }
 
-// 📊 Flux de Données Tech
+// 🔪 Flux de Données Tech (Thème Vendredi 13)
 function DataStream({ delay = 0, top = '10%' }) {
   return (
-    <Box sx={{ position: 'fixed', top: top, left: '-100px', fontFamily: 'Orbitron, monospace', fontSize: '0.8rem', color: '#00D4FF', opacity: 0.3, pointerEvents: 'none', zIndex: 5, animation: `data-flow 20s linear ${delay}s infinite`, textShadow: '0 0 10px rgba(0, 212, 255, 0.5)' }}>
-      01001000 1101001
+    <Box sx={{ position: 'fixed', top: top, left: '-100px', fontFamily: 'Orbitron, monospace', fontSize: '0.8rem', color: '#FF0000', opacity: 0.4, pointerEvents: 'none', zIndex: 5, animation: `data-flow 20s linear ${delay}s infinite`, textShadow: '0 0 10px rgba(255, 0, 0, 0.5)' }}>
+      13 13 1011010 0011001
       <style>{`@keyframes data-flow { 0% { left: -100px; transform: translateY(0); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { left: calc(100vw + 100px); transform: translateY(-20px); opacity: 0; } }`}</style>
     </Box>
   );
@@ -591,9 +590,8 @@ const App = () => {
     <>
       <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       
-      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundImage: `url('${process.env.PUBLIC_URL}/images/innoveo-bg.png')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed', zIndex: 0 }} />
-      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(180deg, transparent 0%, rgba(0, 212, 255, 0.05) 50%, transparent 100%)', pointerEvents: 'none', zIndex: 1, animation: 'tech-pulse 15s ease-in-out infinite' }} />
-      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.2) 100%)', pointerEvents: 'none', zIndex: 2 }} />
+      {/* 🔪 ARRIÈRE-PLAN PUR (Sans aucun calque de flou ou d'effet par-dessus, comme demandé) */}
+      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundImage: `url('${process.env.PUBLIC_URL}/images/vendredi13-bg.png')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed', zIndex: 0 }} />
       
       <DataStream delay={0} top="15%" />
       <DataStream delay={7} top="35%" />
@@ -601,7 +599,7 @@ const App = () => {
       
       <Box id="particles-container">
         {[...Array(60)].map((_, i) => {
-          const colors = ['particle-cyan', 'particle-yellow', 'particle-blue'];
+          const colors = ['particle-red', 'particle-orange', 'particle-purple'];
           const randomColor = colors[Math.floor(Math.random() * colors.length)];
           const duration = 8 + Math.random() * 12;
           const delay = Math.random() * 10;
@@ -639,84 +637,84 @@ const App = () => {
           <TechHeader isConnected={isConnected} />
           
           {!isConnected && (
-            <Box sx={{ mb: 3, p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: '16px', border: '2px solid rgba(255, 69, 0, 0.6)', background: 'rgba(255, 69, 0, 0.10)', backdropFilter: 'blur(12px)', animation: 'alert-pulse 2s infinite' }}>
-              <Typography sx={{ color: '#ffffff', fontWeight: 700, fontFamily: '"Orbitron", sans-serif', letterSpacing: '1px', textShadow: '0 0 10px rgba(255, 69, 0, 0.8)' }}>⚠️ CONNEXION WEBSOCKET PERDUE</Typography>
-              <Button size="small" variant="outlined" onClick={reconnect} sx={{ background: 'linear-gradient(135deg, rgba(0, 212, 255, 0.8), rgba(245, 197, 24, 0.6))', color: '#ffffff', border: '1.5px solid rgba(0, 212, 255, 0.6)', '&:hover': { background: 'linear-gradient(135deg, rgba(0, 191, 255, 0.9), rgba(255, 215, 0, 0.7))' } }}>🔄 Reconnecter</Button>
+            <Box sx={{ mb: 3, p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: '16px', border: '2px solid rgba(255, 0, 0, 0.6)', background: 'rgba(40, 0, 0, 0.4)', backdropFilter: 'blur(12px)', animation: 'alert-pulse 2s infinite' }}>
+              <Typography sx={{ color: '#ffffff', fontWeight: 700, fontFamily: '"Orbitron", sans-serif', letterSpacing: '1px', textShadow: '0 0 10px rgba(255, 0, 0, 0.8)' }}>⚠️ CONNEXION WEBSOCKET PERDUE</Typography>
+              <Button size="small" variant="outlined" onClick={reconnect} sx={{ background: 'linear-gradient(135deg, rgba(139, 0, 0, 0.8), rgba(255, 117, 24, 0.6))', color: '#ffffff', border: '1.5px solid rgba(255, 0, 0, 0.6)', '&:hover': { background: 'linear-gradient(135deg, rgba(180, 0, 0, 0.9), rgba(255, 140, 0, 0.7))' } }}>🔄 Reconnecter</Button>
             </Box>
           )}
 
-          {/* ✅ KPI DU HAUT : TRANSPARENCE MAXIMISÉE (0.35→0.15 / 0.25→0.10) */}
+          {/* ✅ KPI DU HAUT : Thème Vendredi 13 */}
           <Grid container spacing={2.5} sx={{ mt: 0.5 }}>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.15), rgba(0, 30, 50, 0.10))', 
-                backdropFilter: 'blur(16px)', 
+                background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.35), rgba(40, 0, 0, 0.25))', 
+                backdropFilter: 'blur(12px)', 
                 borderRadius: '20px', p: 2, 
-                border: '1px solid rgba(0, 212, 255, 0.35)', 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                border: '1px solid rgba(255, 117, 24, 0.4)', 
+                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
                 minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
               }}>
-                <Typography sx={{ fontSize: '0.75rem', color: '#00D4FF', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>👥 Total Techs</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(0, 212, 255, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalAgents}</Typography>
+                <Typography sx={{ fontSize: '0.75rem', color: '#FF7518', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>👥 Total Techs</Typography>
+                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(255, 117, 24, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalAgents}</Typography>
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.15), rgba(0, 30, 50, 0.10))', 
-                backdropFilter: 'blur(16px)', 
+                background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.35), rgba(40, 0, 0, 0.25))', 
+                backdropFilter: 'blur(12px)', 
                 borderRadius: '20px', p: 2, 
-                border: '1px solid rgba(255, 215, 0, 0.35)', 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                border: '1px solid rgba(255, 0, 0, 0.4)', 
+                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
                 minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
               }}>
-                <Typography sx={{ fontSize: '0.75rem', color: '#FFD700', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📞 Number of Calls</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalCallsThisWeek}</Typography>
+                <Typography sx={{ fontSize: '0.75rem', color: '#FF0000', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📞 Number of Calls</Typography>
+                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(255, 0, 0, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalCallsThisWeek}</Typography>
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.15), rgba(0, 30, 50, 0.10))', 
-                backdropFilter: 'blur(16px)', 
+                background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.35), rgba(40, 0, 0, 0.25))', 
+                backdropFilter: 'blur(12px)', 
                 borderRadius: '20px', p: 2, 
-                border: `1px solid ${isInboundAHTCritical ? 'rgba(255, 69, 0, 0.4)' : 'rgba(0, 255, 100, 0.4)'}`, 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                border: `1px solid ${isInboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(57, 255, 20, 0.4)'}`, 
+                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
                 minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
               }}>
-                <Typography sx={{ fontSize: '0.75rem', color: isInboundAHTCritical ? '#ff4500' : '#00ff64', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>⏱️ Avg Inbound AHT</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isInboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(0, 255, 100, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgInboundAHT}</Typography>
+                <Typography sx={{ fontSize: '0.75rem', color: isInboundAHTCritical ? '#ff4500' : '#39FF14', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>⏱️ Avg Inbound AHT</Typography>
+                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isInboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(57, 255, 20, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgInboundAHT}</Typography>
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.15), rgba(0, 30, 50, 0.10))', 
-                backdropFilter: 'blur(16px)', 
+                background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.35), rgba(40, 0, 0, 0.25))', 
+                backdropFilter: 'blur(12px)', 
                 borderRadius: '20px', p: 2, 
-                border: `1px solid ${isOutboundAHTCritical ? 'rgba(255, 69, 0, 0.4)' : 'rgba(0, 255, 100, 0.4)'}`, 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                border: `1px solid ${isOutboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(57, 255, 20, 0.4)'}`, 
+                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
                 minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
               }}>
-                <Typography sx={{ fontSize: '0.75rem', color: isOutboundAHTCritical ? '#ff4500' : '#00ff64', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📤 Avg Outbound AHT</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isOutboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(0, 255, 100, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgOutboundAHT}</Typography>
+                <Typography sx={{ fontSize: '0.75rem', color: isOutboundAHTCritical ? '#ff4500' : '#39FF14', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📤 Avg Outbound AHT</Typography>
+                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isOutboundAHTCritical ? 'rgba(255, 69, 0, 0.6)' : 'rgba(57, 255, 20, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgOutboundAHT}</Typography>
               </Box>
             </Grid>
           </Grid>
 
-          {/* ✅ KPI DU BAS : TRANSPARENCE MAXIMISÉE */}
+          {/* ✅ KPI DU BAS : Thème Vendredi 13 */}
           <Grid container spacing={2.5} sx={{ mt: 2 }}>
             {[
-              { title: "Answered Calls", value: kpi.totalAnsweredCalls, icon: "✅", color: "#00ff64" },
+              { title: "Answered Calls", value: kpi.totalAnsweredCalls, icon: "✅", color: "#39FF14" },
               { title: "Missed Calls", value: kpi.missedCallsTotal, icon: "❌", color: "#ff4500" },
-              { title: "Total Inbound", value: kpi.totalInboundCalls, icon: "📥", color: "#00D4FF" },
-              { title: "Total Outbound", value: kpi.totalOutboundCalls, icon: "📤", color: "#FFD700" },
-              { title: "Abandon Rate", value: kpi.abandonRate, icon: "📉", color: isAbandonRateCritical ? "#ff4500" : "#00ff64" },
+              { title: "Total Inbound", value: kpi.totalInboundCalls, icon: "📥", color: "#FF0000" },
+              { title: "Total Outbound", value: kpi.totalOutboundCalls, icon: "📤", color: "#FF7518" },
+              { title: "Abandon Rate", value: kpi.abandonRate, icon: "📉", color: isAbandonRateCritical ? "#ff4500" : "#39FF14" },
             ].map((item, i) => (
               <Grid size={{ xs: 12, sm: 6, md: 2.4 }} key={i}>
                 <Box sx={{ 
-                  background: 'linear-gradient(135deg, rgba(0, 20, 30, 0.15), rgba(0, 30, 50, 0.10))', 
-                  backdropFilter: 'blur(16px)', 
+                  background: 'linear-gradient(135deg, rgba(20, 0, 0, 0.35), rgba(40, 0, 0, 0.25))', 
+                  backdropFilter: 'blur(12px)', 
                   borderRadius: '20px', p: 2, 
-                  border: `1px solid ${item.color}50`, 
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.4)', 
+                  border: `1px solid ${item.color}60`, 
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.6)', 
                   textAlign: 'center', minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'
                 }}>
                   <Typography sx={{ fontSize: '1.5rem', mb: 0.5 }}>{item.icon}</Typography>
@@ -746,7 +744,7 @@ const App = () => {
                   <SLABarchart slaData={slaDataForChart} wsConnected={isConnected} />
                   {!audioUnlocked && (
                     <Box sx={{ position: 'absolute', bottom: 24, right: 24, zIndex: 20 }}>
-                      <Button variant="contained" onClick={unlockAudio} sx={{ background: 'linear-gradient(135deg, rgba(0, 212, 255, 0.8), rgba(245, 197, 24, 0.6))', color: '#ffffff', fontWeight: 700, borderRadius: '12px', border: '1.5px solid rgba(0, 212, 255, 0.6)', boxShadow: '0 4px 20px rgba(0, 212, 255, 0.4)', '&:hover': { transform: 'translateY(-3px) scale(1.05)' } }}>⚡ Activer les Alertes Sonores</Button>
+                      <Button variant="contained" onClick={unlockAudio} sx={{ background: 'linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(255, 117, 24, 0.8))', color: '#ffffff', fontWeight: 700, borderRadius: '12px', border: '1.5px solid rgba(255, 0, 0, 0.6)', boxShadow: '0 4px 20px rgba(255, 0, 0, 0.4)', '&:hover': { transform: 'translateY(-3px) scale(1.05)' } }}>🔪 Activer les Alertes Sonores</Button>
                     </Box>
                   )}
                 </Box>
@@ -761,12 +759,14 @@ const App = () => {
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         .dashboard-scroll { scrollbar-width: none; -ms-overflow-style: none; }
         .dashboard-scroll::-webkit-scrollbar { display: none; }
-        @keyframes tech-pulse { 0%, 100% { transform: translateY(0); opacity: 0.3; } 50% { transform: translateY(-30px); opacity: 0.6; } }
         .innoveo-particle { pointer-events: none; z-index: 3; }
-        @keyframes alert-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.5); } 50% { box-shadow: 0 0 0 15px rgba(255, 69, 0, 0); } }
-        .particle-cyan { background: radial-gradient(circle at 30% 30%, #00ffff, #00D4FF); box-shadow: 0 0 15px #00D4FF, 0 0 30px #00BFFF; }
-        .particle-yellow { background: radial-gradient(circle at 30% 30%, #FFD700, #F5C518); box-shadow: 0 0 15px #F5C518, 0 0 30px #FFD700; }
-        .particle-blue { background: radial-gradient(circle at 30% 30%, #0099FF, #0066CC); box-shadow: 0 0 15px #0099FF, 0 0 30px #0066CC; }
+        @keyframes alert-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.5); } 50% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); } }
+        
+        /* Particules Vendredi 13 */
+        .particle-red { background: radial-gradient(circle at 30% 30%, #FF0000, #8B0000); box-shadow: 0 0 15px #FF0000, 0 0 30px #8B0000; }
+        .particle-orange { background: radial-gradient(circle at 30% 30%, #FFA500, #FF7518); box-shadow: 0 0 15px #FF7518, 0 0 30px #FFA500; }
+        .particle-purple { background: radial-gradient(circle at 30% 30%, #8A2BE2, #4B0082); box-shadow: 0 0 15px #8A2BE2, 0 0 30px #4B0082; }
+        
         @keyframes float-tech { 0% { transform: translateY(100vh) scale(0.5); opacity: 0; } 10% { opacity: 0.6; } 50% { transform: translateY(50vh) scale(1.2) translateX(10px); opacity: 0.4; } 100% { transform: translateY(-10vh) scale(0.8) translateX(-10px); opacity: 0; } }
       `}</style>
     </>

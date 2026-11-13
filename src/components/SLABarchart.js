@@ -18,22 +18,22 @@ import {
   Tooltip,
 } from 'recharts';
 
-// === 🦉 Couleurs thème INNOVEO ===
-const INBOUND_COLOR = '#00D4FF';  // Cyan Tech
-const OUTBOUND_COLOR = '#FFD700'; // Or
+// === 🔪 Couleurs thème VENDREDI 13 ===
+const INBOUND_COLOR = '#FF0000';   // Rouge Sang
+const OUTBOUND_COLOR = '#FF7518';  // Orange Citrouille
 
 const formatNumber = (num) => (num >= 1000 ? (num / 1000).toFixed(1) + 'k' : num.toString());
 const hideZeroLabels = (value) => (value === 0 ? '' : formatNumber(value));
 
-// === 🦉 Tooltip personnalisé – Style "Tech Glass" ===
+// === 🔪 Tooltip personnalisé – Style "Spooky Glass" ===
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
       <Box
         sx={{
-          backgroundColor: 'rgba(0, 15, 25, 0.85)',
-          border: '1px solid rgba(0, 212, 255, 0.4)',
-          borderTop: '2px solid #FFD700',
+          backgroundColor: 'rgba(20, 0, 0, 0.85)',
+          border: '1px solid rgba(255, 0, 0, 0.4)',
+          borderTop: '2px solid #FF7518',
           borderRadius: 2,
           p: 1.5,
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)',
@@ -43,7 +43,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         <Typography 
           variant="caption" 
           sx={{ 
-            color: '#FFD700', 
+            color: '#FF7518', 
             fontWeight: 700, 
             display: 'block', 
             mb: 1,
@@ -53,7 +53,7 @@ const CustomTooltip = ({ active, payload, label }) => {
             textTransform: 'uppercase',
           }}
         >
-          ⏱️ {label}
+          🕰️ {label}
         </Typography>
         {payload.map((entry, index) => {
           const labels = { 
@@ -65,8 +65,8 @@ const CustomTooltip = ({ active, payload, label }) => {
             outbound: OUTBOUND_COLOR,
           };
           const icons = {
-            inbound: '📥',
-            outbound: '📤',
+            inbound: '🩸',
+            outbound: '🔪',
           };
           return (
             <Typography 
@@ -124,26 +124,26 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
     prevSlaDataRef.current = slaData;
   }, [slaData]);
 
-  // === 🦉 État vide – Ambiance Tech (TRANSPARENCE MAXIMALE) ===
+  // === 🔪 État vide – Ambiance Spooky ===
   if (data.length === 0) {
     return (
       <Card
         sx={{
-          backgroundColor: 'rgba(0, 15, 25, 0.15)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          backgroundColor: 'rgba(20, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           width: '100%',
           borderRadius: 4,
-          border: '1px solid rgba(0, 212, 255, 0.35)',
-          borderTop: '2px solid #FFD700',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 0 20px rgba(0, 212, 255, 0.05)',
+          border: '1px solid rgba(255, 0, 0, 0.35)',
+          borderTop: '2px solid #FF7518',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(255, 0, 0, 0.05)',
           position: 'relative',
           overflow: 'hidden',
           transition: 'all 0.4s ease',
           '&:hover': {
-            backgroundColor: 'rgba(0, 20, 30, 0.20)',
-            borderColor: 'rgba(0, 212, 255, 0.6)',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 212, 255, 0.2)',
+            backgroundColor: 'rgba(40, 0, 0, 0.45)',
+            borderColor: 'rgba(255, 117, 24, 0.6)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.2)',
             transform: 'translateY(-4px)',
           }
         }}
@@ -153,8 +153,8 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             variant="overline"
             sx={{
               fontFamily: '"Orbitron", sans-serif',
-              color: '#00D4FF',
-              textShadow: '0 0 10px rgba(0, 212, 255, 0.5)',
+              color: '#FF0000',
+              textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
               fontSize: '1.5rem',
               fontWeight: 700,
               mb: 2,
@@ -162,22 +162,22 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               letterSpacing: '0.1em',
             }}
           >
-            📊 Volume hebdomadaire des appels
+            🕸️ Volume hebdomadaire des appels
           </Typography>
           <Box sx={{ textAlign: 'center', py: 4 }}>
             <Chip
-              label={wsConnected ? 'Aucune donnée disponible' : 'Synchronisation en cours...'}
+              label={wsConnected ? 'Aucun signe de vie détecté...' : 'Invocation des données en cours...'}
               size="small"
               sx={{
                 mb: 2,
-                background: 'rgba(0, 212, 255, 0.15)',
+                background: 'rgba(255, 0, 0, 0.15)',
                 backdropFilter: 'blur(6px)',
-                color: '#00D4FF',
+                color: '#FF7518',
                 fontFamily: '"Rajdhani", sans-serif',
                 fontWeight: 700,
                 letterSpacing: '1px',
-                animation: wsConnected ? 'none' : 'pulse-tech 2s infinite alternate',
-                border: '1px solid rgba(0, 212, 255, 0.4)',
+                animation: wsConnected ? 'none' : 'pulse-spooky 2s infinite alternate',
+                border: '1px solid rgba(255, 0, 0, 0.4)',
               }}
             />
             <Skeleton 
@@ -185,7 +185,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               width="100%" 
               height={350} 
               sx={{ 
-                backgroundColor: 'rgba(0, 20, 30, 0.2)',
+                backgroundColor: 'rgba(20, 0, 0, 0.3)',
                 borderRadius: 2,
               }} 
             />
@@ -199,12 +199,12 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
     <>
       <style>
         {`
-          @keyframes pulse-tech {
-            0% { transform: scale(1); box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); }
-            100% { transform: scale(1.03); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+          @keyframes pulse-spooky {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+            100% { transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 117, 24, 0.4); }
           }
 
-          @keyframes bar-rise-tech {
+          @keyframes bar-rise-spooky {
             0% { 
               opacity: 0.6; 
               transform: scaleY(0); 
@@ -216,20 +216,20 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             }
           }
 
-          @keyframes tech-glow {
-            0%, 100% { text-shadow: 0 0 8px rgba(0, 212, 255, 0.4); }
-            50% { text-shadow: 0 0 15px rgba(0, 212, 255, 0.8); }
+          @keyframes spooky-glow {
+            0%, 100% { text-shadow: 0 0 8px rgba(255, 0, 0, 0.4); }
+            50% { text-shadow: 0 0 15px rgba(255, 117, 24, 0.8); }
           }
 
-          @keyframes tech-drift-chart {
+          @keyframes spooky-drift-chart {
             0% { transform: translateX(0) translateY(0); opacity: 0.3; }
             50% { transform: translateX(-6%) translateY(-3%); opacity: 0.6; }
             100% { transform: translateX(0) translateY(0); opacity: 0.3; }
           }
 
-          @keyframes pulse-status-cyan {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(0, 212, 255, 0); }
+          @keyframes pulse-status-blood {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
           }
 
           .ribbon-hover-chart {
@@ -243,7 +243,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
             opacity: 0;
             transform: scale(0.3);
             transition: all 0.4s ease;
@@ -265,24 +265,24 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
       <Card
         className="ribbon-hover-chart"
         sx={{
-          backgroundColor: 'rgba(0, 15, 25, 0.15)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          backgroundColor: 'rgba(20, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           width: '100%',
           borderRadius: 4,
-          border: '1px solid rgba(0, 212, 255, 0.35)',
-          borderTop: '2px solid #FFD700',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 0 20px rgba(0, 212, 255, 0.05)',
+          border: '1px solid rgba(255, 0, 0, 0.35)',
+          borderTop: '2px solid #FF7518',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(255, 0, 0, 0.05)',
           position: 'relative',
           overflow: 'hidden',
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
           ...(animate && {
-            animation: 'pulse-tech 0.6s ease-in-out',
+            animation: 'pulse-spooky 0.6s ease-in-out',
           }),
           '&:hover': {
-            backgroundColor: 'rgba(0, 20, 30, 0.20)',
-            borderColor: 'rgba(0, 212, 255, 0.6)',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 212, 255, 0.2)',
+            backgroundColor: 'rgba(40, 0, 0, 0.45)',
+            borderColor: 'rgba(255, 117, 24, 0.6)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.2)',
             transform: 'translateY(-4px)',
           },
           '&::before': {
@@ -292,8 +292,8 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: 0,
             right: 0,
             height: '2px',
-            background: 'linear-gradient(90deg, transparent, #00D4FF, rgba(255, 255, 255, 0.3), #FFD700, transparent)',
-            animation: 'tech-glow 3s infinite',
+            background: 'linear-gradient(90deg, transparent, #FF0000, rgba(255, 255, 255, 0.3), #FF7518, transparent)',
+            animation: 'spooky-glow 3s infinite',
             zIndex: 2,
           },
           '&::after': {
@@ -303,10 +303,10 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: '-60%',
             width: '220%',
             height: '70%',
-            background: 'radial-gradient(circle at 50% 40%, rgba(0, 212, 255, 0.06), transparent 80%)',
+            background: 'radial-gradient(circle at 50% 40%, rgba(255, 0, 0, 0.06), transparent 80%)',
             pointerEvents: 'none',
             zIndex: 0,
-            animation: 'tech-drift-chart 25s linear infinite',
+            animation: 'spooky-drift-chart 25s linear infinite',
           },
         }}
       >
@@ -316,30 +316,30 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               variant="overline"
               sx={{
                 fontFamily: '"Orbitron", sans-serif',
-                color: '#00D4FF',
-                textShadow: '0 0 10px rgba(0, 212, 255, 0.5)',
+                color: '#FF0000',
+                textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
                 fontSize: '1.5rem',
                 fontWeight: 700,
                 letterSpacing: '0.1em',
               }}
             >
-               📊 Volume des appels
+               🩸 Volume des appels
             </Typography>
             <Chip
-              label={wsConnected ? '⚡ En direct' : '🔴 Déconnecté'}
+              label={wsConnected ? '⚡ En direct' : '🪦 Déconnecté'}
               size="small"
               sx={{
                 fontSize: 12,
                 background: wsConnected 
-                  ? 'rgba(0, 255, 100, 0.15)'
-                  : 'rgba(255, 69, 0, 0.15)',
+                  ? 'rgba(57, 255, 20, 0.15)' // Vert Slime pour Online
+                  : 'rgba(75, 0, 130, 0.25)', // Violet Sombre pour Offline
                 backdropFilter: 'blur(6px)',
-                color: wsConnected ? '#00ff64' : '#ff4500',
+                color: wsConnected ? '#39FF14' : '#8A2BE2',
                 fontWeight: 700,
                 fontFamily: '"Rajdhani", sans-serif',
                 letterSpacing: '1px',
-                animation: wsConnected ? 'pulse-status-cyan 2s infinite' : 'none',
-                border: `1px solid ${wsConnected ? 'rgba(0, 255, 100, 0.4)' : 'rgba(255, 69, 0, 0.4)'}`,
+                animation: wsConnected ? 'pulse-status-blood 2s infinite' : 'none',
+                border: `1px solid ${wsConnected ? 'rgba(57, 255, 20, 0.4)' : 'rgba(138, 43, 226, 0.4)'}`,
               }}
             />
           </Box>
@@ -350,17 +350,17 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               margin={{ top: 30, right: 20, left: 10, bottom: 20 }}
               barSize={100}
             >
-              {/* Grille – Style Tech très subtil */}
+              {/* Grille – Style Spooky très subtil */}
               <CartesianGrid 
                 strokeDasharray="3 3" 
-                stroke="rgba(0, 212, 255, 0.15)" 
+                stroke="rgba(255, 0, 0, 0.15)" 
                 opacity={0.4} 
               />
 
               {/* Axe X */}
               <XAxis
                 dataKey="dayLabel"
-                stroke="#ffffff"
+                stroke="#FF7518"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 12,
@@ -371,7 +371,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
 
               {/* Axe Y */}
               <YAxis
-                stroke="#ffffff"
+                stroke="#FF7518"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 12,
@@ -382,16 +382,16 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               />
 
               {/* Tooltip personnalisé */}
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(0, 212, 255, 0.1)' }} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 0, 0, 0.1)' }} />
 
-              {/* Barre entrants – CYAN Tech */}
+              {/* Barre entrants – ROUGE Sang */}
               <Bar
                 dataKey="inbound"
                 name="Appels entrants"
                 fill={INBOUND_COLOR}
                 fillOpacity={0.85}
                 animationDuration={1200}
-                style={{ animation: 'bar-rise-tech 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
+                style={{ animation: 'bar-rise-spooky 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
               >
                 <LabelList
                   dataKey="inbound"
@@ -401,21 +401,21 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
                   fontSize={12}
                   formatter={hideZeroLabels}
                   style={{
-                    textShadow: '0 0 8px rgba(0, 212, 255, 0.6)',
+                    textShadow: '0 0 8px rgba(255, 0, 0, 0.6)',
                     fontFamily: '"Orbitron", sans-serif',
-                    animation: 'tech-glow 3s infinite alternate',
+                    animation: 'spooky-glow 3s infinite alternate',
                   }}
                 />
               </Bar>
 
-              {/* Barre sortants – OR Tech */}
+              {/* Barre sortants – ORANGE Citrouille */}
               <Bar
                 dataKey="outbound"
                 name="Appels sortants"
                 fill={OUTBOUND_COLOR}
                 fillOpacity={0.85}
                 animationDuration={1200}
-                style={{ animation: 'bar-rise-tech 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
+                style={{ animation: 'bar-rise-spooky 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
               >
                 <LabelList
                   dataKey="outbound"
@@ -425,16 +425,16 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
                   fontSize={12}
                   formatter={hideZeroLabels}
                   style={{
-                    textShadow: '0 0 8px rgba(255, 215, 0, 0.6)',
+                    textShadow: '0 0 8px rgba(255, 117, 24, 0.6)',
                     fontFamily: '"Orbitron", sans-serif',
-                    animation: 'tech-glow 3s infinite alternate',
+                    animation: 'spooky-glow 3s infinite alternate',
                   }}
                 />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
 
-          {/* Légende – Style INNOVEO */}
+          {/* Légende – Style VENDREDI 13 */}
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 6, pt: 3, pb: 1 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Box 
