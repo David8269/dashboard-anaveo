@@ -22,27 +22,27 @@ import {
 const lunchStartIndex = 8;
 const lunchEndIndex = 11;
 
-// === 🔪 Style "Spooky Glass" VENDREDI 13 ===
+// === 🍷 Style "Festive Glass" BEAUJOLAIS NOUVEAU ===
 const ultraFrostedGlassSx = {
-  backgroundColor: 'rgba(20, 0, 0, 0.4)', 
+  backgroundColor: 'rgba(40, 10, 15, 0.4)', 
   backdropFilter: 'blur(12px)',
   WebkitBackdropFilter: 'blur(12px)',
   borderRadius: 4,
-  border: '1px solid rgba(255, 0, 0, 0.35)',
-  borderTop: '2px solid #FF7518', // Orange citrouille
-  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 0, 0, 0.05)',
+  border: '1px solid rgba(255, 215, 0, 0.35)',
+  borderTop: '2px solid #FFD700', // Or festif en haut
+  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.05)',
   position: 'relative',
   overflow: 'hidden',
   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
   '&:hover': {
-    backgroundColor: 'rgba(40, 0, 0, 0.45)',
-    boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.15)',
+    backgroundColor: 'rgba(60, 15, 25, 0.5)',
+    boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.15)',
     transform: 'translateY(-4px)',
-    borderColor: 'rgba(255, 117, 24, 0.6)',
+    borderColor: 'rgba(255, 215, 0, 0.6)',
   }
 };
 
-// === 🔪 Label personnalisé Pause Déjeuner – CENTRÉ ===
+// === 🍷 Label personnalisé Pause Déjeuner – CENTRÉ ===
 function CustomLabel({ dataLength }) {
   const centerIndex = (lunchStartIndex + lunchEndIndex) / 2; // = 9.5
   const xPosition = dataLength > 0 ? (centerIndex / (dataLength - 2)) * 100 : 50;
@@ -51,24 +51,24 @@ function CustomLabel({ dataLength }) {
     <text 
       x={`${xPosition}%`} 
       y={25} 
-      fill="#FF7518"
+      fill="#FFD700"
       fontSize={14} 
       textAnchor="middle" 
       dominantBaseline="middle"
       fontWeight="bold" 
       fontFamily='"Rajdhani", sans-serif'
       style={{ 
-        textShadow: '0 0 10px rgba(255, 117, 24, 0.6)',
+        textShadow: '0 0 10px rgba(255, 215, 0, 0.6)',
         letterSpacing: '2px',
         textTransform: 'uppercase'
       }}
     >
-      🔪 PAUSE DÉJ' 🔪
+      🍷 PAUSE DÉGUSTATION 🍷
     </text>
   );
 }
 
-// === 🔪 Légende – Thème Vendredi 13 ===
+// === 🍷 Légende – Thème Beaujolais Nouveau ===
 function LegendComponent() {
   const itemStyle = { 
     display: 'flex', 
@@ -91,23 +91,23 @@ function LegendComponent() {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3, py: 1, mt: 1 }}>
       <div style={itemStyle}>
-        <span style={squareStyle('#FF0000')}></span> Inbound
+        <span style={squareStyle('#800020')}></span> Entrants
       </div>
       <div style={itemStyle}>
-        <span style={squareStyle('#FF7518')}></span> Outbound
+        <span style={squareStyle('#FFD700')}></span> Sortants
       </div>
       <div style={itemStyle}>
-        <span style={squareStyle('#8B0000')}></span> Absys (Perdus)
+        <span style={squareStyle('#4A0E4E')}></span> Perdus (Absys)
       </div>
     </Box>
   );
 }
 
-// === 🔪 Label des barres – Animation critique ===
+// === 🍷 Label des barres – Animation critique ===
 const renderCustomLabel = ({ x, y, width, value, dataKey }) => {
   if (!value || value <= 0) return null;
   const isAbsysCritical = dataKey === 'ABSYS' && value > 5;
-  const labelColor = isAbsysCritical ? '#ff4500' : '#ffffff';
+  const labelColor = isAbsysCritical ? '#ff6b6b' : '#ffffff'; // Rouge vin clair pour critique
 
   return (
     <text
@@ -119,8 +119,8 @@ const renderCustomLabel = ({ x, y, width, value, dataKey }) => {
       fontWeight="bold"
       fontFamily='"Orbitron", sans-serif'
       style={{
-        animation: isAbsysCritical ? 'pulse-critical-spooky 1.5s infinite alternate' : 'none',
-        filter: isAbsysCritical ? 'drop-shadow(0 0 6px rgba(255, 69, 0, 0.8))' : 'none',
+        animation: isAbsysCritical ? 'pulse-critical-wine 1.5s infinite alternate' : 'none',
+        filter: isAbsysCritical ? 'drop-shadow(0 0 6px rgba(155, 17, 30, 0.8))' : 'none',
       }}
     >
       {value}
@@ -128,15 +128,15 @@ const renderCustomLabel = ({ x, y, width, value, dataKey }) => {
   );
 };
 
-// === 🔪 Tooltip personnalisé – Style "Spooky Glass" ===
+// === 🍷 Tooltip personnalisé – Style "Festive Glass" ===
 const CustomTooltip = ({ active, payload, label, halfHourSlots }) => {
   if (active && payload && payload.length) {
     return (
       <Box
         sx={{
-          backgroundColor: 'rgba(20, 0, 0, 0.85)',
-          border: '1px solid rgba(255, 0, 0, 0.4)',
-          borderTop: '2px solid #FF7518',
+          backgroundColor: 'rgba(40, 10, 15, 0.85)',
+          border: '1px solid rgba(255, 215, 0, 0.4)',
+          borderTop: '2px solid #FFD700',
           borderRadius: 2,
           p: 1.5,
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)',
@@ -146,7 +146,7 @@ const CustomTooltip = ({ active, payload, label, halfHourSlots }) => {
         <Typography 
           variant="caption" 
           sx={{ 
-            color: '#FF7518', 
+            color: '#FFD700', 
             fontWeight: 700, 
             display: 'block', 
             mb: 1,
@@ -165,14 +165,14 @@ const CustomTooltip = ({ active, payload, label, halfHourSlots }) => {
             ABSYS: 'Appels perdus' 
           };
           const colors = {
-            CDS_IN: '#FF0000',
-            CDS_OUT: '#FF7518',
-            ABSYS: '#8B0000',
+            CDS_IN: '#800020', // Bordeaux
+            CDS_OUT: '#FFD700', // Or
+            ABSYS: '#4A0E4E', // Raisin
           };
           const icons = {
-            CDS_IN: '🩸',
-            CDS_OUT: '🔪',
-            ABSYS: '🪦',
+            CDS_IN: '🍷',
+            CDS_OUT: '🥂',
+            ABSYS: '🍇',
           };
           return (
             <Typography 
@@ -215,7 +215,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
     [callVolumes]
   );
 
-  // === 🔪 État vide – Ambiance Spooky ===
+  // === 🍷 État vide – Ambiance Festive ===
   if (callVolumes.length === 0) {
     return (
       <Card sx={{ ...ultraFrostedGlassSx }}>
@@ -224,8 +224,8 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
             variant="overline"
             sx={{
               fontFamily: '"Orbitron", sans-serif',
-              color: '#FF0000',
-              textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
+              color: '#FFD700',
+              textShadow: '0 0 10px rgba(255, 215, 0, 0.5)',
               fontSize: '1.5rem',
               fontWeight: 700,
               mb: 2,
@@ -233,22 +233,22 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               letterSpacing: '0.1em',
             }}
           >
-            🕸️ Volume d'appels
+            🍷 Volume d'Appels
           </Typography>
           <Box sx={{ textAlign: 'center', py: 2 }}>
             <Chip
-              label={wsConnected ? 'Aucun signe de vie détecté...' : 'Invocation des données en cours...'}
+              label={wsConnected ? 'Le tonneau est vide pour le moment...' : 'Décantation des données en cours...'}
               size="small"
               sx={{
                 mb: 2,
-                background: 'rgba(255, 0, 0, 0.15)',
+                background: 'rgba(255, 215, 0, 0.15)',
                 backdropFilter: 'blur(6px)',
-                color: '#FF7518',
+                color: '#FFD700',
                 fontFamily: '"Rajdhani", sans-serif',
                 fontWeight: 700,
                 letterSpacing: '1px',
-                animation: wsConnected ? 'none' : 'pulse-spooky 2s infinite alternate',
-                border: '1px solid rgba(255, 0, 0, 0.4)',
+                animation: wsConnected ? 'none' : 'pulse-festive 2s infinite alternate',
+                border: '1px solid rgba(255, 215, 0, 0.4)',
               }}
             />
             <Skeleton 
@@ -256,7 +256,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               width="100%" 
               height={350} 
               sx={{ 
-                backgroundColor: 'rgba(20, 0, 0, 0.3)',
+                backgroundColor: 'rgba(40, 10, 15, 0.3)',
                 borderRadius: 2,
               }} 
             />
@@ -277,15 +277,15 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
 
   return (
     <Card sx={{ ...ultraFrostedGlassSx }}>
-      {/* Lueurs ambiantes Spooky (Effet Bokeh subtil en arrière-plan du graphique) */}
+      {/* Lueurs ambiantes Festives (Effet Bokeh subtil en arrière-plan du graphique) */}
       <Box sx={{
         position: 'absolute',
         top: 0,
         left: '-60%',
         width: '220%',
         height: '100%',
-        background: 'radial-gradient(circle at 30% 40%, rgba(255, 0, 0, 0.06), transparent 80%)',
-        animation: 'spooky-drift 20s linear infinite',
+        background: 'radial-gradient(circle at 30% 40%, rgba(128, 0, 32, 0.08), transparent 80%)', // Lueur Bordeaux
+        animation: 'festive-drift 20s linear infinite',
         pointerEvents: 'none',
         zIndex: 0,
       }} />
@@ -295,8 +295,8 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
         right: '-70%',
         width: '240%',
         height: '60%',
-        background: 'radial-gradient(circle at 70% 30%, rgba(255, 117, 24, 0.06), transparent 85%)',
-        animation: 'spooky-drift-reverse 28s linear infinite',
+        background: 'radial-gradient(circle at 70% 30%, rgba(255, 215, 0, 0.08), transparent 85%)', // Lueur Or
+        animation: 'festive-drift-reverse 28s linear infinite',
         pointerEvents: 'none',
         zIndex: 0,
       }} />
@@ -307,30 +307,30 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
             variant="overline"
             sx={{
               fontFamily: '"Orbitron", sans-serif',
-              color: '#FF0000',
-              textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
+              color: '#FFD700',
+              textShadow: '0 0 10px rgba(255, 215, 0, 0.5)',
               fontSize: '1.5rem',
               fontWeight: 700,
               letterSpacing: '0.1em',
             }}
           >
-            🩸 Call Volume
+            🦉 Volume d'Appels
           </Typography>
           <Chip
-            label={wsConnected ? '⚡ Online' : '🪦 Offline'}
+            label={wsConnected ? '🥂 Connecté' : '🍇 Déconnecté'}
             size="small"
             sx={{
               fontSize: 12,
               background: wsConnected 
-                ? 'rgba(57, 255, 20, 0.15)' // Vert slime pour "Online"
-                : 'rgba(75, 0, 130, 0.25)', // Violet sombre pour "Offline"
+                ? 'rgba(255, 215, 0, 0.15)' // Or pour "Connecté"
+                : 'rgba(74, 14, 78, 0.25)', // Raisin pour "Déconnecté"
               backdropFilter: 'blur(6px)',
-              color: wsConnected ? '#39FF14' : '#8A2BE2',
+              color: wsConnected ? '#FFD700' : '#D8BFD8',
               fontWeight: 700,
               fontFamily: '"Rajdhani", sans-serif',
               letterSpacing: '1px',
-              animation: wsConnected ? 'pulse-status-blood 2s infinite' : 'none',
-              border: `1px solid ${wsConnected ? 'rgba(57, 255, 20, 0.4)' : 'rgba(138, 43, 226, 0.4)'}`,
+              animation: wsConnected ? 'pulse-status-gold 2s infinite' : 'none',
+              border: `1px solid ${wsConnected ? 'rgba(255, 215, 0, 0.4)' : 'rgba(74, 14, 78, 0.4)'}`,
             }}
           />
         </Box>
@@ -343,17 +343,17 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               barSize={20}
               stackOffset="none"
             >
-              {/* Grille – Style Spooky très subtil */}
+              {/* Grille – Style Festif très subtil */}
               <CartesianGrid 
                 strokeDasharray="3 3" 
-                stroke="rgba(255, 0, 0, 0.15)" 
+                stroke="rgba(255, 215, 0, 0.15)" 
                 opacity={0.4} 
               />
 
               {/* Axe X */}
               <XAxis
                 dataKey="index"
-                stroke="#FF7518"
+                stroke="#FFD700"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 11,
@@ -375,7 +375,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
 
               {/* Axe Y */}
               <YAxis
-                stroke="#FF7518"
+                stroke="#FFD700"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 11,
@@ -390,52 +390,52 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               {/* Tooltip personnalisé */}
               <Tooltip
                 content={<CustomTooltip halfHourSlots={halfHourSlots} />}
-                cursor={{ fill: 'rgba(255, 0, 0, 0.1)' }}
+                cursor={{ fill: 'rgba(255, 215, 0, 0.1)' }}
               />
 
-              {/* Zone pause déjeuner – Style Citrouille */}
+              {/* Zone pause déjeuner – Style Or Festif */}
               <ReferenceArea
                 x1={lunchStartIndex}
                 x2={lunchEndIndex}
                 y1={0}
                 y2="dataMax"
-                fill="#FF7518"
+                fill="#FFD700"
                 fillOpacity={0.08}
-                stroke="rgba(255, 117, 24, 0.4)"
+                stroke="rgba(255, 215, 0, 0.4)"
                 strokeOpacity={0.5}
                 strokeDasharray="4 4"
               />
-              <ReferenceLine x={lunchStartIndex} stroke="#FF7518" strokeWidth={1.5} strokeDasharray="6 4" opacity={0.6} />
-              <ReferenceLine x={lunchEndIndex} stroke="#FF7518" strokeWidth={1.5} strokeDasharray="6 4" opacity={0.6} />
+              <ReferenceLine x={lunchStartIndex} stroke="#FFD700" strokeWidth={1.5} strokeDasharray="6 4" opacity={0.6} />
+              <ReferenceLine x={lunchEndIndex} stroke="#FFD700" strokeWidth={1.5} strokeDasharray="6 4" opacity={0.6} />
               <CustomLabel dataLength={data.length} />
 
-              {/* Barres – Couleurs harmonisées VENDREDI 13 */}
+              {/* Barres – Couleurs harmonisées BEAUJOLAIS NOUVEAU */}
               <Bar 
                 dataKey="CDS_IN" 
                 name="Appels entrants" 
-                fill="#FF0000"
+                fill="#800020" // Bordeaux
                 fillOpacity={0.85}
                 label={renderCustomLabel} 
                 radius={[4, 4, 0, 0]} 
-                style={{ animation: 'bar-rise-spooky 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
+                style={{ animation: 'bar-rise-festive 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
               />
               <Bar 
                 dataKey="CDS_OUT" 
                 name="Appels sortants" 
-                fill="#FF7518"
+                fill="#FFD700" // Or
                 fillOpacity={0.85}
                 label={renderCustomLabel} 
                 radius={[4, 4, 0, 0]} 
-                style={{ animation: 'bar-rise-spooky 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
+                style={{ animation: 'bar-rise-festive 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
               />
               <Bar 
                 dataKey="ABSYS" 
                 name="Appels perdus" 
-                fill="#8B0000" // Rouge sang sombre pour les appels perdus
+                fill="#4A0E4E" // Raisin
                 fillOpacity={0.9}
                 label={renderCustomLabel} 
                 radius={[4, 4, 0, 0]} 
-                style={{ animation: 'bar-rise-spooky 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
+                style={{ animation: 'bar-rise-festive 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }} 
               />
             </BarChart>
           </ResponsiveContainer>
@@ -446,7 +446,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
 
       <style>
         {`
-          @keyframes bar-rise-spooky {
+          @keyframes bar-rise-festive {
             0% { 
               transform: scaleY(0); 
               opacity: 0; 
@@ -458,37 +458,37 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
             }
           }
 
-          @keyframes pulse-spooky {
+          @keyframes pulse-festive {
             0% { 
               transform: scale(1); 
-              box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); 
+              box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); 
             }
             100% { 
               transform: scale(1.03); 
-              box-shadow: 0 0 20px rgba(255, 117, 24, 0.4); 
+              box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); 
             }
           }
 
-          @keyframes pulse-status-blood {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
+          @keyframes pulse-status-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
           }
 
-          @keyframes spooky-drift {
+          @keyframes festive-drift {
             0% { transform: translateX(0) translateY(0); }
             50% { transform: translateX(-10%) translateY(-5%); }
             100% { transform: translateX(0) translateY(0); }
           }
 
-          @keyframes spooky-drift-reverse {
+          @keyframes festive-drift-reverse {
             0% { transform: translateX(0) translateY(0); }
             50% { transform: translateX(12%) translateY(3%); }
             100% { transform: translateX(0) translateY(0); }
           }
 
-          @keyframes pulse-critical-spooky {
-            0% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 69, 0, 0.4); opacity: 1; }
-            100% { transform: scale(1.05); box-shadow: 0 0 16px rgba(255, 69, 0, 0.7); opacity: 0.8; }
+          @keyframes pulse-critical-wine {
+            0% { transform: scale(1); box-shadow: 0 0 8px rgba(155, 17, 30, 0.4); opacity: 1; }
+            100% { transform: scale(1.05); box-shadow: 0 0 16px rgba(155, 17, 30, 0.7); opacity: 0.8; }
           }
         `}
       </style>

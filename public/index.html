@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/images/favicon-innoveo.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="description" content="Tableau de bord du Service Center INNOVEO – Édition Spéciale Vendredi 13. L'innovation frissonnante au service de vos données..." />
-  <meta name="theme-color" content="#8B0000" />
-  <title>🔪 Vendredi 13 - Service Center 🔪</title>
+  <meta name="description" content="Tableau de bord du Service Center INNOVEO – Édition Spéciale Beaujolais Nouveau. L'innovation festive au service de vos données..." />
+  <meta name="theme-color" content="#800020" />
+  <title>🍷 Beaujolais Nouveau - Service Center INNOVEO 🦉</title>
 
   <!-- 🦉 Polices : Orbitron (Tech Futuristic) + Rajdhani (Modern Tech) + Inter (Data Pro) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,26 +15,26 @@
 
   <style>
     /* =========================================
-       VARIABLES THÈME VENDREDI 13 (Spooky Tech)
+       VARIABLES THÈME BEAUJOLAIS NOUVEAU (Festive Tech)
        ========================================= */
     :root {
-      /* Accents : Rouge Sang, Orange Citrouille, Noir Profond, Violet Sombre */
-      --accent-red: #8B0000;
-      --accent-blood: #FF0000;
-      --accent-orange: #FF7518;
-      --accent-dark: #0a0a0a;
-      --accent-purple: #4B0082;
+      /* Accents : Vin Profond, Or Festif, Violet Raisin, Sombre Élégant */
+      --accent-wine: #722F37;
+      --accent-burgundy: #800020;
+      --accent-gold: #FFD700;
+      --accent-dark: #1a0505;
+      --accent-purple: #4A0E4E;
       
-      /* Texte (Blanc pur pour contraste maximal) */
+      /* Texte (Blanc pur et tons chauds pour contraste maximal) */
       --text-primary: #ffffff;
-      --text-secondary: #f0f0f0;
-      --text-muted: #b0b0b0;
+      --text-secondary: #f0e6e6;
+      --text-muted: #c0a0a0;
       
-      /* Glassmorphism "Spooky Glass" Premium */
-      --glass-bg: linear-gradient(135deg, rgba(139, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
-      --glass-border: rgba(255, 0, 0, 0.3);
-      --glass-border-hover: rgba(255, 117, 24, 0.6);
-      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(139, 0, 0, 0.1);
+      /* Glassmorphism "Festive Glass" Premium */
+      --glass-bg: linear-gradient(135deg, rgba(128, 0, 32, 0.15), rgba(26, 5, 5, 0.6));
+      --glass-border: rgba(255, 215, 0, 0.3);
+      --glass-border-hover: rgba(255, 215, 0, 0.6);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(128, 0, 32, 0.1);
     }
 
     /* =========================================
@@ -57,20 +57,20 @@
     }
 
     /* =========================================
-       ARRIÈRE-PLAN VENDREDI 13 (SANS EFFET NI FLOU)
+       ARRIÈRE-PLAN BEAUJOLAIS NOUVEAU (SANS EFFET NI FLOU)
        ========================================= */
     body {
       position: relative;
-      /* Remplace 'vendredi13-bg.png' par le nom exact de ton image transmise */
-      background-image: url('/images/vendredi13-bg.png');
+      /* Remplacez 'beaujolais-nouveau-bg.png' par le nom exact de votre image transmise */
+      background-image: url('/images/beaujolais-nouveau-bg.png');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
-      /* Aucun filter, backdrop-filter ou overlay n'est appliqué ici */
+      /* AUCUN filter, backdrop-filter ou overlay n'est appliqué ici, respect strict de la consigne */
     }
 
     /* =========================================
-       PARTICULES VENDREDI 13 (Spooky Nodes)
+       PARTICULES FESTIVES (Confettis & Bulles de Vin)
        ========================================= */
     .innoveo-particle {
       position: fixed;
@@ -78,33 +78,33 @@
       opacity: 0;
       pointer-events: none;
       z-index: 3;
-      animation: float-tech linear infinite;
+      animation: float-festive linear infinite;
     }
 
-    .particle-red {
-      background: radial-gradient(circle at 30% 30%, #FF0000, #8B0000);
-      box-shadow: 0 0 15px #FF0000, 0 0 30px #8B0000;
+    .particle-wine {
+      background: radial-gradient(circle at 30% 30%, #9B111E, #722F37);
+      box-shadow: 0 0 15px #9B111E, 0 0 30px #722F37;
     }
 
-    .particle-orange {
-      background: radial-gradient(circle at 30% 30%, #FFA500, #FF7518);
-      box-shadow: 0 0 15px #FF7518, 0 0 30px #FFA500;
+    .particle-gold {
+      background: radial-gradient(circle at 30% 30%, #FFF8DC, #FFD700);
+      box-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500;
     }
 
     .particle-purple {
-      background: radial-gradient(circle at 30% 30%, #8A2BE2, #4B0082);
-      box-shadow: 0 0 15px #8A2BE2, 0 0 30px #4B0082;
+      background: radial-gradient(circle at 30% 30%, #8A2BE2, #4A0E4E);
+      box-shadow: 0 0 15px #8A2BE2, 0 0 30px #4A0E4E;
     }
 
-    @keyframes float-tech {
+    @keyframes float-festive {
       0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
-      10% { opacity: 0.6; }
-      50% { transform: translateY(50vh) scale(1.2) translateX(10px); opacity: 0.4; }
+      10% { opacity: 0.7; }
+      50% { transform: translateY(50vh) scale(1.2) translateX(10px); opacity: 0.5; }
       100% { transform: translateY(-10vh) scale(0.8) translateX(-10px); opacity: 0; }
     }
 
     /* =========================================
-       ÉCRAN DE CHARGEMENT "VENDREDI 13"
+       ÉCRAN DE CHARGEMENT "BEAUJOLAIS NOUVEAU"
        ========================================= */
     #loading-screen {
       position: fixed;
@@ -116,7 +116,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: rgba(10, 10, 10, 0.85);
+      background: rgba(26, 5, 5, 0.85);
       backdrop-filter: blur(10px); /* Uniquement sur l'overlay de chargement, pas sur le fond */
       z-index: 9999;
       transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
@@ -125,12 +125,12 @@
     .loader-container {
       text-align: center;
       padding: 3rem;
-      background: rgba(20, 0, 0, 0.6);
+      background: rgba(40, 10, 15, 0.7);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 2px solid rgba(255, 0, 0, 0.5);
+      border: 2px solid rgba(255, 215, 0, 0.5);
       border-radius: 24px;
-      box-shadow: 0 0 60px rgba(139, 0, 0, 0.4), inset 0 0 30px rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 60px rgba(128, 0, 32, 0.4), inset 0 0 30px rgba(255, 255, 255, 0.05);
       position: relative;
       overflow: hidden;
       min-width: 380px;
@@ -144,11 +144,11 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 70%);
-      animation: pulse-glow 3s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+      animation: pulse-gold 3s ease-in-out infinite;
     }
 
-    @keyframes pulse-glow {
+    @keyframes pulse-gold {
       0%, 100% { transform: scale(1); opacity: 0.5; }
       50% { transform: scale(1.1); opacity: 0.8; }
     }
@@ -157,22 +157,22 @@
       font-size: 5rem;
       margin-bottom: 1rem;
       display: inline-block;
-      filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.6));
-      animation: spooky-float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+      animation: festive-float 3s ease-in-out infinite;
       position: relative;
       z-index: 1;
     }
 
-    @keyframes spooky-float {
+    @keyframes festive-float {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
       50% { transform: translateY(-10px) rotate(3deg); }
     }
 
     .loader-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 3rem;
+      font-size: 2.8rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #FF0000, #FF7518);
+      background: linear-gradient(135deg, #FFD700, #FFA500);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -181,18 +181,18 @@
       text-transform: uppercase;
       position: relative;
       z-index: 1;
-      filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.4));
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
     }
 
     .loader-slogan {
       font-family: 'Rajdhani', sans-serif;
       font-size: 1.3rem;
-      color: var(--accent-orange);
+      color: var(--accent-gold);
       letter-spacing: 3px;
       margin-bottom: 1.5rem;
       font-weight: 600;
       text-transform: uppercase;
-      text-shadow: 0 0 10px rgba(255, 117, 24, 0.5);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
       position: relative;
       z-index: 1;
     }
@@ -214,17 +214,17 @@
       border-radius: 6px;
       overflow: hidden;
       position: relative;
-      border: 1px solid rgba(255, 0, 0, 0.4);
+      border: 1px solid rgba(255, 215, 0, 0.4);
       z-index: 1;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #8B0000, #FF0000, #FF7518);
+      background: linear-gradient(90deg, #722F37, #800020, #FFD700);
       border-radius: 6px;
-      box-shadow: 0 0 20px var(--accent-blood);
-      animation: fill-tech 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 0 20px var(--accent-gold);
+      animation: fill-festive 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       position: relative;
     }
 
@@ -245,7 +245,7 @@
       100% { opacity: 1; transform: scaleY(1.2); }
     }
 
-    @keyframes fill-tech {
+    @keyframes fill-festive {
       0% { width: 0%; }
       60% { width: 85%; }
       80% { width: 92%; }
@@ -260,7 +260,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 2px solid var(--glass-border);
-      border-top: 3px solid var(--accent-blood);
+      border-top: 3px solid var(--accent-gold);
       border-radius: 20px;
       box-shadow: var(--glass-shadow);
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -275,14 +275,14 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
       transition: left 0.6s ease;
     }
 
     .glass-panel:hover {
-      background: linear-gradient(135deg, rgba(139, 0, 0, 0.25), rgba(0, 0, 0, 0.6));
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.25), rgba(26, 5, 5, 0.7));
       border-color: var(--glass-border-hover);
-      box-shadow: 0 12px 40px rgba(139, 0, 0, 0.3), 0 0 30px rgba(255, 0, 0, 0.15);
+      box-shadow: 0 12px 40px rgba(128, 0, 32, 0.3), 0 0 30px rgba(255, 215, 0, 0.15);
       transform: translateY(-4px);
     }
 
@@ -303,22 +303,22 @@
     .font-modern { font-family: 'Rajdhani', sans-serif; }
     .font-data { font-family: 'Inter', sans-serif; }
     
-    .text-blood { color: var(--accent-blood); }
-    .text-orange { color: var(--accent-orange); }
-    .text-red { color: var(--accent-red); }
+    .text-wine { color: var(--accent-wine); }
+    .text-gold { color: var(--accent-gold); }
+    .text-burgundy { color: var(--accent-burgundy); }
     .text-purple { color: var(--accent-purple); }
     
     .text-glow {
-      text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
     }
 
     /* =========================================
-       BOUTON "SPOOKY POWER"
+       BOUTON "FESTIVE POWER"
        ========================================= */
     .btn-innoveo {
-      background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(255, 117, 24, 0.8));
-      color: #ffffff;
-      border: 2px solid rgba(255, 0, 0, 0.6);
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.9), rgba(255, 215, 0, 0.8));
+      color: #1a0505;
+      border: 2px solid rgba(255, 215, 0, 0.6);
       padding: 0.75rem 1.5rem;
       border-radius: 12px;
       font-family: 'Orbitron', sans-serif;
@@ -330,7 +330,7 @@
       overflow: hidden;
       letter-spacing: 1px;
       text-transform: uppercase;
-      box-shadow: 0 4px 20px rgba(139, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.2);
+      box-shadow: 0 4px 20px rgba(128, 0, 32, 0.5), 0 0 30px rgba(255, 215, 0, 0.2);
     }
 
     .btn-innoveo::before {
@@ -341,7 +341,7 @@
       width: 0;
       height: 0;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.3);
       transform: translate(-50%, -50%);
       transition: width 0.6s, height 0.6s;
     }
@@ -353,7 +353,7 @@
 
     .btn-innoveo:hover {
       transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 8px 30px rgba(255, 0, 0, 0.6), 0 0 50px rgba(139, 0, 0, 0.4);
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6), 0 0 50px rgba(128, 0, 32, 0.4);
     }
 
     /* =========================================
@@ -366,8 +366,8 @@
       width: 100px;
       height: 100px;
       opacity: 0.2;
-      /* Circuit pattern en rouge */
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10,10 L30,10 L30,30 M30,10 L50,10 M30,30 L30,50 L50,50 M50,10 L50,30 L70,30 M50,50 L70,50 L70,70 M70,30 L90,30 M70,70 L90,70 L90,90' stroke='%23FF0000' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23FF0000'/%3E%3Ccircle cx='50' cy='10' r='3' fill='%23FF0000'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23FF0000'/%3E%3Ccircle cx='70' cy='30' r='3' fill='%23FF0000'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23FF0000'/%3E%3Ccircle cx='90' cy='30' r='3' fill='%23FF0000'/%3E%3Ccircle cx='70' cy='70' r='3' fill='%23FF0000'/%3E%3Ccircle cx='90' cy='70' r='3' fill='%23FF0000'/%3E%3C/svg%3E");
+      /* Circuit pattern en or */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10,10 L30,10 L30,30 M30,10 L50,10 M30,30 L30,50 L50,50 M50,10 L50,30 L70,30 M50,50 L70,50 L70,70 M70,30 L90,30 M70,70 L90,70 L90,90' stroke='%23FFD700' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23FFD700'/%3E%3Ccircle cx='50' cy='10' r='3' fill='%23FFD700'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23FFD700'/%3E%3Ccircle cx='70' cy='30' r='3' fill='%23FFD700'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23FFD700'/%3E%3Ccircle cx='90' cy='30' r='3' fill='%23FFD700'/%3E%3Ccircle cx='70' cy='70' r='3' fill='%23FFD700'/%3E%3Ccircle cx='90' cy='70' r='3' fill='%23FFD700'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 1;
     }
@@ -383,12 +383,12 @@
       position: fixed;
       font-family: 'Orbitron', monospace;
       font-size: 0.8rem;
-      color: var(--accent-blood);
+      color: var(--accent-gold);
       opacity: 0.4;
       pointer-events: none;
       z-index: 5;
       animation: data-stream 20s linear infinite;
-      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
     }
 
     @keyframes fadeInUp {
@@ -415,35 +415,35 @@
       height: 12px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.5);
-      border-left: 1px solid rgba(139, 0, 0, 0.3);
+      background: rgba(26, 5, 5, 0.5);
+      border-left: 1px solid rgba(128, 0, 32, 0.3);
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--accent-blood), var(--accent-orange));
+      background: linear-gradient(180deg, var(--accent-burgundy), var(--accent-gold));
       border-radius: 6px;
-      border: 2px solid rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(26, 5, 5, 0.5);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, #ff3333, #FFA500);
+      background: linear-gradient(180deg, #9B111E, #FFD700);
     }
   </style>
 </head>
 <body>
-  <!-- 🩸 Flux de données décoratifs (Thème Vendredi 13) -->
-  <div class="data-decoration" style="top: 15%; animation-delay: 0s;">13 13 13 01001000</div>
-  <div class="data-decoration" style="top: 35%; animation-delay: 7s;">1011010 0011001 13</div>
-  <div class="data-decoration" style="top: 55%; animation-delay: 14s;">FRIDAY 13 1010101</div>
+  <!-- 🍷 Flux de données décoratifs (Thème Beaujolais Nouveau) -->
+  <div class="data-decoration" style="top: 15%; animation-delay: 0s;">🍷 NOUVEAU 🍷 2024</div>
+  <div class="data-decoration" style="top: 35%; animation-delay: 7s;">🦉 INNOVEO 🦉 SERVICE CENTER</div>
+  <div class="data-decoration" style="top: 55%; animation-delay: 14s;">🍇 BEAUJOLAIS 🍇 1010101</div>
 
-  <!-- 🔪 Conteneur des particules Spooky -->
+  <!-- 🦉 Conteneur des particules Festives -->
   <div id="particles-container"></div>
 
-  <!-- 🔪 Écran de chargement "Vendredi 13" -->
+  <!-- 🍷 Écran de chargement "Beaujolais Nouveau" -->
   <div id="loading-screen">
     <div class="loader-container">
-      <div class="loader-icon">🔪</div>
-      <div class="loader-title">VENDREDI 13</div>
-      <div class="loader-slogan">Édition Spéciale - Service Center Analytics</div>
-      <div class="loader-subtitle">Initialisation de l'interface... si vous l'osez.</div>
+      <div class="loader-icon">🦉🍷</div>
+      <div class="loader-title">BEAUJOLAIS NOUVEAU</div>
+      <div class="loader-slogan">Édition Spéciale - Service Center INNOVEO</div>
+      <div class="loader-subtitle">Initialisation de l'interface... Le nouveau est arrivé !</div>
       <div class="progress-bar">
         <div class="progress-fill"></div>
       </div>
@@ -453,7 +453,7 @@
   <!-- ✅ Point de montage React -->
   <div id="root" class="animate-in"></div>
 
-  <!-- 🕸️ Scripts -->
+  <!-- 🍇 Scripts -->
   <script>
     // 1. Gestion du chargement avec effet de fondu fluide
     window.addEventListener('load', () => {
@@ -467,11 +467,11 @@
       }, 2500);
     });
 
-    // 2. Génération des particules VENDREDI 13 (Spooky Nodes multicolores)
+    // 2. Génération des particules FESTIVES (Bulles de vin et confettis dorés)
     document.addEventListener('DOMContentLoaded', () => {
       const container = document.getElementById('particles-container');
       const particleCount = 60;
-      const colors = ['particle-red', 'particle-orange', 'particle-purple'];
+      const colors = ['particle-wine', 'particle-gold', 'particle-purple'];
 
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
