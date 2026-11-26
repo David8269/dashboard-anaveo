@@ -17,6 +17,7 @@ export const AUTHORIZED_AGENTS = new Set([
   'gwenaëlle valenti',
   'kévin giry naud',
   'yann lhermelin',
+  'carla terraillon',
   'vivien arnaud',
   'maxime caye'
 ]);

@@ -18,22 +18,22 @@ import {
   Tooltip,
 } from 'recharts';
 
-// === 🍷 Couleurs thème BEAUJOLAIS NOUVEAU ===
-const INBOUND_COLOR = '#800020';   // Bordeaux Profond
-const OUTBOUND_COLOR = '#FFD700';  // Or Festif
+// === 🦃 Couleurs thème THANKSGIVING ===
+const INBOUND_COLOR = '#8B4513';   // Brun Dinde Rôtie
+const OUTBOUND_COLOR = '#DAA520';  // Ambre Festif
 
 const formatNumber = (num) => (num >= 1000 ? (num / 1000).toFixed(1) + 'k' : num.toString());
 const hideZeroLabels = (value) => (value === 0 ? '' : formatNumber(value));
 
-// === 🍷 Tooltip personnalisé – Style "Festive Glass" ===
+// === 🦃 Tooltip personnalisé – Style "Harvest Glass" ===
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
       <Box
         sx={{
-          backgroundColor: 'rgba(40, 10, 15, 0.85)',
-          border: '1px solid rgba(255, 215, 0, 0.4)',
-          borderTop: '2px solid #FFD700',
+          backgroundColor: 'rgba(62, 39, 35, 0.85)',
+          border: '1px solid rgba(218, 165, 32, 0.4)',
+          borderTop: '2px solid #DAA520',
           borderRadius: 2,
           p: 1.5,
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)',
@@ -43,7 +43,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         <Typography 
           variant="caption" 
           sx={{ 
-            color: '#FFD700', 
+            color: '#DAA520', 
             fontWeight: 700, 
             display: 'block', 
             mb: 1,
@@ -65,8 +65,8 @@ const CustomTooltip = ({ active, payload, label }) => {
             outbound: OUTBOUND_COLOR,
           };
           const icons = {
-            inbound: '🍷',
-            outbound: '🥂',
+            inbound: '🍂',
+            outbound: '🌽',
           };
           return (
             <Typography 
@@ -124,26 +124,26 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
     prevSlaDataRef.current = slaData;
   }, [slaData]);
 
-  // === 🍷 État vide – Ambiance Festive ===
+  // === 🦃 État vide – Ambiance Festive Thanksgiving ===
   if (data.length === 0) {
     return (
       <Card
         sx={{
-          backgroundColor: 'rgba(40, 10, 15, 0.4)',
+          backgroundColor: 'rgba(62, 39, 35, 0.4)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           width: '100%',
           borderRadius: 4,
-          border: '1px solid rgba(255, 215, 0, 0.35)',
-          borderTop: '2px solid #FFD700',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(255, 215, 0, 0.05)',
+          border: '1px solid rgba(218, 165, 32, 0.35)',
+          borderTop: '2px solid #DAA520',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(218, 165, 32, 0.05)',
           position: 'relative',
           overflow: 'hidden',
           transition: 'all 0.4s ease',
           '&:hover': {
-            backgroundColor: 'rgba(60, 15, 25, 0.45)',
-            borderColor: 'rgba(255, 215, 0, 0.6)',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.2)',
+            backgroundColor: 'rgba(85, 55, 45, 0.45)',
+            borderColor: 'rgba(218, 165, 32, 0.6)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(218, 165, 32, 0.2)',
             transform: 'translateY(-4px)',
           }
         }}
@@ -153,8 +153,8 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             variant="overline"
             sx={{
               fontFamily: '"Orbitron", sans-serif',
-              color: '#FFD700',
-              textShadow: '0 0 10px rgba(255, 215, 0, 0.5)',
+              color: '#DAA520',
+              textShadow: '0 0 10px rgba(218, 165, 32, 0.5)',
               fontSize: '1.5rem',
               fontWeight: 700,
               mb: 2,
@@ -162,22 +162,22 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               letterSpacing: '0.1em',
             }}
           >
-            🍷 Volume hebdomadaire des appels
+            🦃 Volume hebdomadaire des appels
           </Typography>
           <Box sx={{ textAlign: 'center', py: 4 }}>
             <Chip
-              label={wsConnected ? 'Le tonneau est vide pour le moment...' : 'Décantation des données en cours...'}
+              label={wsConnected ? 'La table est vide pour le moment...' : 'Préparation du festin en cours...'}
               size="small"
               sx={{
                 mb: 2,
-                background: 'rgba(255, 215, 0, 0.15)',
+                background: 'rgba(218, 165, 32, 0.15)',
                 backdropFilter: 'blur(6px)',
-                color: '#FFD700',
+                color: '#DAA520',
                 fontFamily: '"Rajdhani", sans-serif',
                 fontWeight: 700,
                 letterSpacing: '1px',
-                animation: wsConnected ? 'none' : 'pulse-festive 2s infinite alternate',
-                border: '1px solid rgba(255, 215, 0, 0.4)',
+                animation: wsConnected ? 'none' : 'pulse-harvest 2s infinite alternate',
+                border: '1px solid rgba(218, 165, 32, 0.4)',
               }}
             />
             <Skeleton 
@@ -185,7 +185,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               width="100%" 
               height={350} 
               sx={{ 
-                backgroundColor: 'rgba(40, 10, 15, 0.3)',
+                backgroundColor: 'rgba(62, 39, 35, 0.3)',
                 borderRadius: 2,
               }} 
             />
@@ -199,12 +199,12 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
     <>
       <style>
         {`
-          @keyframes pulse-festive {
-            0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
-            100% { transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+          @keyframes pulse-harvest {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(218, 165, 32, 0.2); }
+            100% { transform: scale(1.03); box-shadow: 0 0 20px rgba(218, 165, 32, 0.4); }
           }
 
-          @keyframes bar-rise-festive {
+          @keyframes bar-rise-harvest {
             0% { 
               opacity: 0.6; 
               transform: scaleY(0); 
@@ -216,20 +216,20 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             }
           }
 
-          @keyframes festive-glow {
-            0%, 100% { text-shadow: 0 0 8px rgba(128, 0, 32, 0.4); }
-            50% { text-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+          @keyframes harvest-glow {
+            0%, 100% { text-shadow: 0 0 8px rgba(139, 69, 19, 0.4); }
+            50% { text-shadow: 0 0 15px rgba(218, 165, 32, 0.8); }
           }
 
-          @keyframes festive-drift-chart {
+          @keyframes harvest-drift-chart {
             0% { transform: translateX(0) translateY(0); opacity: 0.3; }
             50% { transform: translateX(-6%) translateY(-3%); opacity: 0.6; }
             100% { transform: translateX(0) translateY(0); opacity: 0.3; }
           }
 
-          @keyframes pulse-status-gold {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
+          @keyframes pulse-status-amber {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(218, 165, 32, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(218, 165, 32, 0); }
           }
 
           .ribbon-hover-chart {
@@ -243,7 +243,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(218, 165, 32, 0.1) 0%, transparent 70%);
             opacity: 0;
             transform: scale(0.3);
             transition: all 0.4s ease;
@@ -253,9 +253,9 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
           .ribbon-hover-chart:hover::before {
             opacity: 1;
             transform: scale(1);
-            animation: festive-ripple-chart 0.6s ease-out;
+            animation: harvest-ripple-chart 0.6s ease-out;
           }
-          @keyframes festive-ripple-chart {
+          @keyframes harvest-ripple-chart {
             0% { transform: scale(0.3); opacity: 0.8; }
             100% { transform: scale(1.5); opacity: 0; }
           }
@@ -265,24 +265,24 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
       <Card
         className="ribbon-hover-chart"
         sx={{
-          backgroundColor: 'rgba(40, 10, 15, 0.4)',
+          backgroundColor: 'rgba(62, 39, 35, 0.4)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           width: '100%',
           borderRadius: 4,
-          border: '1px solid rgba(255, 215, 0, 0.35)',
-          borderTop: '2px solid #FFD700',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(255, 215, 0, 0.05)',
+          border: '1px solid rgba(218, 165, 32, 0.35)',
+          borderTop: '2px solid #DAA520',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.6), inset 0 0 20px rgba(218, 165, 32, 0.05)',
           position: 'relative',
           overflow: 'hidden',
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
           ...(animate && {
-            animation: 'pulse-festive 0.6s ease-in-out',
+            animation: 'pulse-harvest 0.6s ease-in-out',
           }),
           '&:hover': {
-            backgroundColor: 'rgba(60, 15, 25, 0.45)',
-            borderColor: 'rgba(255, 215, 0, 0.6)',
-            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.2)',
+            backgroundColor: 'rgba(85, 55, 45, 0.45)',
+            borderColor: 'rgba(218, 165, 32, 0.6)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(218, 165, 32, 0.2)',
             transform: 'translateY(-4px)',
           },
           '&::before': {
@@ -292,8 +292,8 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: 0,
             right: 0,
             height: '2px',
-            background: 'linear-gradient(90deg, transparent, #800020, rgba(255, 255, 255, 0.3), #FFD700, transparent)',
-            animation: 'festive-glow 3s infinite',
+            background: 'linear-gradient(90deg, transparent, #8B4513, rgba(255, 255, 255, 0.3), #DAA520, transparent)',
+            animation: 'harvest-glow 3s infinite',
             zIndex: 2,
           },
           '&::after': {
@@ -303,10 +303,10 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
             left: '-60%',
             width: '220%',
             height: '70%',
-            background: 'radial-gradient(circle at 50% 40%, rgba(128, 0, 32, 0.06), transparent 80%)',
+            background: 'radial-gradient(circle at 50% 40%, rgba(139, 69, 19, 0.06), transparent 80%)',
             pointerEvents: 'none',
             zIndex: 0,
-            animation: 'festive-drift-chart 25s linear infinite',
+            animation: 'harvest-drift-chart 25s linear infinite',
           },
         }}
       >
@@ -316,30 +316,30 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               variant="overline"
               sx={{
                 fontFamily: '"Orbitron", sans-serif',
-                color: '#FFD700',
-                textShadow: '0 0 10px rgba(255, 215, 0, 0.5)',
+                color: '#DAA520',
+                textShadow: '0 0 10px rgba(218, 165, 32, 0.5)',
                 fontSize: '1.5rem',
                 fontWeight: 700,
                 letterSpacing: '0.1em',
               }}
             >
-               🦉 Volume des appels
+               🦃 Volume des appels
             </Typography>
             <Chip
-              label={wsConnected ? '🥂 Connecté' : '🍇 Déconnecté'}
+              label={wsConnected ? '🌽 Connecté' : '🦃 Déconnecté'}
               size="small"
               sx={{
                 fontSize: 12,
                 background: wsConnected 
-                  ? 'rgba(255, 215, 0, 0.15)' // Or pour Connecté
-                  : 'rgba(74, 14, 78, 0.25)', // Raisin pour Déconnecté
+                  ? 'rgba(218, 165, 32, 0.15)' // Ambre pour Connecté
+                  : 'rgba(85, 107, 47, 0.25)', // Vert sauge pour Déconnecté
                 backdropFilter: 'blur(6px)',
-                color: wsConnected ? '#FFD700' : '#D8BFD8',
+                color: wsConnected ? '#DAA520' : '#8FBC8F',
                 fontWeight: 700,
                 fontFamily: '"Rajdhani", sans-serif',
                 letterSpacing: '1px',
-                animation: wsConnected ? 'pulse-status-gold 2s infinite' : 'none',
-                border: `1px solid ${wsConnected ? 'rgba(255, 215, 0, 0.4)' : 'rgba(74, 14, 78, 0.4)'}`,
+                animation: wsConnected ? 'pulse-status-amber 2s infinite' : 'none',
+                border: `1px solid ${wsConnected ? 'rgba(218, 165, 32, 0.4)' : 'rgba(85, 107, 47, 0.4)'}`,
               }}
             />
           </Box>
@@ -353,14 +353,14 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               {/* Grille – Style Festif très subtil */}
               <CartesianGrid 
                 strokeDasharray="3 3" 
-                stroke="rgba(255, 215, 0, 0.15)" 
+                stroke="rgba(218, 165, 32, 0.15)" 
                 opacity={0.4} 
               />
 
               {/* Axe X */}
               <XAxis
                 dataKey="dayLabel"
-                stroke="#FFD700"
+                stroke="#DAA520"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 12,
@@ -371,7 +371,7 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
 
               {/* Axe Y */}
               <YAxis
-                stroke="#FFD700"
+                stroke="#DAA520"
                 tick={{
                   fill: '#ffffff',
                   fontSize: 12,
@@ -382,16 +382,16 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
               />
 
               {/* Tooltip personnalisé */}
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 215, 0, 0.1)' }} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(218, 165, 32, 0.1)' }} />
 
-              {/* Barre entrants – BORDEAUX */}
+              {/* Barre entrants – BRUN DINDE */}
               <Bar
                 dataKey="inbound"
                 name="Appels entrants"
                 fill={INBOUND_COLOR}
                 fillOpacity={0.85}
                 animationDuration={1200}
-                style={{ animation: 'bar-rise-festive 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
+                style={{ animation: 'bar-rise-harvest 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
               >
                 <LabelList
                   dataKey="inbound"
@@ -401,21 +401,21 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
                   fontSize={12}
                   formatter={hideZeroLabels}
                   style={{
-                    textShadow: '0 0 8px rgba(128, 0, 32, 0.6)',
+                    textShadow: '0 0 8px rgba(139, 69, 19, 0.6)',
                     fontFamily: '"Orbitron", sans-serif',
-                    animation: 'festive-glow 3s infinite alternate',
+                    animation: 'harvest-glow 3s infinite alternate',
                   }}
                 />
               </Bar>
 
-              {/* Barre sortants – OR Festif */}
+              {/* Barre sortants – AMBRE Festif */}
               <Bar
                 dataKey="outbound"
                 name="Appels sortants"
                 fill={OUTBOUND_COLOR}
                 fillOpacity={0.85}
                 animationDuration={1200}
-                style={{ animation: 'bar-rise-festive 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
+                style={{ animation: 'bar-rise-harvest 1s cubic-bezier(0.2, 0.8, 0.4, 1) forwards' }}
               >
                 <LabelList
                   dataKey="outbound"
@@ -425,16 +425,16 @@ function SLABarchart({ slaData = [], wsConnected = false }) {
                   fontSize={12}
                   formatter={hideZeroLabels}
                   style={{
-                    textShadow: '0 0 8px rgba(255, 215, 0, 0.6)',
+                    textShadow: '0 0 8px rgba(218, 165, 32, 0.6)',
                     fontFamily: '"Orbitron", sans-serif',
-                    animation: 'festive-glow 3s infinite alternate',
+                    animation: 'harvest-glow 3s infinite alternate',
                   }}
                 />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
 
-          {/* Légende – Style BEAUJOLAIS NOUVEAU */}
+          {/* Légende – Style THANKSGIVING */}
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 6, pt: 3, pb: 1 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Box 
