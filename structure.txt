@@ -1,39 +1,22 @@
-/home/ubuntu/
-├── anaveo-project/              # Répertoire principal du projet
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── index.js
-│   │   ├── App.js
-│   │   └── components/
-│   │       ├── KPICard.js
-│   │       ├── SLABarchart.js
-│   │       ├── AgentTable.js
-│   │       └── CallVolumeChart.js
-│   ├── anaveo-server.js          # Node.js WebSocket server
-│   ├── deploy_anaveo.sh          # Script de déploiement
-│   └── logs/                     # Logs PM2 (créé automatiquement)
-│       ├── out.log
-│       └── err.log
-├── build_backup_YYYYMMDD_HHMMSS  # Anciennes builds (créées automatiquement lors du déploiement)
-└── .git/                          # Repository Git du projet
-/var/www/
-└── anaveo/                        # Build React déployée par Nginx
-    ├── index.html
-    ├── static/
-    └── ...
-
-/public
-  /sounds
-    - jingle-bells.mp3        → début journée (8h30)
-    - silent-night.mp3        → pause midi (12h30)
-    - we-wish-you.mp3         → reprise (14h)
-    - sleigh-bells.mp3        → fin journée (18h)
-    - ho-ho-ho.mp3            → top agent générique
-    - fatality-noel.mp3       → appel perdu
-    - silent.wav              → déblocage audio (fichier vide ou 0.1s de silence)
-    - (optionnel) xavier-noel.mp3, rana-noel.mp3, etc.
-  /images
-    - christmas-bg.jpg        → fond de Noël (ou supprimez la ligne si vous voulez garder sombre)
+cds-dashboard-noel/
+├── .gitignore
+├── package.json
+├── public/
+│   ├── index.html          ← ton fichier HTML Noël
+│   ├── images/
+│   │   ├── noel-owl-bg.jpg
+│   │   ├── favicon-anaveo.ico
+│   │   └── (avatars agents)
+│   ├── audio/noel/         ← MP3 (LFS ou ignorés)
+│   └── sounds/             ← MP3 métier (debut, pause, fin...)
+└── src/
+    ├── App.tsx             ← ton fichier principal
+    ├── components/
+    │   ├── AgentTable.tsx
+    │   ├── CallVolumeChart.tsx
+    │   ├── KPICard.tsx
+    │   └── SLABarchart.tsx
+    ├── hooks/
+    │   └── useCallAggregates.ts
+    └── utils/
+        └── cdrParser.ts
