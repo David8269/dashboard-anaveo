@@ -45,7 +45,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* 🌲 FOND HIBOU (double sécurité avec le portal React) */
     body {
       position: relative;
       background-image: url('/images/noel-owl-bg.jpg');
@@ -55,7 +54,6 @@
       background-repeat: no-repeat;
     }
 
-    /* Vignette (garantit le contraste) */
     body::before {
       content: '';
       position: fixed;
@@ -69,7 +67,6 @@
       z-index: 1;
     }
 
-    /* ❄️ Givre sur les bords haut et bas du viewport */
     body::after {
       content: '';
       position: fixed;
@@ -112,7 +109,6 @@
       100% { opacity: .6;  filter: drop-shadow(0 0 6px rgba(154,209,255,.6)); }
     }
 
-    /* ❄️ Conteneur neige : animation de rafale périodique */
     #particles-container, #snow-svg-container, #big-snow-container {
       animation: wind-gust 18s ease-in-out infinite;
     }
@@ -334,7 +330,6 @@
     }
     .glass-panel:hover::before { left: 100%; }
 
-    /* ❄️ Cap de neige au sommet des widgets */
     .snow-cap::before {
       content: '';
       position: absolute;
@@ -454,7 +449,6 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      // === Petits flocons ❄/❅ (80 éléments) ===
       const pc = document.getElementById('particles-container');
       for (let i = 0; i < 80; i++) {
         const f = document.createElement('div');
@@ -467,7 +461,6 @@
         f.style.animationDelay = (Math.random() * 12) + 's';
         pc.appendChild(f);
       }
-      // Petits points blancs
       for (let i = 0; i < 35; i++) {
         const d = document.createElement('div');
         d.className = 'snow-dot';
@@ -480,7 +473,6 @@
         pc.appendChild(d);
       }
 
-      // === Gros flocons lents (12 éléments) ===
       const big = document.getElementById('big-snow-container');
       for (let i = 0; i < 12; i++) {
         const b = document.createElement('div');
@@ -494,7 +486,6 @@
         big.appendChild(b);
       }
 
-      // === Flocons SVG cristallins (25 éléments) ===
       const svgContainer = document.getElementById('snow-svg-container');
       const snowflakeSVG = (size, hue) => {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" style="overflow: visible;">
@@ -528,7 +519,6 @@
         svgContainer.appendChild(wrap);
       }
 
-      // === Étoiles scintillantes ===
       const sc = document.getElementById('stars-container');
       for (let i = 0; i < 26; i++) {
         const st = document.createElement('div');
@@ -541,48 +531,58 @@
       }
     });
 
+    // ============================================================================
+    // === 🔔 AMBIANCES SONORES — Détection auto du base path ===
+    // ============================================================================
     const ANAVEO_NOEL = (() => {
+      // 🎯 Détecte automatiquement le base path de l'app React
+      // Cherche le script principal (static/js/bundle.xxx.js) pour en déduire l'URL de base
+      const getBaseUrl = () => {
+        try {
+          const scripts = document.getElementsByTagName('script');
+          const mainScript = Array.from(scripts).find(s =>
+            s.src && s.src.includes('/static/js/')
+          );
+          if (mainScript) {
+            const url = new URL(mainScript.src);
+            // Retire "/static/js/..." pour garder uniquement le base path
+            return url.origin + url.pathname.replace(/\/static\/js\/.*$/, '');
+          }
+        } catch (e) {
+          console.warn('⚠️ Détection base path échouée, fallback sur origin');
+        }
+        // Fallback : origine du domaine
+        return window.location.origin;
+      };
+
+      const BASE_URL = getBaseUrl();
+      console.log('🌐 Base URL détectée :', BASE_URL);
+
+      // ✅ Chemins construits dynamiquement avec le base path
       const PLAYLIST = [
-        '/audio/noel/christmas-bells.mp3',
-        '/audio/noel/omg christmas.mp3',
-        '/audio/noel/merry.mp3'
+        BASE_URL + '/sounds/bells.mp3',
+        BASE_URL + '/sounds/christmas.mp3',
+        BASE_URL + '/sounds/merry.mp3'
       ];
+
       const INTERVAL_MS = 30 * 60 * 1000;
-      let ctx = null, muted = false, unlocked = false, timer = null, current = null;
-
-      function getCtx() {
-        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === 'suspended') ctx.resume();
-        return ctx;
-      }
-
-      function bell(freq, t0, dur = 0.7, vol = 0.22) {
-        const ac = getCtx(), master = ac.createGain();
-        master.gain.setValueAtTime(vol, t0);
-        master.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        master.connect(ac.destination);
-        [1, 2.76].forEach((mult, i) => {
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.type = 'sine'; o.frequency.value = freq * mult;
-          g.gain.value = i === 0 ? 1 : 0.35;
-          o.connect(g); g.connect(master);
-          o.start(t0); o.stop(t0 + dur);
-        });
-      }
-
-      function synthJingle() {
-        const ac = getCtx(), t = ac.currentTime + 0.05;
-        const E4=329.63,F4=349.23,G4=392,A4=440,C4=261.63,D4=293.66;
-        const seq = [E4,E4,E4, E4,E4,E4, E4,G4,C4,D4,E4, F4,F4,F4,F4,F4,E4,E4,E4,E4,D4,D4,E4,D4,G4];
-        seq.forEach((f, i) => bell(f, t + i * 0.26, 0.55, 0.18));
-      }
+      let muted = false, unlocked = false, timer = null, current = null;
 
       function playRandom() {
         if (muted) return;
         const src = PLAYLIST[Math.floor(Math.random() * PLAYLIST.length)];
+        console.log('🎵 Lecture tentée :', src);
         const a = new Audio(src);
-        a.volume = 0; current = a;
+        a.volume = 0;
+        current = a;
+
+        // ✅ Détection d'erreur réseau (404, format invalide...)
+        a.addEventListener('error', () => {
+          console.warn('❌ MP3 introuvable (silence) :', src);
+        });
+
         a.play().then(() => {
+          console.log('✅ Lecture MP3 réussie');
           const fadeIn = setInterval(() => {
             if (a.volume < 0.5) a.volume = Math.min(0.5, a.volume + 0.03);
             else clearInterval(fadeIn);
@@ -593,13 +593,14 @@
               if (a.volume <= 0) { clearInterval(fadeOut); a.pause(); }
             }, 100);
           }, 25000);
-        }).catch(() => synthJingle());
+        }).catch((err) => {
+          console.warn('⚠️ Lecture refusée par le navigateur :', err.name, err.message);
+        });
       }
 
       function unlock() {
         if (unlocked) return;
         unlocked = true;
-        getCtx();
         timer = setInterval(playRandom, INTERVAL_MS);
         document.removeEventListener('pointerdown', unlock);
         document.removeEventListener('keydown', unlock);
