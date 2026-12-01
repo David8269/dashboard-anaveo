@@ -88,230 +88,411 @@ const mmssToSeconds = (mmss) => {
 };
 
 // ============================================================================
-// === 🦃 HEADER TECH THANKSGIVING (TRANSPARENCE MAXIMISÉE) ===
+// === ❄️ SNOW LAYER — NEIGE AU PREMIER PLAN ===
+// ============================================================================
+function SnowLayer() {
+  const flakes = useMemo(
+    () =>
+      [...Array(26)].map(() => ({
+        left: Math.random() * 100,
+        size: 10 + Math.random() * 20,
+        dur: 7 + Math.random() * 11,
+        delay: -Math.random() * 16,
+        sway: Math.random() * 140 - 70,
+        char: Math.random() > 0.5 ? '❄' : '❅',
+        opacity: 0.4 + Math.random() * 0.5,
+        blur: Math.random() > 0.6 ? 2 : 0,
+      })),
+    []
+  );
+
+  return (
+    <Box
+      sx={{
+        position: 'fixed',
+        inset: 0,
+        pointerEvents: 'none',
+        zIndex: 9999,
+        overflow: 'hidden',
+      }}
+      aria-hidden="true"
+    >
+      {flakes.map((f, i) => (
+        <Box
+          key={i}
+          component="span"
+          sx={{
+            position: 'absolute',
+            top: '-8vh',
+            left: `${f.left}%`,
+            fontSize: `${f.size}px`,
+            color: '#ffffff',
+            opacity: f.opacity,
+            filter: f.blur ? `blur(${f.blur}px)` : 'none',
+            textShadow: '0 0 8px rgba(255,255,255,0.85), 0 0 16px rgba(154,209,255,0.5)',
+            animation: `snow-layer-fall ${f.dur}s linear ${f.delay}s infinite`,
+            '--sway': `${f.sway}px`,
+            willChange: 'transform, opacity',
+          }}
+        >
+          {f.char}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+// ============================================================================
+// === 🟢 BADGE CONNECTÉ ===
+// ============================================================================
+function StatusBadge({ isConnected }) {
+  const color = isConnected ? '#37b36a' : '#DC143C';
+  return (
+    <Box sx={{
+      position: 'absolute',
+      top: 20,
+      right: 20,
+      px: 2,
+      py: 0.5,
+      background: isConnected ? 'rgba(55, 179, 106, 0.2)' : 'rgba(220, 20, 60, 0.2)',
+      border: `1px solid ${isConnected ? 'rgba(55, 179, 106, 0.5)' : 'rgba(220, 20, 60, 0.5)'}`,
+      borderRadius: '12px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.5,
+      zIndex: 3,
+    }}>
+      <Box sx={{
+        width: 8,
+        height: 8,
+        borderRadius: '50%',
+        background: color,
+        boxShadow: `0 0 8px ${color}`,
+        animation: 'pulse-status 2s infinite',
+      }} />
+      <Typography sx={{
+        fontFamily: '"Rajdhani", sans-serif',
+        fontSize: '0.85rem',
+        color: color,
+        fontWeight: 700,
+        letterSpacing: '1px',
+      }}>
+        {isConnected ? 'Connecté' : 'Déconnecté'}
+      </Typography>
+    </Box>
+  );
+}
+
+// ============================================================================
+// === 🦉 HEADER FÉERIQUE NOËL (v9.1 — variables CSS) ===
 // ============================================================================
 function FestiveHeader({ isConnected }) {
   const [time, setTime] = useState(new Date());
-  const [energyPulse, setEnergyPulse] = useState({ h: 1, m: 1, s: 1 });
-  
+
   useEffect(() => {
     const timerId = setInterval(() => setTime(new Date()), 1000);
-    const pulseId = setInterval(() => {
-      setEnergyPulse({ h: 0.85 + Math.random() * 0.3, m: 0.85 + Math.random() * 0.3, s: 0.85 + Math.random() * 0.3 });
-    }, 150);
-    return () => { clearInterval(timerId); clearInterval(pulseId); };
+    return () => clearInterval(timerId);
   }, []);
-  
+
   const hours = time.getHours().toString().padStart(2, '0');
   const minutes = time.getMinutes().toString().padStart(2, '0');
   const seconds = time.getSeconds().toString().padStart(2, '0');
-  const dateStr = time.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const dateStr = time.toLocaleDateString('fr-FR', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  });
 
-  const TechElement = ({ color = '#DAA520' }) => (
-    <Box sx={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      mx: 0.5,
-      position: 'relative'
+  const daysUntilXmas = useMemo(() => {
+    const now = new Date();
+    const xmas = new Date(now.getFullYear(), 11, 25);
+    if (now > xmas) return 0;
+    return Math.ceil((xmas.getTime() - now.getTime()) / 86400000);
+  }, [time]);
+
+  const BAUBLES = {
+    red: {
+      body: 'radial-gradient(circle at 32% 26%, #ff9a9a 0%, #e0405a 35%, #C41E3A 62%, #8f1229 100%)',
+      glow: 'rgba(220, 20, 60, 0.55)',
+      digit: '#ffffff',
+      digitShadow: '0 0 10px rgba(255,255,255,0.7), 0 0 22px rgba(255, 120, 140, 0.8), 0 2px 5px rgba(0,0,0,0.7)',
+      label: 'rgba(255, 235, 235, 0.95)',
+    },
+    green: {
+      body: 'radial-gradient(circle at 32% 26%, #a8f0c0 0%, #4ecb7d 35%, #1f8a4c 62%, #0c5a30 100%)',
+      glow: 'rgba(55, 179, 106, 0.55)',
+      digit: '#ffffff',
+      digitShadow: '0 0 10px rgba(255,255,255,0.7), 0 0 22px rgba(140, 255, 180, 0.75), 0 2px 5px rgba(0,0,0,0.7)',
+      label: 'rgba(235, 255, 242, 0.95)',
+    },
+    gold: {
+      body: 'radial-gradient(circle at 32% 26%, #fff6c8 0%, #ffd75e 35%, #E6B422 62%, #9a7410 100%)',
+      glow: 'rgba(255, 215, 0, 0.55)',
+      digit: '#ffffff',
+      digitShadow: '0 0 10px rgba(255,255,255,0.75), 0 0 22px rgba(255, 240, 180, 0.85), 0 2px 5px rgba(0,0,0,0.7)',
+      label: 'rgba(255, 250, 235, 0.95)',
+    },
+  };
+
+  const Bauble = ({ value, label, variant, swayDur, swayDelay }) => {
+    const v = BAUBLES[variant];
+    return (
+      <Box sx={{
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        transformOrigin: 'top center',
+        animation: `bauble-sway ${swayDur}s ease-in-out infinite`,
+        animationDelay: `${swayDelay}s`,
+      }}>
+        <Box sx={{
+          width: '2px', height: 26,
+          background: 'linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255, 215, 0, 0.55))',
+          boxShadow: '0 0 6px rgba(255, 215, 0, 0.4)',
+        }} />
+        <Box sx={{
+          width: 10, height: 10, borderRadius: '50%',
+          border: '2px solid #E6B422',
+          boxShadow: '0 0 8px rgba(255, 215, 0, 0.6)',
+          mb: '-3px', zIndex: 1,
+        }} />
+        <Box sx={{
+          width: 18, height: 11,
+          background: 'linear-gradient(180deg, #FFF3B0, #E6B422 60%, #9a7410)',
+          borderRadius: '3px 3px 2px 2px',
+          boxShadow: '0 1px 4px rgba(0,0,0,0.5), 0 0 8px rgba(255, 215, 0, 0.4)',
+          zIndex: 1,
+        }} />
+        <Box sx={{
+          position: 'relative',
+          width: { xs: 96, md: 136 },
+          height: { xs: 96, md: 136 },
+          borderRadius: '50%',
+          background: v.body,
+          boxShadow: `0 0 30px ${v.glow}, 0 10px 26px rgba(0,0,0,0.55), inset -8px -12px 26px rgba(0,0,0,0.35), inset 6px 8px 18px rgba(255,255,255,0.25)`,
+          display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          overflow: 'hidden',
+          transition: 'box-shadow 0.3s ease',
+          '&:hover': {
+            boxShadow: `0 0 45px ${v.glow}, 0 12px 30px rgba(0,0,0,0.6), inset -8px -12px 26px rgba(0,0,0,0.35), inset 6px 8px 22px rgba(255,255,255,0.35)`,
+          },
+        }}>
+          <Box sx={{
+            position: 'absolute', top: '10%', left: '16%',
+            width: '34%', height: '22%',
+            background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.75), transparent 70%)',
+            borderRadius: '50%',
+            transform: 'rotate(-24deg)',
+            filter: 'blur(1px)',
+            pointerEvents: 'none',
+          }} />
+          <Box sx={{
+            position: 'absolute', top: -2, left: '22%', right: '22%', height: 10,
+            background: 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0))',
+            borderRadius: '0 0 50% 50%',
+            pointerEvents: 'none',
+          }} />
+          <Box sx={{
+            position: 'absolute', top: '22%', right: '20%',
+            width: 5, height: 5, borderRadius: '50%',
+            background: '#ffffff',
+            boxShadow: '0 0 8px #ffffff',
+            animation: 'tech-twinkle 2.4s ease-in-out infinite',
+            animationDelay: `${swayDelay}s`,
+            pointerEvents: 'none',
+          }} />
+          <Typography sx={{
+            fontFamily: '"Orbitron", sans-serif',
+            fontWeight: 800,
+            fontSize: { xs: '1.7rem', md: '2.5rem' },
+            color: v.digit,
+            textShadow: v.digitShadow,
+            letterSpacing: '2px',
+            lineHeight: 1,
+            position: 'relative', zIndex: 2,
+          }}>
+            {value}
+          </Typography>
+          <Typography sx={{
+            fontFamily: '"Rajdhani", sans-serif',
+            fontSize: { xs: '0.55rem', md: '0.7rem' },
+            color: v.label,
+            textTransform: 'uppercase',
+            letterSpacing: '3px',
+            fontWeight: 700,
+            mt: 0.6,
+            position: 'relative', zIndex: 2,
+          }}>
+            {label}
+          </Typography>
+        </Box>
+      </Box>
+    );
+  };
+
+  const BaubleColon = () => (
+    <Box sx={{
+      display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
+      gap: 1.6,
+      pt: '46px',
+      height: { xs: 142, md: 182 },
+      mx: { xs: 0.8, md: 1.6 },
     }}>
-      <Box sx={{ 
-        width: '3px', 
-        height: '20px', 
-        background: `linear-gradient(180deg, ${color} 0%, transparent 100%)`,
-        borderRadius: '2px',
-        boxShadow: `0 0 10px ${color}`,
-        animation: 'antenna-pulse 2s ease-in-out infinite'
+      <Box sx={{
+        width: 6, height: 6, borderRadius: '50%',
+        background: '#FFD700',
+        boxShadow: '0 0 10px #FFD700, 0 0 20px rgba(255, 215, 0, 0.6)',
+        animation: 'colon-blink 1s step-end infinite',
       }} />
-      <Box sx={{ 
-        width: '14px', 
-        height: '14px', 
-        background: `radial-gradient(circle, ${color} 0%, #3E2723 100%)`,
-        borderRadius: '50%',
-        border: `2px solid ${color}`,
-        boxShadow: `0 0 20px ${color}, inset 0 0 10px rgba(255,255,255,0.3)`,
-        position: 'relative',
-        zIndex: 2,
-        my: 0.5
-      }}>
-        <Box sx={{
-          position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: '6px', height: '6px', background: '#ffffff', borderRadius: '50%', opacity: 0.8
-        }} />
-      </Box>
-      <Box sx={{ 
-        width: '20px', 
-        height: '3px', 
-        background: `linear-gradient(90deg, transparent 0%, ${color} 50%, transparent 100%)`,
-        borderRadius: '2px',
-        boxShadow: `0 0 8px ${color}`
+      <Box sx={{
+        width: 6, height: 6, borderRadius: '50%',
+        background: '#FFD700',
+        boxShadow: '0 0 10px #FFD700, 0 0 20px rgba(255, 215, 0, 0.6)',
+        animation: 'colon-blink 1s step-end infinite 0.5s',
       }} />
     </Box>
   );
 
-  const TimeDigit = ({ value, label, color, pulseValue }) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', px: 1 }}>
-      <TechElement color={color} />
-      <Box sx={{ 
-        mx: 1.5, px: 2.5, py: 1.5, 
-        background: 'rgba(62, 39, 35, 0.5)', 
-        borderRadius: '16px', 
-        border: `1.5px solid ${color}60`, 
-        boxShadow: `0 0 25px ${color}40, inset 0 0 20px ${color}15`, 
-        minWidth: '90px', textAlign: 'center', position: 'relative', overflow: 'hidden',
-        backdropFilter: 'blur(8px)' 
-      }}>
-        <Box sx={{ 
-          position: 'absolute', top: 0, left: 0, right: 0, height: '50%', 
-          background: `linear-gradient(180deg, ${color}20 0%, transparent 100%)`, 
-          opacity: pulseValue, transition: 'opacity 0.15s' 
-        }} />
-        <Box sx={{
-          position: 'absolute', top: '5px', left: '5px', right: '5px', bottom: '5px',
-          border: `1px solid ${color}25`, borderRadius: '10px', pointerEvents: 'none'
-        }} />
-        <Typography sx={{ 
-          fontFamily: '"Orbitron", sans-serif', fontSize: { xs: '2rem', md: '3rem' }, fontWeight: 800, 
-          color: '#ffffff', textShadow: `0 0 10px ${color}, 0 0 20px ${color}80`, 
-          position: 'relative', zIndex: 2, letterSpacing: '4px' 
-        }}>
-          {value}
-        </Typography>
-        <Typography sx={{ 
-          fontFamily: '"Rajdhani", sans-serif', fontSize: '0.65rem', color: color, 
-          textTransform: 'uppercase', letterSpacing: '3px', fontWeight: 700, mt: 0.5, textShadow: `0 0 8px ${color}` 
-        }}>
-          {label}
-        </Typography>
-      </Box>
-      <TechElement color={color} />
-    </Box>
-  );
+  const bulbColors = ['#C41E3A', '#FFD700', '#37b36a', '#9AD1FF'];
 
   return (
     <Box sx={{
       position: 'relative',
-      background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.5) 0%, rgba(139, 69, 19, 0.3) 30%, rgba(210, 105, 30, 0.2) 70%, rgba(62, 39, 35, 0.5) 100%)',
-      backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
-      padding: { xs: '1.5rem 1rem', md: '2rem 2rem' }, borderRadius: '24px',
-      border: '1px solid rgba(218, 165, 32, 0.3)', borderTop: '2px solid #DAA520', borderBottom: '2px solid #8B4513',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(218, 165, 32, 0.1)',
-      overflow: 'hidden', mb: 3,
+      mb: 3,
+      background: 'var(--widget-bg)',
+      backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+      borderRadius: '20px',
+      border: '1px solid var(--widget-border)',
+      borderTop: '2px solid #FFD700',
+      boxShadow: 'var(--widget-shadow)',
+      p: 3,
+      overflow: 'hidden',
     }}>
-      <Box sx={{ position: 'absolute', top: 8, left: 8, fontSize: '1.5rem', opacity: 0.6, animation: 'circuit-pulse 4s ease-in-out infinite' }}>🍂</Box>
-      <Box sx={{ position: 'absolute', top: 8, right: 8, fontSize: '1.5rem', opacity: 0.6, animation: 'circuit-pulse 4s ease-in-out infinite 2s' }}>🌽</Box>
-      <Box sx={{ position: 'absolute', bottom: 8, left: 8, fontSize: '1.2rem', opacity: 0.5 }}>🌽</Box>
-      <Box sx={{ position: 'absolute', bottom: 8, right: 8, fontSize: '1.2rem', opacity: 0.5 }}>🍂</Box>
-      
-      <Box sx={{ 
-        position: 'absolute', top: '50%', left: '5%', right: '5%', height: '1px', 
-        background: 'linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.3), rgba(139, 69, 19, 0.3), transparent)', 
-        transform: 'translateY(-50%)' 
-      }} />
-      
-      {[...Array(8)].map((_, i) => {
-        const duration = 3 + Math.random() * 4;
-        const delay = Math.random() * 3;
-        return (
-          <Box key={i} sx={{ 
-            position: 'absolute', width: `${3 + Math.random() * 4}px`, height: `${3 + Math.random() * 4}px`,
-            background: `radial-gradient(circle, ${['#DAA520', '#8B4513', '#D2691E', '#DC143C'][i % 4]}, transparent)`,
-            borderRadius: '50%', bottom: '10%', left: `${10 + (i * 12)}%`, opacity: 0,
-            animation: `data-sparkle ${duration}s ease-out ${delay}s infinite`,
-            boxShadow: `0 0 10px ${['#DAA520', '#8B4513', '#D2691E'][i % 3]}`,
-          }} />
-        );
-      })}
+      <StatusBadge isConnected={isConnected} />
 
       <Box sx={{ position: 'relative', zIndex: 2 }}>
-        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', justifyContent: 'space-between', mb: 2, gap: 1 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <Box sx={{ fontSize: '2.5rem', animation: 'turkey-glow 2s ease-in-out infinite', filter: 'drop-shadow(0 0 15px rgba(218, 165, 32, 0.8))' }}>🦃</Box>
-            <Box>
-              <Typography sx={{ 
-                fontFamily: '"Orbitron", sans-serif', fontSize: { xs: '1.8rem', md: '2.5rem' }, fontWeight: 900, 
-                background: 'linear-gradient(135deg, #DAA520 0%, #FF8C00 50%, #8B4513 100%)', 
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', 
-                letterSpacing: '0.08em', textShadow: '0 0 30px rgba(218, 165, 32, 0.5)', lineHeight: 1 
-              }}>
-                HAPPY THANKSGIVING !
-              </Typography>
-              <Typography sx={{ 
-                fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1.2rem', md: '1.6rem' }, color: '#DAA520', 
-                letterSpacing: '1px', fontWeight: 600, textShadow: '0 0 10px rgba(218, 165, 32, 0.6)', 
-                display: 'flex', alignItems: 'center', gap: 0.5 
-              }}>
-                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>🍂</span> 
-                Le temps de la gratitude et du partage est arrivé !
-                <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>🍂</span>
-              </Typography>
-            </Box>
-          </Box>
-
-          <Box sx={{ 
-            px: 3, py: 1.5, background: 'rgba(0, 0, 0, 0.4)', borderRadius: '16px', 
-            border: '1px solid rgba(218, 165, 32, 0.3)', boxShadow: '0 0 20px rgba(218, 165, 32, 0.15)' 
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1, pr: { xs: 0, md: 12 } }}>
+          <Box sx={{
+            fontSize: '2rem',
+            animation: 'turkey-glow 2s ease-in-out infinite',
+            filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 0.8))',
+          }}>🦉</Box>
+          <Typography sx={{
+            fontFamily: '"Cinzel Decorative", serif',
+            fontSize: { xs: '1.4rem', md: '1.8rem' },
+            fontWeight: 900,
+            color: '#FFD700',
+            textShadow: '0 0 15px rgba(255, 215, 0, 0.5)',
+            lineHeight: 1.2,
           }}>
-            <Typography sx={{ 
-              fontFamily: '"Rajdhani", sans-serif', fontSize: { xs: '1rem', md: '1.3rem' }, color: '#DAA520', 
-              fontWeight: 700, textTransform: 'capitalize', letterSpacing: '1.5px', textShadow: '0 0 12px rgba(218, 165, 32, 0.8)' 
-            }}>
-               📅 {dateStr}
-            </Typography>
-          </Box>
+            JOYEUX NOËL DE LA PART DE TOUT LE CENTRE DE SERVICES!
+          </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2, gap: 1 }}>
-          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.4))' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.7 }}>🎃</Typography>
-          <Box sx={{ width: '8px', height: '8px', background: '#DAA520', borderRadius: '50%', boxShadow: '0 0 10px #DAA520' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.7 }}>🦃</Typography>
-          <Box sx={{ width: '8px', height: '8px', background: '#8B4513', borderRadius: '50%', boxShadow: '0 0 10px #8B4513' }} />
-          <Typography sx={{ fontSize: '1rem', opacity: 0.7 }}>🎃</Typography>
-          <Box sx={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(218, 165, 32, 0.4), transparent)' }} />
+        <Typography sx={{
+          fontFamily: '"Rajdhani", sans-serif',
+          fontSize: { xs: '0.95rem', md: '1.1rem' },
+          color: '#9AD1FF',
+          letterSpacing: '1px',
+          fontWeight: 600,
+          textShadow: '0 0 10px rgba(154, 209, 255, 0.6)',
+          mb: 2,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 0.5,
+        }}>
+          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>❄️</span>
+          Sapin, hotte, vin chaud et tickets résolus : le CDS répond à vos appels tout au long des fêtes !
+          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>❄️</span>
+        </Typography>
+
+        <Box sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: { xs: 'flex-start', md: 'center' },
+          justifyContent: 'space-between',
+          mb: 2,
+          gap: 1.5,
+          px: 2.5,
+          py: 1.2,
+          background: 'var(--widget-card-bg)',
+          borderRadius: '16px',
+          border: '1px solid var(--widget-border-soft)',
+        }}>
+          <Typography sx={{
+            fontFamily: '"Rajdhani", sans-serif',
+            fontSize: { xs: '0.95rem', md: '1.15rem' },
+            color: '#FFD700',
+            fontWeight: 700,
+            textTransform: 'capitalize',
+            letterSpacing: '1.5px',
+            textShadow: '0 0 12px rgba(255, 215, 0, 0.8)',
+          }}>
+            📅 {dateStr}
+          </Typography>
+          <Typography sx={{
+            fontFamily: '"Orbitron", sans-serif',
+            fontSize: { xs: '0.75rem', md: '0.85rem' },
+            color: '#37b36a',
+            fontWeight: 700,
+            letterSpacing: '1px',
+            textShadow: '0 0 10px rgba(55, 179, 106, 0.7)',
+          }}>
+            🎄 J-{daysUntilXmas} avant Noël
+          </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: { xs: 1, md: 2 }, py: 1 }}>
-          <TimeDigit value={hours} label="Heures" color="#DAA520" pulseValue={energyPulse.h} />
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mx: 1 }}>
-            <Box sx={{ width: '12px', height: '12px', background: '#DAA520', borderRadius: '50%', boxShadow: '0 0 15px #DAA520, 0 0 30px #DAA520', animation: 'separator-pulse 1s ease-in-out infinite' }} />
-            <Box sx={{ width: '12px', height: '12px', background: '#DAA520', borderRadius: '50%', boxShadow: '0 0 15px #DAA520, 0 0 30px #DAA520', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
+        <Box sx={{ position: 'relative', pt: '10px', pb: 1 }}>
+          <Box sx={{
+            position: 'absolute', top: 0, left: '4%', right: '4%', height: 2,
+            background: 'linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5) 12%, rgba(255,255,255,0.65) 50%, rgba(255, 215, 0, 0.5) 88%, transparent)',
+            boxShadow: '0 0 8px rgba(255, 215, 0, 0.35)',
+          }} />
+          <Box sx={{
+            position: 'absolute', top: -3, left: '4%', right: '4%',
+            display: 'flex', justifyContent: 'space-between',
+            pointerEvents: 'none',
+          }}>
+            {[...Array(13)].map((_, i) => (
+              <Box key={i} sx={{
+                width: 7, height: 7, borderRadius: '50%',
+                background: bulbColors[i % 4],
+                boxShadow: `0 0 8px ${bulbColors[i % 4]}, 0 0 16px ${bulbColors[i % 4]}80`,
+                animation: 'bulb-twinkle 2s ease-in-out infinite',
+                animationDelay: `${i * 0.18}s`,
+              }} />
+            ))}
           </Box>
-          <TimeDigit value={minutes} label="Minutes" color="#8B4513" pulseValue={energyPulse.m} />
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mx: 1 }}>
-            <Box sx={{ width: '12px', height: '12px', background: '#D2691E', borderRadius: '50%', boxShadow: '0 0 15px #D2691E, 0 0 30px #D2691E', animation: 'separator-pulse 1s ease-in-out infinite' }} />
-            <Box sx={{ width: '12px', height: '12px', background: '#D2691E', borderRadius: '50%', boxShadow: '0 0 15px #D2691E, 0 0 30px #D2691E', animation: 'separator-pulse 1s ease-in-out infinite 0.5s' }} />
+
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            gap: { xs: 0.4, md: 0.8 },
+            flexWrap: 'wrap',
+            mt: '2px',
+          }}>
+            <Bauble value={hours} label="Heures" variant="red" swayDur={4.2} swayDelay={0} />
+            <BaubleColon />
+            <Bauble value={minutes} label="Minutes" variant="green" swayDur={4.8} swayDelay={0.6} />
+            <BaubleColon />
+            <Bauble value={seconds} label="Secondes" variant="gold" swayDur={5.4} swayDelay={1.2} />
           </Box>
-          <TimeDigit value={seconds} label="Secondes" color="#D2691E" pulseValue={energyPulse.s} />
         </Box>
       </Box>
 
       <style>{`
-        @keyframes antenna-pulse { 0%, 100% { opacity: 0.6; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.1); } }
-        @keyframes turkey-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(218, 165, 32, 1)); transform: scale(1.05); } }
+        @keyframes bauble-sway { 0%, 100% { transform: rotate(2.2deg); } 50% { transform: rotate(-2.2deg); } }
+        @keyframes bulb-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+        @keyframes colon-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
+        @keyframes turkey-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1)); transform: scale(1.05); } }
         @keyframes tech-twinkle { 0%, 100% { opacity: 0.5; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
-        @keyframes separator-pulse { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
-        @keyframes data-sparkle { 0% { transform: translateY(0) scale(0); opacity: 0; } 20% { opacity: 1; transform: translateY(-20px) scale(1); } 100% { transform: translateY(-100px) scale(0); opacity: 0; } }
-        @keyframes circuit-pulse { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
       `}</style>
     </Box>
   );
 }
 
-// 🍂 Flux de Données Festif (Thème Thanksgiving)
-function DataStream({ delay = 0, top = '10%' }) {
-  return (
-    <Box sx={{ position: 'fixed', top: top, left: '-100px', fontFamily: 'Orbitron, monospace', fontSize: '0.8rem', color: '#DAA520', opacity: 0.4, pointerEvents: 'none', zIndex: 5, animation: `data-flow 20s linear ${delay}s infinite`, textShadow: '0 0 10px rgba(218, 165, 32, 0.5)' }}>
-      🦃 Happy Thanksgiving 🦃 
-      <style>{`@keyframes data-flow { 0% { left: -100px; transform: translateY(0); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { left: calc(100vw + 100px); transform: translateY(-20px); opacity: 0; } }`}</style>
-    </Box>
-  );
-}
-
 // ============================================================================
-// === SCHEDULERS & WEBSOCKET (Logique 100% préservée) ===
+// === SCHEDULERS & WEBSOCKET ===
 // ============================================================================
-const useDailyResetScheduler = (resetFn) => { 
+const useDailyResetScheduler = (resetFn) => {
   useEffect(() => {
     const scheduleNextReset = () => {
       const now = new Date();
@@ -377,7 +558,12 @@ const useWebSocketData = (url, onLostCall) => {
   const saveCallsToStorage = (calls) => {
     try {
       const key = getStorageKey();
-      const serializableCalls = calls.map(call => ({ ...call, startTime: call.startTime?.toISOString() || null, endTime: call.endTime?.toISOString() || null, receivedAt: call.receivedAt?.toISOString() || null }));
+      const serializableCalls = calls.map(call => ({
+        ...call,
+        startTime: call.startTime?.toISOString() || null,
+        endTime: call.endTime?.toISOString() || null,
+        receivedAt: call.receivedAt?.toISOString() || null,
+      }));
       localStorage.setItem(key, JSON.stringify(serializableCalls));
     } catch (e) { console.warn('[Storage] ⚠️ Sauvegarde échouée', e); }
   };
@@ -394,7 +580,12 @@ const useWebSocketData = (url, onLostCall) => {
         const stored = localStorage.getItem(key);
         if (stored) {
           const parsed = JSON.parse(stored);
-          const loadedCalls = parsed.map(call => ({ ...call, startTime: call.startTime ? new Date(call.startTime) : null, endTime: call.endTime ? new Date(call.endTime) : null, receivedAt: call.receivedAt ? new Date(call.receivedAt) : null })).filter(call => call.startTime && call.id);
+          const loadedCalls = parsed.map(call => ({
+            ...call,
+            startTime: call.startTime ? new Date(call.startTime) : null,
+            endTime: call.endTime ? new Date(call.endTime) : null,
+            receivedAt: call.receivedAt ? new Date(call.receivedAt) : null,
+          })).filter(call => call.startTime && call.id);
           for (const call of loadedCalls) { if (!seen.has(call.id)) { seen.add(call.id); calls.push(call); } }
         }
       } catch (e) { console.warn(`[Storage] ⚠️ Chargement échoué pour ${key}`, e); localStorage.removeItem(key); }
@@ -403,12 +594,17 @@ const useWebSocketData = (url, onLostCall) => {
   };
 
   const resetDailyData = () => { setDailyCalls([]); setLastUpdate(null); };
-  const resetWeeklyData = () => { setAllCalls([]); setDailyCalls([]); setWeeklyCalls([]); setLastUpdate(null); Object.keys(localStorage).filter(k => k.startsWith('callData_')).forEach(k => localStorage.removeItem(k)); };
+  const resetWeeklyData = () => {
+    setAllCalls([]); setDailyCalls([]); setWeeklyCalls([]); setLastUpdate(null);
+    Object.keys(localStorage).filter(k => k.startsWith('callData_')).forEach(k => localStorage.removeItem(k));
+  };
   const stopPing = () => { if (pingIntervalRef.current) { clearInterval(pingIntervalRef.current); pingIntervalRef.current = null; } };
   const startPing = () => {
     stopPing();
     pingIntervalRef.current = setInterval(() => {
-      if (wsRef.current?.readyState === WebSocket.OPEN) { try { wsRef.current.send(JSON.stringify({ type: 'keepalive', ts: Date.now() })); } catch (e) {} }
+      if (wsRef.current?.readyState === WebSocket.OPEN) {
+        try { wsRef.current.send(JSON.stringify({ type: 'keepalive', ts: Date.now() })); } catch (e) {}
+      }
     }, 45000);
   };
 
@@ -420,10 +616,13 @@ const useWebSocketData = (url, onLostCall) => {
       if (!isMountedRef.current) return;
       setError(null); setIsConnected(false);
       wsRef.current = new WebSocket(url);
-      connectionTimeoutRef.current = setTimeout(() => { if (wsRef.current?.readyState === WebSocket.CONNECTING) wsRef.current?.close(); }, 10000);
+      connectionTimeoutRef.current = setTimeout(() => {
+        if (wsRef.current?.readyState === WebSocket.CONNECTING) wsRef.current?.close();
+      }, 10000);
       wsRef.current.onopen = () => {
         if (!isMountedRef.current) return;
-        clearTimeout(connectionTimeoutRef.current); setIsConnected(true); setError(null); reconnectAttemptsRef.current = 0; startPing();
+        clearTimeout(connectionTimeoutRef.current);
+        setIsConnected(true); setError(null); reconnectAttemptsRef.current = 0; startPing();
         try { wsRef.current.send(JSON.stringify({ type: "subscribe", topic: "cdr/live" })); } catch (err) {}
       };
       wsRef.current.onmessage = (event) => {
@@ -435,9 +634,13 @@ const useWebSocketData = (url, onLostCall) => {
           if (!cdr || !cdr.startTime || !cdr.id) return;
           const callWithSec = { ...cdr, receivedAt: new Date() };
           let isLostCall = false;
-          if (cdr.callType === 'ABSYS' && !isLunchBreak(cdr.startTime) && !isAfterHours(cdr.startTime)) isLostCall = cdr.durationSec >= 59;
+          if (cdr.callType === 'ABSYS' && !isLunchBreak(cdr.startTime) && !isAfterHours(cdr.startTime))
+            isLostCall = cdr.durationSec >= 59;
           if (isInBusinessHours(cdr.startTime)) {
-            setAllCalls(prev => { if (prev.some(call => call.id === callWithSec.id)) return prev; const updated = [...prev, callWithSec]; saveCallsToStorage(updated); return updated; });
+            setAllCalls(prev => {
+              if (prev.some(call => call.id === callWithSec.id)) return prev;
+              const updated = [...prev, callWithSec]; saveCallsToStorage(updated); return updated;
+            });
             setDailyCalls(prev => prev.some(call => call.id === callWithSec.id) ? prev : [...prev, callWithSec]);
             setWeeklyCalls(prev => prev.some(call => call.id === callWithSec.id) ? prev : [...prev, callWithSec]);
             if (isLostCall && onLostCall) onLostCall(callWithSec.id);
@@ -446,7 +649,11 @@ const useWebSocketData = (url, onLostCall) => {
         }
       };
       wsRef.current.onerror = () => { if (isMountedRef.current) setIsConnected(false); };
-      wsRef.current.onclose = (e) => { if (!isMountedRef.current) return; setIsConnected(false); stopPing(); if (e.code !== 1000 && isMountedRef.current) { reconnectAttemptsRef.current += 1; connect(); } };
+      wsRef.current.onclose = (e) => {
+        if (!isMountedRef.current) return;
+        setIsConnected(false); stopPing();
+        if (e.code !== 1000 && isMountedRef.current) { reconnectAttemptsRef.current += 1; connect(); }
+      };
     }, delay);
   };
 
@@ -455,82 +662,123 @@ const useWebSocketData = (url, onLostCall) => {
     const storedCalls = loadCallsFromStorage(); setAllCalls(storedCalls);
     const today = new Date(); const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 0);
     setDailyCalls(storedCalls.filter(call => call.startTime && call.startTime >= startOfToday));
-    const startOfWeek = new Date(today); const day = startOfWeek.getDay(); const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1);
+    const startOfWeek = new Date(today); const day = startOfWeek.getDay();
+    const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1);
     startOfWeek.setDate(diff); startOfWeek.setHours(0, 0, 0, 0);
     setWeeklyCalls(storedCalls.filter(call => call.startTime && call.startTime >= startOfWeek));
     connect();
-    return () => { isMountedRef.current = false; if (wsRef.current) wsRef.current.close(1000, 'Unmount'); if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current); if (connectionTimeoutRef.current) clearTimeout(connectionTimeoutRef.current); stopPing(); };
+    return () => {
+      isMountedRef.current = false;
+      if (wsRef.current) wsRef.current.close(1000, 'Unmount');
+      if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
+      if (connectionTimeoutRef.current) clearTimeout(connectionTimeoutRef.current);
+      stopPing();
+    };
   }, [url]);
 
-  const reconnect = () => { reconnectAttemptsRef.current = 0; if (wsRef.current) wsRef.current.close(1000, 'Manual reconnect'); if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current); stopPing(); connect(); };
+  const reconnect = () => {
+    reconnectAttemptsRef.current = 0;
+    if (wsRef.current) wsRef.current.close(1000, 'Manual reconnect');
+    if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
+    stopPing(); connect();
+  };
   return { dailyCalls, weeklyCalls, allCalls, lastUpdate, isConnected, error, reconnect, halfHourSlots, resetDailyData, resetWeeklyData };
 };
 
 const playSound = (filename, context = '', volume = 0.8) => {
-  try { const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/${filename}`); audio.volume = volume; audio.play().catch(e => console.warn(`[Son] Échec lecture ${filename}:`, e.message)); } 
-  catch (error) { console.error(`[Son] Erreur :`, error); }
+  try {
+    const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/${filename}`);
+    audio.volume = volume;
+    audio.play().catch(e => console.warn(`[Son] Échec lecture ${filename}:`, e.message));
+  } catch (error) { console.error(`[Son] Erreur :`, error); }
 };
 
 // ============================================================================
-// === COMPOSANT PRINCIPAL APP ===
+// === APP — 🔊 AMBIANCES SONORES + ❄️ NEIGE + 🌲 FOND HIBOU + 🎨 VARIABLES CSS ===
 // ============================================================================
 const App = () => {
   const WS_URL = 'wss://cds-on3cx.anaveo.com/cdr-ws/';
   const prevEmployeesRef = useRef([]);
-  const [audioUnlocked, setAudioUnlocked] = useState(false);
+  const audioWarmedRef = useRef(false);
   const scheduledTimeoutsRef = useRef([]);
 
   useEffect(() => {
     let hideScrollTimeout;
-    const handleScroll = () => { document.body.classList.add('show-scrollbar'); clearTimeout(hideScrollTimeout); hideScrollTimeout = setTimeout(() => document.body.classList.remove('show-scrollbar'), 1000); };
+    const handleScroll = () => {
+      document.body.classList.add('show-scrollbar');
+      clearTimeout(hideScrollTimeout);
+      hideScrollTimeout = setTimeout(() => document.body.classList.remove('show-scrollbar'), 1000);
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => { window.removeEventListener('scroll', handleScroll); clearTimeout(hideScrollTimeout); };
   }, []);
 
-  const unlockAudio = () => {
-    if (audioUnlocked) return;
-    const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/silent.wav`);
-    audio.play().then(() => setAudioUnlocked(true)).catch(() => {});
+  const warmUpAudio = () => {
+    if (audioWarmedRef.current) return;
+    audioWarmedRef.current = true;
+    try {
+      const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/silent.wav`);
+      audio.volume = 0.01;
+      audio.play().catch(() => {});
+    } catch (e) {}
   };
 
   useEffect(() => {
-    const unlock = () => unlockAudio();
+    const unlock = () => warmUpAudio();
     ['click', 'keydown', 'touchstart'].forEach(e => window.addEventListener(e, unlock, { once: true }));
     return () => ['click', 'keydown', 'touchstart'].forEach(e => window.removeEventListener(e, unlock));
   }, []);
 
   const handleLostCall = (callId) => {
-    const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/fatality.mp3`); 
-    audio.volume = 0.9; audio.play().catch(() => {
-      // Fallback si le fichier n'existe pas encore
+    const audio = new Audio(`${process.env.PUBLIC_URL}/sounds/fatality.mp3`);
+    audio.volume = 0.9;
+    audio.play().catch(() => {
       const fallback = new Audio(`${process.env.PUBLIC_URL}/sounds/fatality.mp3`);
       fallback.volume = 0.9; fallback.play().catch(() => {});
     });
   };
 
-  const { dailyCalls, weeklyCalls, lastUpdate, isConnected, error, reconnect, halfHourSlots } = useWebSocketData(WS_URL, handleLostCall);
+  const { dailyCalls, weeklyCalls, lastUpdate, isConnected, error, reconnect, halfHourSlots } =
+    useWebSocketData(WS_URL, handleLostCall);
   useDailyResetScheduler(() => {});
   useWeeklyResetScheduler(() => {});
   const { employees, callVolumes, kpi } = useCallAggregates(dailyCalls, halfHourSlots);
 
   const slaDataForChart = useMemo(() => {
-    const template = [{ dayLabel: 'Lun', inbound: 0, outbound: 0 }, { dayLabel: 'Mar', inbound: 0, outbound: 0 }, { dayLabel: 'Mer', inbound: 0, outbound: 0 }, { dayLabel: 'Jeu', inbound: 0, outbound: 0 }, { dayLabel: 'Ven', inbound: 0, outbound: 0 }];
+    const template = [
+      { dayLabel: 'Lun', inbound: 0, outbound: 0 },
+      { dayLabel: 'Mar', inbound: 0, outbound: 0 },
+      { dayLabel: 'Mer', inbound: 0, outbound: 0 },
+      { dayLabel: 'Jeu', inbound: 0, outbound: 0 },
+      { dayLabel: 'Ven', inbound: 0, outbound: 0 },
+    ];
     const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
     return weeklyCalls.reduce((acc, call) => {
       if (!call.startTime || !['CDS_IN', 'CDS_OUT'].includes(call.callType)) return acc;
       const dayLabel = dayNames[call.startTime.getDay()];
       const day = acc.find(d => d.dayLabel === dayLabel);
-      if (day) { if (call.callType === 'CDS_IN') day.inbound += 1; else if (call.callType === 'CDS_OUT') day.outbound += 1; }
+      if (day) {
+        if (call.callType === 'CDS_IN') day.inbound += 1;
+        else if (call.callType === 'CDS_OUT') day.outbound += 1;
+      }
       return acc;
     }, [...template]);
   }, [weeklyCalls]);
 
-  const isInboundAHTCritical = useMemo(() => getInboundAHTColor(mmssToSeconds(kpi.avgInboundAHT)) === 'error', [kpi.avgInboundAHT]);
-  const isOutboundAHTCritical = useMemo(() => getOutboundAHTColor(mmssToSeconds(kpi.avgOutboundAHT)) === 'error', [kpi.avgOutboundAHT]);
-  const isAbandonRateCritical = useMemo(() => isAbandonCritical(kpi.abandonRate), [kpi.abandonRate]);
+  const isInboundAHTCritical = useMemo(
+    () => getInboundAHTColor(mmssToSeconds(kpi.avgInboundAHT)) === 'error',
+    [kpi.avgInboundAHT]
+  );
+  const isOutboundAHTCritical = useMemo(
+    () => getOutboundAHTColor(mmssToSeconds(kpi.avgOutboundAHT)) === 'error',
+    [kpi.avgOutboundAHT]
+  );
+  const isAbandonRateCritical = useMemo(
+    () => isAbandonCritical(kpi.abandonRate),
+    [kpi.abandonRate]
+  );
 
   useEffect(() => {
-    if (!audioUnlocked) return;
     scheduledTimeoutsRef.current.forEach(id => clearTimeout(id));
     scheduledTimeoutsRef.current = [];
     const scheduleSoundAt = (targetHour, targetMinute, soundFile, label, allowedDays = null) => {
@@ -538,9 +786,14 @@ const App = () => {
       let scheduledTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), targetHour, targetMinute, 0, 0);
       if (Array.isArray(allowedDays) && allowedDays.length > 0) {
         let attempts = 0, found = false;
-        while (attempts < 7) { if (allowedDays.includes(scheduledTime.getDay()) && scheduledTime > now) { found = true; break; } scheduledTime.setDate(scheduledTime.getDate() + 1); attempts++; }
+        while (attempts < 7) {
+          if (allowedDays.includes(scheduledTime.getDay()) && scheduledTime > now) { found = true; break; }
+          scheduledTime.setDate(scheduledTime.getDate() + 1); attempts++;
+        }
         if (!found) scheduledTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, targetHour, targetMinute, 0, 0);
-      } else { if (scheduledTime <= now) scheduledTime.setDate(scheduledTime.getDate() + 1); }
+      } else {
+        if (scheduledTime <= now) scheduledTime.setDate(scheduledTime.getDate() + 1);
+      }
       const delay = Math.max(scheduledTime.getTime() - now.getTime(), 100);
       const timeoutId = setTimeout(() => {
         const currentDate = new Date();
@@ -556,7 +809,7 @@ const App = () => {
       scheduleSoundAt(12, 30, 'pause.mp3', 'Pause déjeuner', [1, 2, 3, 4, 5]),
       scheduleSoundAt(14, 0, 'reprise.mp3', 'Reprise après pause', [1, 2, 3, 4, 5]),
       scheduleSoundAt(18, 0, 'fin.mp3', 'Fin journée (Lun-Jeu)', [1, 2, 3, 4]),
-      scheduleSoundAt(17, 0, 'fin.mp3', 'Fin journée (Vendredi)', [5])
+      scheduleSoundAt(17, 0, 'fin.mp3', 'Fin journée (Vendredi)', [5]),
     ];
     const handleVisibilityChange = () => {
       if (!document.hidden) {
@@ -566,212 +819,275 @@ const App = () => {
           scheduleSoundAt(12, 30, 'pause.mp3', 'Pause déjeuner', [1, 2, 3, 4, 5]),
           scheduleSoundAt(14, 0, 'reprise.mp3', 'Reprise après pause', [1, 2, 3, 4, 5]),
           scheduleSoundAt(18, 0, 'fin.mp3', 'Fin journée (Lun-Jeu)', [1, 2, 3, 4]),
-          scheduleSoundAt(17, 0, 'fin.mp3', 'Fin journée (Vendredi)', [5])
+          scheduleSoundAt(17, 0, 'fin.mp3', 'Fin journée (Vendredi)', [5]),
         ];
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => { document.removeEventListener('visibilitychange', handleVisibilityChange); scheduledTimeoutsRef.current.forEach(id => clearTimeout(id)); };
-  }, [audioUnlocked]);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      scheduledTimeoutsRef.current.forEach(id => clearTimeout(id));
+    };
+  }, []);
 
   useEffect(() => {
-    if (!audioUnlocked || employees.length === 0) return;
+    if (employees.length === 0) return;
     const totalCalls = kpi.totalAnsweredCalls + kpi.missedCallsTotal + kpi.totalOutboundCalls;
     if (totalCalls < 50) return;
     const prevEmployees = prevEmployeesRef.current;
-    const currentTop = employees.reduce((top, a) => (a.inbound + a.outbound) > (top?.inbound + top?.outbound || 0) ? a : top, null);
-    const prevTop = prevEmployees.reduce((top, a) => (a.inbound + a.outbound) > (top?.inbound + top?.outbound || 0) ? a : top, null);
+    const currentTop = employees.reduce((top, a) =>
+      (a.inbound + a.outbound) > (top?.inbound + top?.outbound || 0) ? a : top, null);
+    const prevTop = prevEmployees.reduce((top, a) =>
+      (a.inbound + a.outbound) > (top?.inbound + top?.outbound || 0) ? a : top, null);
     if (currentTop && (!prevTop || prevTop.name !== currentTop.name)) {
-      const allowedFirstNames = new Set(['xavier', 'rana', 'romain', 'nicolas', 'julien', 'benjamin', 'malik','marina','vivien','kévin','christophe','gwenaëlle']);
+      const allowedFirstNames = new Set(['xavier', 'rana', 'romain', 'nicolas', 'julien', 'benjamin', 'malik', 'marina', 'vivien', 'kévin', 'christophe', 'gwenaëlle']);
       const firstName = currentTop.name.split(' ')[0]?.toLowerCase() || '';
       const soundToPlay = allowedFirstNames.has(firstName) ? `${firstName}.mp3` : 'passage.mp3';
       playSound(soundToPlay, `Top agent : ${currentTop.name}`);
     }
     prevEmployeesRef.current = [...employees];
-  }, [employees, audioUnlocked, kpi]);
+  }, [employees, kpi]);
+
+  // Style commun des conteneurs widgets — CONSOMME LES VARIABLES CSS
+  const widgetBoxSx = {
+    mb: 3,
+    background: 'var(--widget-bg)',
+    backdropFilter: 'blur(20px)',
+    WebkitBackdropFilter: 'blur(20px)',
+    borderRadius: '20px',
+    border: '1px solid var(--widget-border)',
+    borderTop: '2px solid #FFD700',
+    boxShadow: 'var(--widget-shadow)',
+    p: 3,
+    position: 'relative',
+  };
+
+  const bareWidgetSx = {
+    mb: 3,
+    width: '100%',
+    background: 'transparent',
+    border: 'none',
+    boxShadow: 'none',
+    p: 0,
+  };
 
   return (
     <>
-      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-      
-      {/* 🦃 ARRIÈRE-PLAN PUR (Sans aucun calque de flou ou d'effet par-dessus, comme demandé) */}
-      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundImage: `url('${process.env.PUBLIC_URL}/images/thanksgiving-turkey-bg.png')`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed', zIndex: 0 }} />
-      
-      <DataStream delay={0} top="15%" />
-      <DataStream delay={7} top="35%" />
-      <DataStream delay={14} top="55%" />
-      
-      <Box id="particles-container">
-        {[...Array(60)].map((_, i) => {
-          const colors = ['particle-pumpkin', 'particle-gold', 'particle-leaf'];
-          const randomColor = colors[Math.floor(Math.random() * colors.length)];
-          const duration = 8 + Math.random() * 12;
-          const delay = Math.random() * 10;
-          
-          return (
-            <div 
-              key={i} 
-              className={`anaveo-particle ${randomColor}`} 
-              style={{ 
-                left: `${Math.random() * 100}%`,
-                width: `${4 + Math.random() * 12}px`,
-                height: `${4 + Math.random() * 12}px`,
-                position: 'fixed',
-                bottom: '-20px',
-                borderRadius: '50%',
-                opacity: 0,
-                pointerEvents: 'none',
-                zIndex: 3,
-                animation: `float-festive ${duration}s linear ${delay}s infinite`
-              }} 
-            />
-          );
-        })}
-      </Box>
+      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet" />
 
-      <Box 
+      {/* ❄️ NEIGE AU PREMIER PLAN */}
+      <SnowLayer />
+
+      <Box
         className="dashboard-scroll"
-        sx={{ 
-          minHeight: '100vh', maxHeight: '100vh', overflowY: 'auto', py: { xs: 2, md: 3 }, 
-          position: 'relative', zIndex: 10, color: '#ffffff', fontFamily: '"Inter", sans-serif', px: { xs: 1, sm: 1.5, md: 2 } 
+        sx={{
+          minHeight: '100vh', maxHeight: '100vh', overflowY: 'auto',
+          py: { xs: 2, md: 3 },
+          position: 'relative', zIndex: 10, color: '#ffffff',
+          fontFamily: '"Inter", sans-serif', px: { xs: 1, sm: 1.5, md: 2 },
         }}
       >
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
-          
+
           <FestiveHeader isConnected={isConnected} />
-          
+
           {!isConnected && (
-            <Box sx={{ mb: 3, p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: '16px', border: '2px solid rgba(218, 165, 32, 0.6)', background: 'rgba(62, 39, 35, 0.6)', backdropFilter: 'blur(12px)', animation: 'alert-pulse 2s infinite' }}>
-              <Typography sx={{ color: '#ffffff', fontWeight: 700, fontFamily: '"Orbitron", sans-serif', letterSpacing: '1px', textShadow: '0 0 10px rgba(218, 165, 32, 0.8)' }}>⚠️ CONNEXION WEBSOCKET PERDUE</Typography>
-              <Button size="small" variant="outlined" onClick={reconnect} sx={{ background: 'linear-gradient(135deg, rgba(139, 69, 19, 0.8), rgba(218, 165, 32, 0.6))', color: '#ffffff', border: '1.5px solid rgba(218, 165, 32, 0.6)', '&:hover': { background: 'linear-gradient(135deg, rgba(160, 82, 45, 0.9), rgba(255, 215, 0, 0.7))' } }}>🔄 Reconnecter</Button>
+            <Box sx={{
+              mb: 3, p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2,
+              borderRadius: '16px', border: '2px solid var(--widget-border)',
+              background: 'var(--widget-bg)', backdropFilter: 'blur(18px)',
+              boxShadow: 'var(--widget-shadow)',
+              animation: 'alert-pulse 2s infinite',
+            }}>
+              <Typography sx={{
+                color: '#ffffff', fontWeight: 700,
+                fontFamily: '"Orbitron", sans-serif', letterSpacing: '1px',
+                textShadow: '0 0 10px rgba(255, 215, 0, 0.8), 0 2px 6px rgba(0,0,0,0.9)',
+              }}>⚠️ CONNEXION WEBSOCKET PERDUE</Typography>
+              <Button size="small" variant="outlined" onClick={reconnect} sx={{
+                background: 'linear-gradient(135deg, rgba(196, 30, 58, 0.8), rgba(255, 215, 0, 0.6))',
+                color: '#ffffff', border: '1.5px solid rgba(255, 215, 0, 0.6)',
+                '&:hover': { background: 'linear-gradient(135deg, rgba(224, 36, 68, 0.9), rgba(255, 224, 102, 0.7))' },
+              }}>🔄 Reconnecter</Button>
             </Box>
           )}
 
-          {/* ✅ KPI DU HAUT : Thème Thanksgiving */}
-          <Grid container spacing={2.5} sx={{ mt: 0.5 }}>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.45), rgba(139, 69, 19, 0.35))', 
-                backdropFilter: 'blur(12px)', 
-                borderRadius: '20px', p: 2, 
-                border: '1px solid rgba(218, 165, 32, 0.4)', 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
-                minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
-              }}>
-                <Typography sx={{ fontSize: '0.75rem', color: '#DAA520', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>🦃 Total Experts</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(218, 165, 32, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalAgents}</Typography>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.45), rgba(139, 69, 19, 0.35))', 
-                backdropFilter: 'blur(12px)', 
-                borderRadius: '20px', p: 2, 
-                border: '1px solid rgba(139, 69, 19, 0.4)', 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
-                minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
-              }}>
-                <Typography sx={{ fontSize: '0.75rem', color: '#DAA520', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📞 Appels Traités</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 15px rgba(218, 165, 32, 0.6), 0 2px 4px rgba(0,0,0,0.9)' }}>{kpi.totalCallsThisWeek}</Typography>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.45), rgba(139, 69, 19, 0.35))', 
-                backdropFilter: 'blur(12px)', 
-                borderRadius: '20px', p: 2, 
-                border: `1px solid ${isInboundAHTCritical ? 'rgba(220, 20, 60, 0.8)' : 'rgba(218, 165, 32, 0.6)'}`, 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
-                minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
-              }}>
-                <Typography sx={{ fontSize: '0.75rem', color: isInboundAHTCritical ? '#DC143C' : '#DAA520', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>⏱️ Avg Inbound AHT</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isInboundAHTCritical ? 'rgba(220, 20, 60, 0.8)' : 'rgba(218, 165, 32, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgInboundAHT}</Typography>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ 
-                background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.45), rgba(139, 69, 19, 0.35))', 
-                backdropFilter: 'blur(12px)', 
-                borderRadius: '20px', p: 2, 
-                border: `1px solid ${isOutboundAHTCritical ? 'rgba(220, 20, 60, 0.8)' : 'rgba(218, 165, 32, 0.6)'}`, 
-                boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
-                minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'
-              }}>
-                <Typography sx={{ fontSize: '0.75rem', color: isOutboundAHTCritical ? '#DC143C' : '#DAA520', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>📤 Avg Outbound AHT</Typography>
-                <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 15px ${isOutboundAHTCritical ? 'rgba(220, 20, 60, 0.8)' : 'rgba(218, 165, 32, 0.6)'}, 0 2px 4px rgba(0,0,0,0.9)` }}>{kpi.avgOutboundAHT}</Typography>
-              </Box>
-            </Grid>
-          </Grid>
+          {/* === SECTION KPIs === */}
+          <Box sx={widgetBoxSx}>
+            <StatusBadge isConnected={isConnected} />
 
-          {/* ✅ KPI DU BAS : Thème Thanksgiving */}
-          <Grid container spacing={2.5} sx={{ mt: 2 }}>
-            {[
-              { title: "Appels Répondus", value: kpi.totalAnsweredCalls, icon: "✅", color: "#DAA520" },
-              { title: "Appels Manqués", value: kpi.missedCallsTotal, icon: "❌", color: "#DC143C" },
-              { title: "Total Entrants", value: kpi.totalInboundCalls, icon: "📥", color: "#8B4513" },
-              { title: "Total Sortants", value: kpi.totalOutboundCalls, icon: "📤", color: "#DAA520" },
-              { title: "Taux d'Abandon", value: kpi.abandonRate, icon: "📉", color: isAbandonRateCritical ? "#DC143C" : "#DAA520" },
-            ].map((item, i) => (
-              <Grid size={{ xs: 12, sm: 6, md: 2.4 }} key={i}>
-                <Box sx={{ 
-                  background: 'linear-gradient(135deg, rgba(62, 39, 35, 0.45), rgba(139, 69, 19, 0.35))', 
-                  backdropFilter: 'blur(12px)', 
-                  borderRadius: '20px', p: 2, 
-                  border: `1px solid ${item.color}60`, 
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.6)', 
-                  textAlign: 'center', minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'
+            <Typography sx={{
+              fontFamily: '"Cinzel Decorative", serif',
+              fontSize: '1.8rem',
+              fontWeight: 900,
+              color: '#FFD700',
+              textShadow: '0 0 15px rgba(255, 215, 0, 0.5)',
+              mb: 2,
+              pr: { xs: 0, md: 12 },
+            }}>
+              🎄 PERFORMANCES DU JOUR
+            </Typography>
+
+            <Grid container spacing={2.5} sx={{ mt: 0.5 }}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                <Box sx={{
+                  background: 'var(--widget-card-bg)',
+                  borderRadius: '16px', p: 2,
+                  border: '1px solid var(--widget-border-soft)',
+                  minHeight: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center',
                 }}>
-                  <Typography sx={{ fontSize: '1.5rem', mb: 0.5 }}>{item.icon}</Typography>
-                  <Typography sx={{ fontSize: '0.75rem', color: item.color, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    {item.title}
-                  </Typography>
-                  <Typography sx={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', mt: 0.5, textShadow: '0 0 15px rgba(255, 255, 255, 0.3), 0 2px 4px rgba(0,0,0,0.9)' }}>
-                    {item.value}
-                  </Typography>
+                  <Typography sx={{ fontSize: '0.7rem', color: '#FFD700', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>🦉 Total Techs</Typography>
+                  <Typography sx={{ fontSize: '2.2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 10px rgba(255, 215, 0, 0.4)' }}>{kpi.totalAgents}</Typography>
                 </Box>
               </Grid>
-            ))}
-          </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                <Box sx={{
+                  background: 'var(--widget-card-bg)',
+                  borderRadius: '16px', p: 2,
+                  border: '1px solid var(--widget-border-soft)',
+                  minHeight: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center',
+                }}>
+                  <Typography sx={{ fontSize: '0.7rem', color: '#FFD700', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>📞 Appels Traités</Typography>
+                  <Typography sx={{ fontSize: '2.2rem', fontWeight: 800, color: '#ffffff', textShadow: '0 0 10px rgba(255, 215, 0, 0.4)' }}>{kpi.totalCallsThisWeek}</Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                <Box sx={{
+                  background: 'var(--widget-card-bg)',
+                  borderRadius: '16px', p: 2,
+                  border: `1px solid ${isInboundAHTCritical ? 'rgba(220, 20, 60, 0.6)' : 'var(--widget-border-soft)'}`,
+                  minHeight: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center',
+                }}>
+                  <Typography sx={{ fontSize: '0.7rem', color: isInboundAHTCritical ? '#DC143C' : '#FFD700', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>⏱️ Avg Inbound AHT</Typography>
+                  <Typography sx={{ fontSize: '2.2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 10px ${isInboundAHTCritical ? 'rgba(220, 20, 60, 0.6)' : 'rgba(255, 215, 0, 0.4)'}` }}>{kpi.avgInboundAHT}</Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                <Box sx={{
+                  background: 'var(--widget-card-bg)',
+                  borderRadius: '16px', p: 2,
+                  border: `1px solid ${isOutboundAHTCritical ? 'rgba(220, 20, 60, 0.6)' : 'var(--widget-border-soft)'}`,
+                  minHeight: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center',
+                }}>
+                  <Typography sx={{ fontSize: '0.7rem', color: isOutboundAHTCritical ? '#DC143C' : '#FFD700', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>📤 Avg Outbound AHT</Typography>
+                  <Typography sx={{ fontSize: '2.2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 10px ${isOutboundAHTCritical ? 'rgba(220, 20, 60, 0.6)' : 'rgba(255, 215, 0, 0.4)'}` }}>{kpi.avgOutboundAHT}</Typography>
+                </Box>
+              </Grid>
+            </Grid>
 
-          <Box mt={4} sx={{ background: 'transparent', p: 0, minHeight: '400px' }}>
+            <Grid container spacing={2.5} sx={{ mt: 2 }}>
+              {[
+                { title: "Appels Répondus", value: kpi.totalAnsweredCalls, icon: "✅", color: "#FFD700" },
+                { title: "Appels Transférés", value: kpi.missedCallsTotal, icon: "❌", color: "#DC143C" },
+                { title: "Total Entrants", value: kpi.totalInboundCalls, icon: "📥", color: "#37b36a" },
+                { title: "Total Sortants", value: kpi.totalOutboundCalls, icon: "📤", color: "#FFD700" },
+                { title: "Taux d'Abandon", value: kpi.abandonRate, icon: "📉", color: isAbandonRateCritical ? "#DC143C" : "#FFD700" },
+              ].map((item, i) => (
+                <Grid size={{ xs: 12, sm: 6, md: 2.4 }} key={i}>
+                  <Box sx={{
+                    background: 'var(--widget-card-bg)',
+                    borderRadius: '16px', p: 2,
+                    border: `1px solid ${item.color}50`,
+                    minHeight: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center',
+                  }}>
+                    <Typography sx={{ fontSize: '1.5rem', mb: 0.5 }}>{item.icon}</Typography>
+                    <Typography sx={{ fontSize: '0.7rem', color: item.color, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>
+                      {item.title}
+                    </Typography>
+                    <Typography sx={{ fontSize: '2.2rem', fontWeight: 800, color: '#ffffff', textShadow: `0 0 10px ${item.color}60` }}>
+                      {item.value}
+                    </Typography>
+                  </Box>
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+
+          {/* === VOLUME D'APPELS === */}
+          <Box sx={bareWidgetSx}>
             <CallVolumeChart callVolumes={callVolumes} wsConnected={isConnected} halfHourSlots={halfHourSlots} />
           </Box>
 
-          <Box mt={4} pb={4} sx={{ width: '100%' }}>
-            <Grid container spacing={4} direction="column">
-              <Grid size={{ xs: 12 }}>
-                <AgentTable employees={employees.map((emp) => ({ ...emp, avgInboundAHT: formatSecondsToMMSS(emp.inbound > 0 ? Math.floor(emp.inboundHandlingTimeSec / emp.inbound) : 0), avgOutboundAHT: formatSecondsToMMSS(emp.outbound > 0 ? Math.floor(emp.outboundHandlingTimeSec / emp.outbound) : 0) }))} isLoading={!isConnected && employees.length === 0} isConnected={isConnected} lastUpdate={lastUpdate} />
-              </Grid>
-              
-              <Grid size={{ xs: 12 }}>
-                <Box position="relative" sx={{ background: 'transparent', p: 0 }}>
-                  <SLABarchart slaData={slaDataForChart} wsConnected={isConnected} />
-                  {!audioUnlocked && (
-                    <Box sx={{ position: 'absolute', bottom: 24, right: 24, zIndex: 20 }}>
-                      <Button variant="contained" onClick={unlockAudio} sx={{ background: 'linear-gradient(135deg, rgba(139, 69, 19, 0.9), rgba(218, 165, 32, 0.8))', color: '#1a0a05', fontWeight: 700, borderRadius: '12px', border: '1.5px solid rgba(218, 165, 32, 0.6)', boxShadow: '0 4px 20px rgba(218, 165, 32, 0.4)', '&:hover': { transform: 'translateY(-3px) scale(1.05)' } }}>🦃 Activer les Ambiances Sonores</Button>
-                    </Box>
-                  )}
-                </Box>
-              </Grid>
-            </Grid>
+          {/* === EXPERTS À L'ŒUVRE === */}
+          <Box sx={bareWidgetSx}>
+            <AgentTable
+              employees={employees.map((emp) => ({
+                ...emp,
+                avgInboundAHT: formatSecondsToMMSS(emp.inbound > 0 ? Math.floor(emp.inboundHandlingTimeSec / emp.inbound) : 0),
+                avgOutboundAHT: formatSecondsToMMSS(emp.outbound > 0 ? Math.floor(emp.outboundHandlingTimeSec / emp.outbound) : 0),
+              }))}
+              isLoading={!isConnected && employees.length === 0}
+              isConnected={isConnected}
+              lastUpdate={lastUpdate}
+            />
+          </Box>
+
+          {/* === SLA HEBDOMADAIRE === */}
+          <Box pb={4} sx={bareWidgetSx}>
+            <SLABarchart slaData={slaDataForChart} wsConnected={isConnected} />
           </Box>
         </Box>
       </Box>
-      
+
       <style>{`
+        /* 🎨 VARIABLES CSS GLOBALES — source unique de vérité pour tous les widgets */
+        :root {
+          --widget-bg: rgba(11, 30, 54, 0.65);
+          --widget-bg-alt: rgba(15, 81, 50, 0.18);
+          --widget-card-bg: rgba(6, 13, 24, 0.5);
+          --widget-border: rgba(255, 215, 0, 0.5);
+          --widget-border-soft: rgba(255, 215, 0, 0.3);
+          --widget-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 🛡️ FILET DE SÉCURITÉ : uniformise automatiquement les cadres internes
+           des composants enfants (CallVolumeChart, AgentTable, SLABarchart) */
+        .glass-panel,
+        .MuiPaper-root,
+        .MuiCard-root,
+        [class*="glass"],
+        [class*="frosted"] {
+          background: var(--widget-bg) !important;
+          border: 1px solid var(--widget-border) !important;
+          border-top: 2px solid #FFD700 !important;
+          box-shadow: var(--widget-shadow) !important;
+          backdrop-filter: blur(20px) !important;
+          -webkit-backdrop-filter: blur(20px) !important;
+        }
+
+        /* Lignes du tableau / cards internes */
+        .MuiTableRow-root,
+        .MuiTableCell-root,
+        [class*="row"],
+        [class*="cell"] {
+          background: var(--widget-card-bg) !important;
+        }
+
+        body {
+          background-color: #060d18 !important;
+          background-image: url('${process.env.PUBLIC_URL}/images/noel-owl-bg.jpg') !important;
+          background-size: cover !important;
+          background-position: center center !important;
+          background-repeat: no-repeat !important;
+          background-attachment: fixed !important;
+        }
         html, body { overflow: hidden; height: 100%; -ms-overflow-style: none; scrollbar-width: none; }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         .dashboard-scroll { scrollbar-width: none; -ms-overflow-style: none; }
         .dashboard-scroll::-webkit-scrollbar { display: none; }
-        .anaveo-particle { pointer-events: none; z-index: 3; }
-        @keyframes alert-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(218, 165, 32, 0.5); } 50% { box-shadow: 0 0 0 15px rgba(218, 165, 32, 0); } }
-        
-        /* Particules Thanksgiving */
-        .particle-pumpkin { background: radial-gradient(circle at 30% 30%, #FF8C00, #D2691E); box-shadow: 0 0 15px #FF8C00, 0 0 30px #D2691E; }
-        .particle-gold { background: radial-gradient(circle at 30% 30%, #FFF8DC, #DAA520); box-shadow: 0 0 15px #DAA520, 0 0 30px #FFD700; }
-        .particle-leaf { background: radial-gradient(circle at 30% 30%, #DC143C, #8B0000); box-shadow: 0 0 15px #DC143C, 0 0 30px #8B0000; }
-        
-        @keyframes float-festive { 0% { transform: translateY(100vh) scale(0.5); opacity: 0; } 10% { opacity: 0.7; } 50% { transform: translateY(50vh) scale(1.2) translateX(10px); opacity: 0.5; } 100% { transform: translateY(-10vh) scale(0.8) translateX(-10px); opacity: 0; } }
+        @keyframes alert-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5); } 50% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); } }
+        @keyframes pulse-status { 0%, 100% { box-shadow: 0 0 0 0 rgba(55, 179, 106, 0.5); } 50% { box-shadow: 0 0 0 6px rgba(55, 179, 106, 0); } }
+
+        @keyframes snow-layer-fall {
+          0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+          8%   { opacity: 1; }
+          92%  { opacity: 1; }
+          100% { transform: translate3d(var(--sway, 40px), 112vh, 0) rotate(360deg); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .snow-layer-fall { animation: none !important; }
+        }
       `}</style>
     </>
   );
