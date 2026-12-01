@@ -1055,15 +1055,7 @@ const App = () => {
           -webkit-backdrop-filter: blur(20px) !important;
         }
 
-        /* Lignes du tableau / cards internes */
-        .MuiTableRow-root,
-        .MuiTableCell-root,
-        [class*="row"],
-        [class*="cell"] {
-          background: var(--widget-card-bg) !important;
-        }
-
-        body {
+            body {
           background-color: #060d18 !important;
           background-image: url('${process.env.PUBLIC_URL}/images/noel-owl-bg.jpg') !important;
           background-size: cover !important;
