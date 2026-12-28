@@ -4,33 +4,40 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/images/favicon-anaveo.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="description" content="Tableau de bord du Service Center ANAVEO – Édition Spéciale Noël. La magie féérique au service de vos données..." />
-  <meta name="theme-color" content="#C41E3A" />
-  <title>🦉❄️ Joyeux Noël - Service Center ANAVEO 🎄</title>
+  <meta name="description" content="Tableau de bord du Service Center ANAVEO – Édition Spéciale Nouvel An. Le hibou en habit de fête au service de vos données..." />
+  <meta name="theme-color" content="#05070D" />
+  <title>🦉🥂 Bonne Année - Service Center ANAVEO 🎆</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --accent-xmas-red: #C41E3A;
-      --accent-holly-green: #0F5132;
+      /* 🎆 Palette Nouvel An — nuit / or / champagne (réf. image hibou top hat) */
       --accent-gold: #FFD700;
       --accent-gold-warm: #E6B422;
-      --accent-ice: #9AD1FF;
+      --accent-bronze: #D4AF37;
+      --accent-champagne: #F7E7CE;
+      --accent-spark: #FFF3B0;
+      --accent-midnight: #0A0F1E;
+      --accent-dark: #05070D;
+
+      /* ♻️ Alias compat — anciens noms Noël remappés sur la nouvelle palette */
+      --accent-xmas-red: var(--accent-bronze);
+      --accent-holly-green: var(--accent-gold-warm);
+      --accent-ice: var(--accent-champagne);
       --accent-snow: #FFFFFF;
-      --accent-night: #0B1E36;
-      --accent-dark: #060d18;
+      --accent-night: var(--accent-midnight);
 
       --text-primary: #ffffff;
-      --text-secondary: #dff1ff;
-      --text-muted: #9fc3e0;
+      --text-secondary: #f3e9d2;
+      --text-muted: #c9b98a;
 
-      --glass-bg: linear-gradient(135deg, rgba(15, 81, 50, 0.05), rgba(11, 30, 54, 0.22));
+      --glass-bg: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(10, 15, 30, 0.30));
       --glass-border: rgba(255, 215, 0, 0.35);
       --glass-border-hover: rgba(255, 215, 0, 0.7);
-      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(154, 209, 255, 0.06);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(247, 231, 206, 0.05);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,7 +54,7 @@
 
     body {
       position: relative;
-      background-image: url('/images/noel-owl-bg.jpg');
+      background-image: url('/images/nouvel-an-owl-bg.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
@@ -61,7 +68,7 @@
       background: radial-gradient(
         ellipse at center,
         transparent 45%,
-        rgba(6, 13, 24, 0.62) 100%
+        rgba(5, 7, 13, 0.66) 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -71,45 +78,53 @@
       content: '';
       position: fixed;
       left: 0; right: 0;
-      top: 0;
-      height: 60px;
+      bottom: 0;
+      height: 170px;
       background:
-        radial-gradient(ellipse at 20% 0%, rgba(255,255,255,0.25), transparent 60%),
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.18), transparent 70%),
-        radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.25), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 40%, transparent 100%);
-      filter: blur(3px);
+        radial-gradient(circle 42px at 10% 65%, rgba(255, 200, 80, .30), transparent 70%),
+        radial-gradient(circle 30px at 24% 45%, rgba(255, 215, 0, .22), transparent 70%),
+        radial-gradient(circle 50px at 40% 70%, rgba(255, 190, 60, .26), transparent 70%),
+        radial-gradient(circle 26px at 55% 50%, rgba(247, 231, 206, .25), transparent 70%),
+        radial-gradient(circle 44px at 70% 68%, rgba(255, 200, 80, .28), transparent 70%),
+        radial-gradient(circle 32px at 86% 48%, rgba(255, 215, 0, .22), transparent 70%),
+        linear-gradient(0deg, rgba(255, 180, 60, 0.10) 0%, transparent 100%);
+      filter: blur(7px);
       pointer-events: none;
       z-index: 2;
-      animation: frost-breathe 8s ease-in-out infinite alternate;
+      animation: bokeh-glow 6s ease-in-out infinite alternate;
     }
 
-    @keyframes frost-breathe {
-      0%   { opacity: 0.6; }
-      100% { opacity: 1; }
+    @keyframes bokeh-glow {
+      0%   { opacity: 0.5; }
+      100% { opacity: 0.95; }
     }
 
     .garland {
       position: fixed; top: 0; left: 0; right: 0; height: 16px;
       z-index: 6; pointer-events: none;
       background:
-        radial-gradient(circle at 14px 10px, #ff5555 3px, transparent 4px),
-        radial-gradient(circle at 42px 10px, #ffd700 3px, transparent 4px),
-        radial-gradient(circle at 70px 10px, #55ff99 3px, transparent 4px),
-        radial-gradient(circle at 98px 10px, #9ad1ff 3px, transparent 4px),
-        linear-gradient(180deg, transparent 6px, rgba(20,20,20,.6) 6px, rgba(20,20,20,.6) 7px, transparent 7px);
+        radial-gradient(circle at 14px 10px, #ffd700 3px, transparent 4px),
+        radial-gradient(circle at 42px 10px, #f7e7ce 3px, transparent 4px),
+        radial-gradient(circle at 70px 10px, #e6b422 3px, transparent 4px),
+        radial-gradient(circle at 98px 10px, #fff3b0 3px, transparent 4px),
+        linear-gradient(180deg, transparent 6px, rgba(15,15,15,.6) 6px, rgba(15,15,15,.6) 7px, transparent 7px);
       background-size: 112px 16px, 112px 16px, 112px 16px, 112px 16px, 100% 100%;
       background-repeat: repeat-x;
       filter: drop-shadow(0 0 6px rgba(255,215,0,.5));
       animation: garland-twinkle 2.4s ease-in-out infinite alternate;
     }
     @keyframes garland-twinkle {
-      0%   { opacity: .55; filter: drop-shadow(0 0 4px rgba(255,85,85,.5)); }
-      50%  { opacity: 1;   filter: drop-shadow(0 0 10px rgba(255,215,0,.7)); }
-      100% { opacity: .6;  filter: drop-shadow(0 0 6px rgba(154,209,255,.6)); }
+      0%   { opacity: .55; filter: drop-shadow(0 0 4px rgba(230,180,34,.5)); }
+      50%  { opacity: 1;   filter: drop-shadow(0 0 10px rgba(255,215,0,.75)); }
+      100% { opacity: .6;  filter: drop-shadow(0 0 6px rgba(247,231,206,.6)); }
     }
 
-    #particles-container, #snow-svg-container, #big-snow-container {
+    #fireworks-canvas {
+      position: fixed; inset: 0;
+      z-index: 3; pointer-events: none;
+    }
+
+    #particles-container, #streamer-container, #big-confetti-container {
       animation: wind-gust 18s ease-in-out infinite;
     }
     @keyframes wind-gust {
@@ -118,57 +133,61 @@
       96% { transform: translateX(-8px); }
     }
 
-    .snowflake {
-      position: fixed; top: -5vh; color: #fff;
-      pointer-events: none; z-index: 4;
-      text-shadow: 0 0 8px rgba(154,209,255,.9), 0 0 16px rgba(255,255,255,.5);
-      animation: snowfall linear infinite;
-      will-change: transform, opacity;
-    }
-    .snowflake-big {
-      position: fixed; top: -8vh; color: #fff;
-      pointer-events: none; z-index: 3;
-      text-shadow: 0 0 20px rgba(255,255,255,.9), 0 0 40px rgba(154,209,255,.5);
-      animation: snowfall-big linear infinite;
-      will-change: transform, opacity;
-      filter: blur(1px);
-      opacity: 0.65;
-    }
-    .snow-dot {
-      position: fixed; top: -2vh; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #cfe8ff 60%, transparent);
-      box-shadow: 0 0 10px rgba(207,232,255,.8);
-      pointer-events: none; z-index: 4;
-      animation: snowfall linear infinite;
-    }
-    .snow-svg {
+    .confetti {
       position: fixed; top: -6vh;
       pointer-events: none; z-index: 4;
-      animation: snowfall-svg linear infinite;
+      border-radius: 2px;
+      box-shadow: 0 0 6px rgba(255,215,0,.45);
+      animation: confetti-fall linear infinite;
       will-change: transform, opacity;
-      filter: drop-shadow(0 0 6px rgba(255,255,255,.8));
+    }
+    .confetti-big {
+      position: fixed; top: -8vh;
+      pointer-events: none; z-index: 3;
+      border-radius: 3px;
+      box-shadow: 0 0 14px rgba(255,215,0,.5);
+      animation: confetti-fall linear infinite;
+      will-change: transform, opacity;
+      filter: blur(1px);
+      opacity: 0.6;
+    }
+    @keyframes confetti-fall {
+      0%   { transform: translate3d(0, -6vh, 0) rotateZ(0deg) rotateY(0deg); opacity: 0; }
+      8%   { opacity: .95; }
+      50%  { transform: translate3d(var(--sway, 40px), 55vh, 0) rotateZ(180deg) rotateY(180deg); }
+      92%  { opacity: .9; }
+      100% { transform: translate3d(calc(var(--sway, 40px) * -1), 108vh, 0) rotateZ(360deg) rotateY(360deg); opacity: 0; }
     }
 
-    @keyframes snowfall {
-      0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
-      8%   { opacity: .9; }
-      50%  { transform: translate3d(var(--sway, 30px), 55vh, 0) rotate(180deg); }
-      92%  { opacity: .9; }
-      100% { transform: translate3d(calc(var(--sway, 30px) * -1), 108vh, 0) rotate(360deg); opacity: 0; }
+    .streamer {
+      position: fixed; top: -8vh;
+      pointer-events: none; z-index: 4;
+      animation: streamer-fall linear infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 6px rgba(255,215,0,.6));
     }
-    @keyframes snowfall-big {
+    @keyframes streamer-fall {
       0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
-      10%  { opacity: 0.65; }
-      50%  { transform: translate3d(var(--sway, 80px), 55vh, 0) rotate(180deg); }
-      90%  { opacity: 0.65; }
-      100% { transform: translate3d(calc(var(--sway, 80px) * -1.2), 108vh, 0) rotate(360deg); opacity: 0; }
-    }
-    @keyframes snowfall-svg {
-      0%   { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
       8%   { opacity: 0.85; }
       50%  { transform: translate3d(var(--sway, 50px), 55vh, 0) rotate(360deg); }
       92%  { opacity: 0.85; }
       100% { transform: translate3d(calc(var(--sway, 50px) * -1.3), 108vh, 0) rotate(720deg); opacity: 0; }
+    }
+
+    .bubble {
+      position: fixed; bottom: -4vh; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(247,231,206,.35) 60%, transparent);
+      border: 1px solid rgba(255,247,230,.35);
+      box-shadow: 0 0 8px rgba(247,231,206,.5);
+      pointer-events: none; z-index: 3;
+      animation: bubble-rise linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes bubble-rise {
+      0%   { transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+      10%  { opacity: .8; }
+      90%  { opacity: .65; }
+      100% { transform: translate3d(var(--sway, 20px), -112vh, 0) scale(1.15); opacity: 0; }
     }
 
     .star-twinkle {
@@ -183,9 +202,10 @@
       50%      { opacity: .9; transform: scale(1.4); }
     }
 
-    .snow-burst {
+    .gold-burst {
       position: fixed; width: 8px; height: 8px; border-radius: 50%;
-      background: #fff; box-shadow: 0 0 10px #cfe8ff;
+      background: radial-gradient(circle at 35% 35%, #fff, #ffd700 60%);
+      box-shadow: 0 0 10px #ffd700;
       pointer-events: none; z-index: 9995;
       animation: burst .9s ease-out forwards;
     }
@@ -193,47 +213,47 @@
       to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
     }
 
-    #noel-sound-toggle {
+    #newyear-sound-toggle {
       position: fixed; right: 22px; bottom: 22px; z-index: 9990;
       width: 58px; height: 58px; border-radius: 50%;
       border: 2px solid var(--glass-border);
-      background: rgba(11, 30, 54, 0.38);
+      background: rgba(10, 15, 30, 0.42);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       font-size: 1.5rem; cursor: pointer;
-      box-shadow: 0 0 25px rgba(255,215,0,.35), inset 0 0 12px rgba(255,255,255,.06);
+      box-shadow: 0 0 25px rgba(255,215,0,.35), inset 0 0 12px rgba(247,231,206,.06);
       transition: transform .3s ease, box-shadow .3s ease;
-      animation: bell-sway 3s ease-in-out infinite;
+      animation: toast-sway 3s ease-in-out infinite;
     }
-    #noel-sound-toggle:hover {
+    #newyear-sound-toggle:hover {
       transform: scale(1.12);
       box-shadow: 0 0 40px rgba(255,215,0,.6);
     }
-    @keyframes bell-sway {
-      0%, 100% { transform: rotate(-4deg); }
-      50%      { transform: rotate(4deg); }
+    @keyframes toast-sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50%      { transform: rotate(5deg); }
     }
 
     #loading-screen {
       position: fixed; inset: 0;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      background: rgba(6, 13, 24, 0.55);
+      background: rgba(5, 7, 13, 0.55);
       backdrop-filter: blur(8px);
       z-index: 9999;
       transition: opacity .8s cubic-bezier(.4,0,.2,1), visibility .8s;
     }
     .loader-container {
       text-align: center; padding: 3rem;
-      background: rgba(11, 30, 54, 0.4);
+      background: rgba(10, 15, 30, 0.45);
       backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
       border: 2px solid rgba(255, 215, 0, 0.5);
       border-radius: 24px;
-      box-shadow: 0 0 60px rgba(196, 30, 58, 0.35), 0 0 90px rgba(255,215,0,.15), inset 0 0 30px rgba(255,255,255,.05);
-      position: relative; overflow: hidden; min-width: 400px;
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.3), 0 0 90px rgba(255,215,0,.15), inset 0 0 30px rgba(247,231,206,.05);
+      position: relative; overflow: hidden; min-width: 400px; max-width: 92vw;
       animation: fadeInUp .8s ease-out;
     }
     .loader-container::after {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px;
-      background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0));
+      background: linear-gradient(180deg, rgba(255,243,176,.8), rgba(255,243,176,0));
       border-radius: 24px 24px 0 0; opacity: .7;
     }
     .loader-container::before {
@@ -255,18 +275,18 @@
       50%      { transform: translateY(-10px) rotate(3deg); }
     }
     .loader-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 3rem; font-weight: 900;
+      font-family: 'Great Vibes', 'Cinzel Decorative', cursive;
+      font-size: 4rem; font-weight: 400;
       background: linear-gradient(135deg, #FFD700, #FFF3B0, #E6B422);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      letter-spacing: 3px; margin-bottom: .5rem; position: relative; z-index: 1;
+      letter-spacing: 2px; margin-bottom: .5rem; position: relative; z-index: 1;
       filter: drop-shadow(0 0 22px rgba(255,215,0,.45));
     }
     .loader-slogan {
-      font-family: 'Rajdhani', sans-serif; font-size: 1.25rem;
-      color: var(--accent-ice); letter-spacing: 3px; margin-bottom: 1rem;
+      font-family: 'Rajdhani', sans-serif; font-size: 1.1rem;
+      color: var(--accent-champagne); letter-spacing: 3px; margin-bottom: 1rem;
       font-weight: 600; text-transform: uppercase;
-      text-shadow: 0 0 12px rgba(154,209,255,.5); position: relative; z-index: 1;
+      text-shadow: 0 0 12px rgba(247,231,206,.5); position: relative; z-index: 1;
     }
     .loader-subtitle {
       font-family: 'Inter', sans-serif; font-size: .9rem;
@@ -286,7 +306,7 @@
     }
     .progress-fill {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, #C41E3A, #FFD700, #0F5132);
+      background: linear-gradient(90deg, #D4AF37, #FFD700, #F7E7CE);
       border-radius: 6px; box-shadow: 0 0 20px var(--accent-gold);
       animation: fill-festive 2.6s cubic-bezier(.22,1,.36,1) forwards; position: relative;
     }
@@ -319,26 +339,26 @@
     }
     .glass-panel::after {
       content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: 6px;
-      background: linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+      background: linear-gradient(180deg, rgba(255,243,176,.5), transparent);
       border-radius: 0 0 8px 8px; pointer-events: none;
     }
     .glass-panel:hover {
-      background: linear-gradient(135deg, rgba(196,30,58,.09), rgba(11,30,54,.3));
+      background: linear-gradient(135deg, rgba(212,175,55,.10), rgba(10,15,30,.38));
       border-color: var(--glass-border-hover);
-      box-shadow: 0 12px 40px rgba(196,30,58,.25), 0 0 35px rgba(255,215,0,.2);
+      box-shadow: 0 12px 40px rgba(212,175,55,.25), 0 0 35px rgba(255,215,0,.2);
       transform: translateY(-4px);
     }
     .glass-panel:hover::before { left: 100%; }
 
-    .snow-cap::before {
+    .gold-cap::before, .snow-cap::before {
       content: '';
       position: absolute;
       top: -2px; left: 8%; right: 8%;
       height: 6px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+      background: linear-gradient(180deg, rgba(255,215,0,0.85) 0%, rgba(247,231,206,0.4) 50%, transparent 100%);
       border-radius: 0 0 10px 10px;
       filter: blur(0.5px);
-      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      box-shadow: 0 0 10px rgba(255,215,0,0.35);
       pointer-events: none;
       z-index: 5;
     }
@@ -347,32 +367,34 @@
     .font-tech { font-family: 'Orbitron', sans-serif; }
     .font-modern { font-family: 'Rajdhani', sans-serif; }
     .font-data { font-family: 'Inter', sans-serif; }
-    .font-festive { font-family: 'Cinzel Decorative', serif; }
+    .font-festive { font-family: 'Great Vibes', 'Cinzel Decorative', cursive; }
 
-    .text-xmas { color: var(--accent-xmas-red); }
-    .text-holly { color: #37b36a; }
     .text-gold { color: var(--accent-gold); }
-    .text-ice { color: var(--accent-ice); }
+    .text-champagne { color: var(--accent-champagne); }
+    .text-bronze { color: var(--accent-bronze); }
     .text-glow { text-shadow: 0 0 15px rgba(255,215,0,.6); }
+    .text-xmas { color: var(--accent-bronze); }
+    .text-holly { color: var(--accent-gold-warm); }
+    .text-ice { color: var(--accent-champagne); }
 
     .btn-anaveo {
-      background: linear-gradient(135deg, rgba(196,30,58,.92), rgba(255,215,0,.85));
-      color: #06101e; border: 2px solid rgba(255,215,0,.6);
+      background: linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,215,0,.88));
+      color: #0a0f1e; border: 2px solid rgba(255,215,0,.6);
       padding: .75rem 1.5rem; border-radius: 12px;
       font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: .9rem;
       cursor: pointer; transition: all .3s ease; position: relative; overflow: hidden;
       letter-spacing: 1px; text-transform: uppercase;
-      box-shadow: 0 4px 20px rgba(196,30,58,.5), 0 0 30px rgba(255,215,0,.2);
+      box-shadow: 0 4px 20px rgba(212,175,55,.5), 0 0 30px rgba(255,215,0,.2);
     }
     .btn-anaveo::before {
       content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
-      border-radius: 50%; background: rgba(255,255,255,.3);
+      border-radius: 50%; background: rgba(255,255,255,.35);
       transform: translate(-50%,-50%); transition: width .6s, height .6s;
     }
     .btn-anaveo:hover::before { width: 300px; height: 300px; }
     .btn-anaveo:hover {
       transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 8px 30px rgba(255,215,0,.6), 0 0 50px rgba(196,30,58,.4);
+      box-shadow: 0 8px 30px rgba(255,215,0,.6), 0 0 50px rgba(212,175,55,.4);
     }
 
     @keyframes fadeInUp {
@@ -383,37 +405,39 @@
 
     #root { position: relative; z-index: 10; min-height: 100vh; width: 100%; }
     ::-webkit-scrollbar { width: 12px; height: 12px; }
-    ::-webkit-scrollbar-track { background: rgba(6,13,24,.4); border-left: 1px solid rgba(255,215,0,.25); }
+    ::-webkit-scrollbar-track { background: rgba(5,7,13,.4); border-left: 1px solid rgba(255,215,0,.25); }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--accent-xmas-red), var(--accent-gold));
-      border-radius: 6px; border: 2px solid rgba(6,13,24,.5);
+      background: linear-gradient(180deg, var(--accent-bronze), var(--accent-gold));
+      border-radius: 6px; border: 2px solid rgba(5,7,13,.5);
     }
-    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #e02444, #ffe066); }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #e6c34a, #ffe066); }
 
     @media (prefers-reduced-motion: reduce) {
-      .snowflake, .snowflake-big, .snow-dot, .snow-svg, .star-twinkle, .garland,
-      #noel-sound-toggle, #particles-container,
-      #snow-svg-container, #big-snow-container, body::after { animation: none !important; }
+      .confetti, .confetti-big, .streamer, .bubble, .star-twinkle, .garland,
+      #newyear-sound-toggle, #particles-container,
+      #streamer-container, #big-confetti-container, body::after { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="garland"></div>
 
+  <canvas id="fireworks-canvas"></canvas>
   <div id="particles-container"></div>
-  <div id="snow-svg-container"></div>
-  <div id="big-snow-container"></div>
+  <div id="streamer-container"></div>
+  <div id="big-confetti-container"></div>
+  <div id="bubbles-container"></div>
   <div id="stars-container"></div>
 
-  <button id="noel-sound-toggle" title="Cloche de Noël — Son aléatoire toutes les 30 min" aria-label="Activer/désactiver les sons de Noël">🔔</button>
+  <button id="newyear-sound-toggle" title="Champagne & feux d'artifice — Son aléatoire toutes les 30 min" aria-label="Activer/désactiver les sons du Nouvel An">🥂</button>
 
   <div id="loading-screen">
     <div class="loader-container">
-      <div class="loader-icon">🦉🎅</div>
-      <div class="loader-title">Joyeux Noël</div>
-      <div class="loader-slogan">Édition Spéciale — Service Center ANAVEO</div>
-      <div class="loader-subtitle">Initialisation de la féérie... Le hibou surveille le traîneau !</div>
-      <div class="loader-countdown" id="noel-countdown">⏳ Décompte...</div>
+      <div class="loader-icon">🦉🥂</div>
+      <div class="loader-title">Bonne Année <span id="newyear-year">2027</span></div>
+      <div class="loader-slogan">Édition Spéciale Nouvel An — Service Center ANAVEO</div>
+      <div class="loader-subtitle">Initialisation du réveillon... Le hibou sort le champagne !</div>
+      <div class="loader-countdown" id="newyear-countdown">🥂 Décompte du réveillon...</div>
       <div class="progress-bar"><div class="progress-fill"></div></div>
     </div>
   </div>
@@ -421,18 +445,44 @@
   <div id="root" class="animate-in"></div>
 
   <script>
+    // ============================================================================
+    // === 🥂 DÉCOMPTE DU RÉVEILLON — 1er janvier 00:00 (année dynamique) ===
+    // ============================================================================
     (function () {
-      const el = document.getElementById('noel-countdown');
+      const el = document.getElementById('newyear-countdown');
+      const yearEl = document.getElementById('newyear-year');
+      let celebrated = false;
+
       function tick() {
         const now = new Date();
-        let target = new Date(now.getFullYear(), 11, 25);
-        if (now > target) target = new Date(now.getFullYear() + 1, 11, 25);
+        const year = now.getFullYear();
+
+        if (now.getMonth() === 0 && now.getDate() === 1) {
+          el.textContent = `🎆 Bonne Année ${year} ! 🥂`;
+          if (yearEl) yearEl.textContent = year;
+          document.title = `🦉🥂 Bonne Année ${year} - Service Center ANAVEO 🎆`;
+          return;
+        }
+
+        const nextYear = year + 1;
+        if (yearEl) yearEl.textContent = nextYear;
+        document.title = `🦉🥂 Bonne Année ${nextYear} - Service Center ANAVEO 🎆`;
+
+        const target = new Date(nextYear, 0, 1, 0, 0, 0);
         const diff = target - now;
+
+        if (diff <= 1000 && !celebrated) {
+          celebrated = true;
+          el.textContent = `🎆 Bonne Année ${nextYear} ! 🥂`;
+          if (window.ANAVEO_NEWYEAR) window.ANAVEO_NEWYEAR.celebrate();
+          return;
+        }
+
         const j = Math.floor(diff / 86400000);
         const h = Math.floor(diff / 3600000) % 24;
         const m = Math.floor(diff / 60000) % 60;
         const s = Math.floor(diff / 1000) % 60;
-        el.textContent = `⏳ Ouverture des cadeaux dans ${j}j ${h}h ${m}min ${s}s`;
+        el.textContent = `🥂 Réveillon dans ${j}j ${h}h ${m}min ${s}s`;
       }
       tick(); setInterval(tick, 1000);
     })();
@@ -448,79 +498,183 @@
       }, 2600);
     });
 
+    // ============================================================================
+    // === 🎆 FEUX D'ARTIFICE DORÉS — canvas transparent, perf maîtrisée ===
+    // ============================================================================
+    const FIREWORKS = (() => {
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const HUES = [45, 40, 50, 35, 48];
+      const rockets = [], sparks = [];
+      let W, H;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function launch(x) {
+        if (reduced) return;
+        rockets.push({
+          x: x ?? (W * (0.1 + Math.random() * 0.8)),
+          y: H + 10,
+          vx: (Math.random() - .5) * 1.2,
+          vy: -(H * 0.011 + Math.random() * H * 0.004),
+          targetY: H * (0.12 + Math.random() * 0.3),
+          hue: HUES[(Math.random() * HUES.length) | 0]
+        });
+      }
+
+      function explode(x, y, hue, count) {
+        if (reduced || sparks.length > 1400) return;
+        const h = hue ?? HUES[(Math.random() * HUES.length) | 0];
+        const n = count || (70 + ((Math.random() * 50) | 0));
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n + Math.random() * .2;
+          const speed = 1.5 + Math.random() * 4.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * speed,
+            vy: Math.sin(ang) * speed,
+            life: 1,
+            decay: .008 + Math.random() * .012,
+            hue: h + (Math.random() * 14 - 7),
+            light: 55 + Math.random() * 30,
+            size: 1 + Math.random() * 1.8
+          });
+        }
+      }
+
+      let lastLaunch = 0, nextDelay = 1500;
+      function frame(t) {
+        requestAnimationFrame(frame);
+        if (reduced || document.hidden) return;
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+
+        if (t - lastLaunch > nextDelay && rockets.length < 4) {
+          launch();
+          lastLaunch = t;
+          nextDelay = 2200 + Math.random() * 2600;
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx; r.y += r.vy; r.vy += 0.04;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${r.hue}, 100%, 75%, .9)`;
+          ctx.fill();
+          if (r.y <= r.targetY || r.vy >= -0.5) {
+            explode(r.x, r.y, r.hue);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy;
+          s.vx *= .985; s.vy = s.vy * .985 + .035;
+          s.life -= s.decay;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          const tw = .55 + Math.random() * .45;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, Math.max(0.2, s.size * s.life), 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${s.hue}, 100%, ${s.light}%, ${s.life * tw})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+
+      function celebrate(n = 8) {
+        for (let i = 0; i < n; i++) setTimeout(() => launch(), i * 260);
+      }
+
+      return { launch, explode, celebrate };
+    })();
+
+    // ============================================================================
+    // === 🎊 CONFETTIS / SERPENTINS / BULLES / ÉTINCELLES ===
+    // ============================================================================
     document.addEventListener('DOMContentLoaded', () => {
+      const COLORS = ['#FFD700', '#F7E7CE', '#E6B422', '#FFF3B0', '#D4AF37', '#FFFFFF'];
+
       const pc = document.getElementById('particles-container');
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 70; i++) {
         const f = document.createElement('div');
-        f.className = 'snowflake';
-        f.textContent = Math.random() > .5 ? '❄' : '❅';
+        f.className = 'confetti';
+        const w = 5 + Math.random() * 6;
+        const isRound = i % 4 === 0;
+        f.style.width = w + 'px';
+        f.style.height = (isRound ? w : 8 + Math.random() * 10) + 'px';
+        if (isRound) f.style.borderRadius = '50%';
+        f.style.background = COLORS[(Math.random() * COLORS.length) | 0];
         f.style.left = Math.random() * 100 + '%';
-        f.style.fontSize = (8 + Math.random() * 16) + 'px';
         f.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px');
-        f.style.animationDuration = (9 + Math.random() * 14) + 's';
+        f.style.animationDuration = (8 + Math.random() * 12) + 's';
         f.style.animationDelay = (Math.random() * 12) + 's';
         pc.appendChild(f);
       }
-      for (let i = 0; i < 35; i++) {
-        const d = document.createElement('div');
-        d.className = 'snow-dot';
-        const s = 3 + Math.random() * 6;
-        d.style.width = s + 'px'; d.style.height = s + 'px';
-        d.style.left = Math.random() * 100 + '%';
-        d.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
-        d.style.animationDuration = (12 + Math.random() * 16) + 's';
-        d.style.animationDelay = (Math.random() * 14) + 's';
-        pc.appendChild(d);
-      }
 
-      const big = document.getElementById('big-snow-container');
+      const big = document.getElementById('big-confetti-container');
       for (let i = 0; i < 12; i++) {
         const b = document.createElement('div');
-        b.className = 'snowflake-big';
-        b.textContent = '❄';
+        b.className = 'confetti-big';
+        b.style.width = (12 + Math.random() * 10) + 'px';
+        b.style.height = (18 + Math.random() * 14) + 'px';
+        b.style.background = COLORS[(Math.random() * COLORS.length) | 0];
         b.style.left = Math.random() * 100 + '%';
-        b.style.fontSize = (22 + Math.random() * 16) + 'px';
         b.style.setProperty('--sway', (Math.random() * 180 - 90) + 'px');
-        b.style.animationDuration = (20 + Math.random() * 14) + 's';
+        b.style.animationDuration = (18 + Math.random() * 14) + 's';
         b.style.animationDelay = (Math.random() * 18) + 's';
         big.appendChild(b);
       }
 
-      const svgContainer = document.getElementById('snow-svg-container');
-      const snowflakeSVG = (size, hue) => {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" style="overflow: visible;">
-          <g stroke="hsl(${hue}, 80%, 92%)" stroke-width="2.5" stroke-linecap="round" fill="none" filter="drop-shadow(0 0 4px hsl(${hue}, 80%, 85%))">
-            <line x1="50" y1="8"  x2="50" y2="92"/>
-            <line x1="8"  y1="50" x2="92" y2="50"/>
-            <line x1="20" y1="20" x2="80" y2="80"/>
-            <line x1="80" y1="20" x2="20" y2="80"/>
-            <line x1="50" y1="25" x2="40" y2="15"/>
-            <line x1="50" y1="25" x2="60" y2="15"/>
-            <line x1="50" y1="75" x2="40" y2="85"/>
-            <line x1="50" y1="75" x2="60" y2="85"/>
-            <line x1="25" y1="50" x2="15" y2="40"/>
-            <line x1="25" y1="50" x2="15" y2="60"/>
-            <line x1="75" y1="50" x2="85" y2="40"/>
-            <line x1="75" y1="50" x2="85" y2="60"/>
-            <circle cx="50" cy="50" r="3" fill="hsl(${hue}, 80%, 95%)"/>
-          </g>
+      const streamerContainer = document.getElementById('streamer-container');
+      const streamerSVG = (size, hue) => {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 110" width="${size}" height="${size * 2.6}" style="overflow: visible;">
+          <path d="M20 4 C 38 14, 2 26, 20 38 C 38 50, 2 62, 20 74 C 38 86, 2 98, 20 106"
+            fill="none" stroke="hsl(${hue}, 90%, 62%)" stroke-width="4" stroke-linecap="round"
+            filter="drop-shadow(0 0 5px hsl(${hue}, 95%, 70%))"/>
         </svg>`;
       };
-      for (let i = 0; i < 25; i++) {
+      for (let i = 0; i < 14; i++) {
         const wrap = document.createElement('div');
-        wrap.className = 'snow-svg';
-        const size = 14 + Math.random() * 22;
-        const hue = [200, 210, 45, 180][Math.floor(Math.random() * 4)];
-        wrap.innerHTML = snowflakeSVG(size, hue);
+        wrap.className = 'streamer';
+        const size = 12 + Math.random() * 14;
+        const hue = [45, 48, 40, 52][(Math.random() * 4) | 0];
+        wrap.innerHTML = streamerSVG(size, hue);
         wrap.style.left = Math.random() * 100 + '%';
         wrap.style.setProperty('--sway', (Math.random() * 140 - 70) + 'px');
-        wrap.style.animationDuration = (14 + Math.random() * 18) + 's';
+        wrap.style.animationDuration = (16 + Math.random() * 16) + 's';
         wrap.style.animationDelay = (Math.random() * 16) + 's';
-        svgContainer.appendChild(wrap);
+        streamerContainer.appendChild(wrap);
+      }
+
+      const bubbles = document.getElementById('bubbles-container');
+      for (let i = 0; i < 26; i++) {
+        const bu = document.createElement('div');
+        bu.className = 'bubble';
+        const s = 4 + Math.random() * 9;
+        bu.style.width = s + 'px'; bu.style.height = s + 'px';
+        bu.style.left = Math.random() * 100 + '%';
+        bu.style.setProperty('--sway', (Math.random() * 60 - 30) + 'px');
+        bu.style.animationDuration = (9 + Math.random() * 12) + 's';
+        bu.style.animationDelay = (Math.random() * 15) + 's';
+        bubbles.appendChild(bu);
       }
 
       const sc = document.getElementById('stars-container');
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 30; i++) {
         const st = document.createElement('div');
         st.className = 'star-twinkle';
         st.style.left = Math.random() * 100 + '%';
@@ -532,11 +686,9 @@
     });
 
     // ============================================================================
-    // === 🔔 AMBIANCES SONORES — Détection auto du base path ===
+    // === 🥂 AMBIANCES SONORES — Détection auto du base path ===
     // ============================================================================
-    const ANAVEO_NOEL = (() => {
-      // 🎯 Détecte automatiquement le base path de l'app React
-      // Cherche le script principal (static/js/bundle.xxx.js) pour en déduire l'URL de base
+    const ANAVEO_NEWYEAR = (() => {
       const getBaseUrl = () => {
         try {
           const scripts = document.getElementsByTagName('script');
@@ -545,54 +697,74 @@
           );
           if (mainScript) {
             const url = new URL(mainScript.src);
-            // Retire "/static/js/..." pour garder uniquement le base path
             return url.origin + url.pathname.replace(/\/static\/js\/.*$/, '');
           }
         } catch (e) {
           console.warn('⚠️ Détection base path échouée, fallback sur origin');
         }
-        // Fallback : origine du domaine
         return window.location.origin;
       };
 
       const BASE_URL = getBaseUrl();
       console.log('🌐 Base URL détectée :', BASE_URL);
 
-      // ✅ Chemins construits dynamiquement avec le base path
       const PLAYLIST = [
-        BASE_URL + '/sounds/bells.mp3',
-        BASE_URL + '/sounds/christmas.mp3',
-        BASE_URL + '/sounds/merry.mp3'
+        BASE_URL + '/sounds/champagne.mp3',
+        BASE_URL + '/sounds/fireworks.mp3',
+        BASE_URL + '/sounds/newyear.mp3'
       ];
 
       const INTERVAL_MS = 30 * 60 * 1000;
       let muted = false, unlocked = false, timer = null, current = null;
 
+      // 🛡️ Helper défensif : clamp + try/catch pour ne jamais crasher le navigateur
+      const safeSetVolume = (audio, v) => {
+        const clamped = Math.max(0, Math.min(1, v));
+        try { audio.volume = clamped; } catch (e) { /* silencieux */ }
+        return clamped;
+      };
+
+      // 🛑 Coupe proprement le son précédent (évite le chevauchement)
+      const stopCurrent = () => {
+        if (current && !current.paused) {
+          try {
+            current.pause();
+            current.currentTime = 0;
+          } catch (e) { /* silencieux */ }
+        }
+      };
+
       function playRandom() {
         if (muted) return;
+        stopCurrent();
         const src = PLAYLIST[Math.floor(Math.random() * PLAYLIST.length)];
         console.log('🎵 Lecture tentée :', src);
         const a = new Audio(src);
         a.volume = 0;
         current = a;
 
-        // ✅ Détection d'erreur réseau (404, format invalide...)
         a.addEventListener('error', () => {
           console.warn('❌ MP3 introuvable (silence) :', src);
         });
 
         a.play().then(() => {
           console.log('✅ Lecture MP3 réussie');
+
           const fadeIn = setInterval(() => {
-            if (a.volume < 0.5) a.volume = Math.min(0.5, a.volume + 0.03);
-            else clearInterval(fadeIn);
+            const next = safeSetVolume(a, a.volume + 0.03);
+            if (next >= 0.5) clearInterval(fadeIn);
           }, 80);
+
           setTimeout(() => {
             const fadeOut = setInterval(() => {
-              a.volume -= 0.05;
-              if (a.volume <= 0) { clearInterval(fadeOut); a.pause(); }
+              const next = safeSetVolume(a, a.volume - 0.05);
+              if (next <= 0) {
+                clearInterval(fadeOut);
+                try { a.pause(); } catch (e) {}
+              }
             }, 100);
           }, 25000);
+
         }).catch((err) => {
           console.warn('⚠️ Lecture refusée par le navigateur :', err.name, err.message);
         });
@@ -608,18 +780,22 @@
       document.addEventListener('pointerdown', unlock);
       document.addEventListener('keydown', unlock);
 
-      const btn = document.getElementById('noel-sound-toggle');
+      const btn = document.getElementById('newyear-sound-toggle');
       btn.addEventListener('click', (e) => {
         unlock();
         muted = !muted;
-        btn.textContent = muted ? '🔕' : '🔔';
-        if (!muted) { playRandom(); burst(e.clientX, e.clientY); }
+        btn.textContent = muted ? '🔇' : '🥂';
+        if (!muted) {
+          playRandom();
+          burst(e.clientX, e.clientY);
+          FIREWORKS.explode(e.clientX, e.clientY, 45, 60);
+        }
       });
 
       function burst(x, y) {
         for (let i = 0; i < 12; i++) {
           const p = document.createElement('div');
-          p.className = 'snow-burst';
+          p.className = 'gold-burst';
           p.style.left = x + 'px'; p.style.top = y + 'px';
           const ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 70;
           p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
@@ -629,8 +805,16 @@
         }
       }
 
-      return { playRandom, unlock, toggle: () => btn.click() };
+      function celebrate() {
+        FIREWORKS.celebrate(10);
+        if (!muted) playRandom();
+      }
+
+      return { playRandom, unlock, celebrate, toggle: () => btn.click() };
     })();
+
+    window.ANAVEO_NEWYEAR = ANAVEO_NEWYEAR;
+    window.ANAVEO_NOEL = ANAVEO_NEWYEAR;
 
     document.addEventListener('mousemove', (e) => {
       const x = e.clientX / window.innerWidth, y = e.clientY / window.innerHeight;

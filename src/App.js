@@ -88,20 +88,40 @@ const mmssToSeconds = (mmss) => {
 };
 
 // ============================================================================
-// === ❄️ SNOW LAYER — NEIGE AU PREMIER PLAN ===
+// === 🎊 CONFETTI LAYER — CONFETTIS DORÉS + BULLES AU PREMIER PLAN ===
 // ============================================================================
-function SnowLayer() {
-  const flakes = useMemo(
+const CONFETTI_COLORS = ['#FFD700', '#F7E7CE', '#E6B422', '#FFF3B0', '#D4AF37', '#FFFFFF'];
+
+function ConfettiLayer() {
+  const pieces = useMemo(
     () =>
-      [...Array(26)].map(() => ({
+      [...Array(26)].map((_, i) => {
+        const isRound = i % 4 === 0; // pastilles champagne
+        const w = 6 + Math.random() * 8;
+        return {
+          left: Math.random() * 100,
+          w,
+          h: isRound ? w : 10 + Math.random() * 12,
+          round: isRound,
+          color: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0],
+          dur: 7 + Math.random() * 11,
+          delay: -Math.random() * 16,
+          sway: Math.random() * 140 - 70,
+          opacity: 0.4 + Math.random() * 0.5,
+          blur: Math.random() > 0.6 ? 2 : 0,
+        };
+      }),
+    []
+  );
+
+  const bubbles = useMemo(
+    () =>
+      [...Array(12)].map(() => ({
         left: Math.random() * 100,
-        size: 10 + Math.random() * 20,
-        dur: 7 + Math.random() * 11,
-        delay: -Math.random() * 16,
-        sway: Math.random() * 140 - 70,
-        char: Math.random() > 0.5 ? '❄' : '❅',
-        opacity: 0.4 + Math.random() * 0.5,
-        blur: Math.random() > 0.6 ? 2 : 0,
+        size: 4 + Math.random() * 8,
+        dur: 9 + Math.random() * 12,
+        delay: -Math.random() * 18,
+        sway: Math.random() * 60 - 30,
       })),
     []
   );
@@ -117,33 +137,55 @@ function SnowLayer() {
       }}
       aria-hidden="true"
     >
-      {flakes.map((f, i) => (
+      {pieces.map((f, i) => (
         <Box
-          key={i}
+          key={`c-${i}`}
           component="span"
+          className="confetti-piece"
           sx={{
             position: 'absolute',
             top: '-8vh',
             left: `${f.left}%`,
-            fontSize: `${f.size}px`,
-            color: '#ffffff',
+            width: `${f.w}px`,
+            height: `${f.h}px`,
+            borderRadius: f.round ? '50%' : '2px',
+            background: f.color,
+            boxShadow: '0 0 8px rgba(255, 215, 0, 0.45)',
             opacity: f.opacity,
             filter: f.blur ? `blur(${f.blur}px)` : 'none',
-            textShadow: '0 0 8px rgba(255,255,255,0.85), 0 0 16px rgba(154,209,255,0.5)',
-            animation: `snow-layer-fall ${f.dur}s linear ${f.delay}s infinite`,
+            animation: `confetti-layer-fall ${f.dur}s linear ${f.delay}s infinite`,
             '--sway': `${f.sway}px`,
             willChange: 'transform, opacity',
           }}
-        >
-          {f.char}
-        </Box>
+        />
+      ))}
+      {bubbles.map((b, i) => (
+        <Box
+          key={`b-${i}`}
+          component="span"
+          className="bubble-piece"
+          sx={{
+            position: 'absolute',
+            bottom: '-4vh',
+            left: `${b.left}%`,
+            width: `${b.size}px`,
+            height: `${b.size}px`,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(247,231,206,0.35) 60%, transparent)',
+            border: '1px solid rgba(255, 247, 230, 0.35)',
+            boxShadow: '0 0 8px rgba(247, 231, 206, 0.5)',
+            animation: `bubble-layer-rise ${b.dur}s linear ${b.delay}s infinite`,
+            '--sway': `${b.sway}px`,
+            willChange: 'transform, opacity',
+          }}
+        />
       ))}
     </Box>
   );
 }
 
 // ============================================================================
-// === 🟢 BADGE CONNECTÉ ===
+// === 🟢 BADGE CONNECTÉ (couleurs sémantiques conservées) ===
 // ============================================================================
 function StatusBadge({ isConnected }) {
   const color = isConnected ? '#37b36a' : '#DC143C';
@@ -184,7 +226,7 @@ function StatusBadge({ isConnected }) {
 }
 
 // ============================================================================
-// === 🦉 HEADER FÉERIQUE NOËL (v9.1 — variables CSS) ===
+// === 🦉 HEADER RÉVEILLON (v10.0 — or / champagne / top hat) ===
 // ============================================================================
 function FestiveHeader({ isConnected }) {
   const [time, setTime] = useState(new Date());
@@ -201,34 +243,35 @@ function FestiveHeader({ isConnected }) {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   });
 
-  const daysUntilXmas = useMemo(() => {
+  const isNewYearDay = time.getMonth() === 0 && time.getDate() === 1;
+
+  const daysUntilNewYear = useMemo(() => {
     const now = new Date();
-    const xmas = new Date(now.getFullYear(), 11, 25);
-    if (now > xmas) return 0;
-    return Math.ceil((xmas.getTime() - now.getTime()) / 86400000);
+    const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    return Math.ceil((target.getTime() - now.getTime()) / 86400000);
   }, [time]);
 
   const BAUBLES = {
-    red: {
-      body: 'radial-gradient(circle at 32% 26%, #ff9a9a 0%, #e0405a 35%, #C41E3A 62%, #8f1229 100%)',
-      glow: 'rgba(220, 20, 60, 0.55)',
-      digit: '#ffffff',
-      digitShadow: '0 0 10px rgba(255,255,255,0.7), 0 0 22px rgba(255, 120, 140, 0.8), 0 2px 5px rgba(0,0,0,0.7)',
-      label: 'rgba(255, 235, 235, 0.95)',
-    },
-    green: {
-      body: 'radial-gradient(circle at 32% 26%, #a8f0c0 0%, #4ecb7d 35%, #1f8a4c 62%, #0c5a30 100%)',
-      glow: 'rgba(55, 179, 106, 0.55)',
-      digit: '#ffffff',
-      digitShadow: '0 0 10px rgba(255,255,255,0.7), 0 0 22px rgba(140, 255, 180, 0.75), 0 2px 5px rgba(0,0,0,0.7)',
-      label: 'rgba(235, 255, 242, 0.95)',
-    },
     gold: {
       body: 'radial-gradient(circle at 32% 26%, #fff6c8 0%, #ffd75e 35%, #E6B422 62%, #9a7410 100%)',
       glow: 'rgba(255, 215, 0, 0.55)',
       digit: '#ffffff',
       digitShadow: '0 0 10px rgba(255,255,255,0.75), 0 0 22px rgba(255, 240, 180, 0.85), 0 2px 5px rgba(0,0,0,0.7)',
       label: 'rgba(255, 250, 235, 0.95)',
+    },
+    champagne: {
+      body: 'radial-gradient(circle at 32% 26%, #fffdf5 0%, #f7e7ce 35%, #d9b97a 62%, #8a6d3b 100%)',
+      glow: 'rgba(247, 231, 206, 0.55)',
+      digit: '#4a3608',
+      digitShadow: '0 0 10px rgba(255,255,255,0.8), 0 1px 3px rgba(255,255,255,0.5)',
+      label: 'rgba(74, 54, 8, 0.9)',
+    },
+    midnight: {
+      body: 'radial-gradient(circle at 32% 26%, #6a6a75 0%, #2e2e38 35%, #101018 62%, #000000 100%)',
+      glow: 'rgba(255, 215, 0, 0.45)',
+      digit: '#FFD700',
+      digitShadow: '0 0 10px rgba(255,215,0,0.8), 0 0 22px rgba(255, 215, 0, 0.5), 0 2px 5px rgba(0,0,0,0.8)',
+      label: 'rgba(247, 231, 206, 0.95)',
     },
   };
 
@@ -274,6 +317,15 @@ function FestiveHeader({ isConnected }) {
             boxShadow: `0 0 45px ${v.glow}, 0 12px 30px rgba(0,0,0,0.6), inset -8px -12px 26px rgba(0,0,0,0.35), inset 6px 8px 22px rgba(255,255,255,0.35)`,
           },
         }}>
+          {/* 🎩 Ruban doré façon haut-de-forme sur la boule noire */}
+          {variant === 'midnight' && (
+            <Box sx={{
+              position: 'absolute', top: '16%', left: 0, right: 0, height: '10%',
+              background: 'linear-gradient(90deg, rgba(212,175,55,0) 0%, rgba(255,215,0,0.75) 20%, rgba(230,180,34,0.9) 50%, rgba(255,215,0,0.75) 80%, rgba(212,175,55,0) 100%)',
+              boxShadow: '0 0 10px rgba(255, 215, 0, 0.5)',
+              pointerEvents: 'none',
+            }} />
+          )}
           <Box sx={{
             position: 'absolute', top: '10%', left: '16%',
             width: '34%', height: '22%',
@@ -285,7 +337,7 @@ function FestiveHeader({ isConnected }) {
           }} />
           <Box sx={{
             position: 'absolute', top: -2, left: '22%', right: '22%', height: 10,
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0))',
+            background: 'linear-gradient(180deg, rgba(255,243,176,0.9), rgba(255,243,176,0))',
             borderRadius: '0 0 50% 50%',
             pointerEvents: 'none',
           }} />
@@ -350,7 +402,7 @@ function FestiveHeader({ isConnected }) {
     </Box>
   );
 
-  const bulbColors = ['#C41E3A', '#FFD700', '#37b36a', '#9AD1FF'];
+  const bulbColors = ['#FFD700', '#F7E7CE', '#E6B422', '#FFF3B0'];
 
   return (
     <Box sx={{
@@ -371,36 +423,37 @@ function FestiveHeader({ isConnected }) {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1, pr: { xs: 0, md: 12 } }}>
           <Box sx={{
             fontSize: '2rem',
-            animation: 'turkey-glow 2s ease-in-out infinite',
+            animation: 'owl-glow 2s ease-in-out infinite',
             filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 0.8))',
           }}>🦉</Box>
           <Typography sx={{
-            fontFamily: '"Cinzel Decorative", serif',
-            fontSize: { xs: '1.4rem', md: '1.8rem' },
-            fontWeight: 900,
+            fontFamily: '"Great Vibes", "Cinzel Decorative", cursive',
+            fontSize: { xs: '1.9rem', md: '2.6rem' },
+            fontWeight: 400,
             color: '#FFD700',
             textShadow: '0 0 15px rgba(255, 215, 0, 0.5)',
-            lineHeight: 1.2,
+            lineHeight: 1.3,
+            letterSpacing: '1px',
           }}>
-            JOYEUX NOËL DE LA PART DE TOUT LE CENTRE DE SERVICES!
+            Bonne Année de la part de tout le Centre de Services ! 🥂
           </Typography>
         </Box>
 
         <Typography sx={{
           fontFamily: '"Rajdhani", sans-serif',
           fontSize: { xs: '0.95rem', md: '1.1rem' },
-          color: '#9AD1FF',
+          color: '#F7E7CE',
           letterSpacing: '1px',
           fontWeight: 600,
-          textShadow: '0 0 10px rgba(154, 209, 255, 0.6)',
+          textShadow: '0 0 10px rgba(247, 231, 206, 0.6)',
           mb: 2,
           display: 'flex',
           alignItems: 'center',
           gap: 0.5,
         }}>
-          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>❄️</span>
-          Sapin, hotte, vin chaud et tickets résolus : le CDS répond à vos appels tout au long des fêtes !
-          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>❄️</span>
+          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite' }}>✨</span>
+          Champagne, confettis et tickets résolus : le CDS répond à vos appels pendant le réveillon !
+          <span style={{ animation: 'tech-twinkle 2s ease-in-out infinite 1s' }}>✨</span>
         </Typography>
 
         <Box sx={{
@@ -430,12 +483,14 @@ function FestiveHeader({ isConnected }) {
           <Typography sx={{
             fontFamily: '"Orbitron", sans-serif',
             fontSize: { xs: '0.75rem', md: '0.85rem' },
-            color: '#37b36a',
+            color: '#F7E7CE',
             fontWeight: 700,
             letterSpacing: '1px',
-            textShadow: '0 0 10px rgba(55, 179, 106, 0.7)',
+            textShadow: '0 0 10px rgba(247, 231, 206, 0.7)',
           }}>
-            🎄 J-{daysUntilXmas} avant Noël
+            {isNewYearDay
+              ? `🎆 Bonne Année ${time.getFullYear()} !`
+              : `🥂 J-${daysUntilNewYear} avant le réveillon`}
           </Typography>
         </Box>
 
@@ -469,11 +524,11 @@ function FestiveHeader({ isConnected }) {
             flexWrap: 'wrap',
             mt: '2px',
           }}>
-            <Bauble value={hours} label="Heures" variant="red" swayDur={4.2} swayDelay={0} />
+            <Bauble value={hours} label="Heures" variant="gold" swayDur={4.2} swayDelay={0} />
             <BaubleColon />
-            <Bauble value={minutes} label="Minutes" variant="green" swayDur={4.8} swayDelay={0.6} />
+            <Bauble value={minutes} label="Minutes" variant="champagne" swayDur={4.8} swayDelay={0.6} />
             <BaubleColon />
-            <Bauble value={seconds} label="Secondes" variant="gold" swayDur={5.4} swayDelay={1.2} />
+            <Bauble value={seconds} label="Secondes" variant="midnight" swayDur={5.4} swayDelay={1.2} />
           </Box>
         </Box>
       </Box>
@@ -482,7 +537,7 @@ function FestiveHeader({ isConnected }) {
         @keyframes bauble-sway { 0%, 100% { transform: rotate(2.2deg); } 50% { transform: rotate(-2.2deg); } }
         @keyframes bulb-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
         @keyframes colon-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
-        @keyframes turkey-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1)); transform: scale(1.05); } }
+        @keyframes owl-glow { 0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); transform: scale(1); } 50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1)); transform: scale(1.05); } }
         @keyframes tech-twinkle { 0%, 100% { opacity: 0.5; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
       `}</style>
     </Box>
@@ -694,7 +749,7 @@ const playSound = (filename, context = '', volume = 0.8) => {
 };
 
 // ============================================================================
-// === APP — 🔊 AMBIANCES SONORES + ❄️ NEIGE + 🌲 FOND HIBOU + 🎨 VARIABLES CSS ===
+// === APP — 🔊 AMBIANCES SONORES + 🎊 CONFETTIS + 🦉 FOND HIBOU + 🎨 VARIABLES CSS ===
 // ============================================================================
 const App = () => {
   const WS_URL = 'wss://cds-on3cx.anaveo.com/cdr-ws/';
@@ -840,7 +895,7 @@ const App = () => {
     const prevTop = prevEmployees.reduce((top, a) =>
       (a.inbound + a.outbound) > (top?.inbound + top?.outbound || 0) ? a : top, null);
     if (currentTop && (!prevTop || prevTop.name !== currentTop.name)) {
-      const allowedFirstNames = new Set(['xavier', 'rana', 'romain', 'nicolas', 'julien', 'benjamin', 'malik', 'marina', 'vivien', 'kévin', 'christophe', 'gwenaëlle']);
+      const allowedFirstNames = new Set(['xavier', 'rana', 'romain', 'nicolas', 'julien', 'benjamin', 'malik', 'marina', 'carla', 'christophe', 'gwenaëlle']);
       const firstName = currentTop.name.split(' ')[0]?.toLowerCase() || '';
       const soundToPlay = allowedFirstNames.has(firstName) ? `${firstName}.mp3` : 'passage.mp3';
       playSound(soundToPlay, `Top agent : ${currentTop.name}`);
@@ -873,10 +928,10 @@ const App = () => {
 
   return (
     <>
-      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet" />
 
-      {/* ❄️ NEIGE AU PREMIER PLAN */}
-      <SnowLayer />
+      {/* 🎊 CONFETTIS + BULLES AU PREMIER PLAN */}
+      <ConfettiLayer />
 
       <Box
         className="dashboard-scroll"
@@ -905,9 +960,9 @@ const App = () => {
                 textShadow: '0 0 10px rgba(255, 215, 0, 0.8), 0 2px 6px rgba(0,0,0,0.9)',
               }}>⚠️ CONNEXION WEBSOCKET PERDUE</Typography>
               <Button size="small" variant="outlined" onClick={reconnect} sx={{
-                background: 'linear-gradient(135deg, rgba(196, 30, 58, 0.8), rgba(255, 215, 0, 0.6))',
-                color: '#ffffff', border: '1.5px solid rgba(255, 215, 0, 0.6)',
-                '&:hover': { background: 'linear-gradient(135deg, rgba(224, 36, 68, 0.9), rgba(255, 224, 102, 0.7))' },
+                background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.85), rgba(255, 215, 0, 0.65))',
+                color: '#0a0f1e', fontWeight: 700, border: '1.5px solid rgba(255, 215, 0, 0.6)',
+                '&:hover': { background: 'linear-gradient(135deg, rgba(230, 195, 74, 0.95), rgba(255, 224, 102, 0.75))' },
               }}>🔄 Reconnecter</Button>
             </Box>
           )}
@@ -925,7 +980,7 @@ const App = () => {
               mb: 2,
               pr: { xs: 0, md: 12 },
             }}>
-              🎄 PERFORMANCES DU JOUR
+              🎆 PERFORMANCES DU JOUR
             </Typography>
 
             <Grid container spacing={2.5} sx={{ mt: 0.5 }}>
@@ -1032,9 +1087,9 @@ const App = () => {
       <style>{`
         /* 🎨 VARIABLES CSS GLOBALES — source unique de vérité pour tous les widgets */
         :root {
-          --widget-bg: rgba(11, 30, 54, 0.65);
-          --widget-bg-alt: rgba(15, 81, 50, 0.18);
-          --widget-card-bg: rgba(6, 13, 24, 0.5);
+          --widget-bg: rgba(10, 15, 30, 0.65);
+          --widget-bg-alt: rgba(212, 175, 55, 0.10);
+          --widget-card-bg: rgba(5, 7, 13, 0.5);
           --widget-border: rgba(255, 215, 0, 0.5);
           --widget-border-soft: rgba(255, 215, 0, 0.3);
           --widget-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
@@ -1055,9 +1110,9 @@ const App = () => {
           -webkit-backdrop-filter: blur(20px) !important;
         }
 
-            body {
-          background-color: #060d18 !important;
-          background-image: url('${process.env.PUBLIC_URL}/images/noel-owl-bg.jpg') !important;
+        body {
+          background-color: #05070D !important;
+          background-image: url('${process.env.PUBLIC_URL}/images/nouvel-an-owl-bg.jpg') !important;
           background-size: cover !important;
           background-position: center center !important;
           background-repeat: no-repeat !important;
@@ -1070,15 +1125,21 @@ const App = () => {
         @keyframes alert-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5); } 50% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); } }
         @keyframes pulse-status { 0%, 100% { box-shadow: 0 0 0 0 rgba(55, 179, 106, 0.5); } 50% { box-shadow: 0 0 0 6px rgba(55, 179, 106, 0); } }
 
-        @keyframes snow-layer-fall {
-          0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+        @keyframes confetti-layer-fall {
+          0%   { transform: translate3d(0, -8vh, 0) rotateZ(0deg) rotateY(0deg); opacity: 0; }
           8%   { opacity: 1; }
           92%  { opacity: 1; }
-          100% { transform: translate3d(var(--sway, 40px), 112vh, 0) rotate(360deg); opacity: 0; }
+          100% { transform: translate3d(var(--sway, 40px), 112vh, 0) rotateZ(360deg) rotateY(360deg); opacity: 0; }
+        }
+        @keyframes bubble-layer-rise {
+          0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+          10%  { opacity: 0.8; }
+          90%  { opacity: 0.65; }
+          100% { transform: translate3d(var(--sway, 20px), -116vh, 0) scale(1.15); opacity: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .snow-layer-fall { animation: none !important; }
+          .confetti-piece, .bubble-piece { animation: none !important; }
         }
       `}</style>
     </>

@@ -23,7 +23,7 @@ const lunchStartIndex = 8;
 const lunchEndIndex = 11;
 
 const ultraFrostedGlassSx = {
-  backgroundColor: 'rgba(11, 30, 54, 0.2)',
+  backgroundColor: 'rgba(10, 15, 30, 0.2)',
   backdropFilter: 'blur(20px)',
   WebkitBackdropFilter: 'blur(20px)',
   borderRadius: 4,
@@ -35,11 +35,11 @@ const ultraFrostedGlassSx = {
   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
   '&::after': {
     content: '""', position: 'absolute', top: 0, left: '6%', right: '6%', height: '6px',
-    background: 'linear-gradient(180deg, rgba(255,255,255,0.55), transparent)',
+    background: 'linear-gradient(180deg, rgba(255,243,176,0.5), transparent)',
     borderRadius: '0 0 8px 8px', pointerEvents: 'none', opacity: .7, zIndex: 2,
   },
   '&:hover': {
-    backgroundColor: 'rgba(15, 45, 75, 0.28)',
+    backgroundColor: 'rgba(16, 22, 42, 0.28)',
     boxShadow: '0 12px 40px rgba(0, 0, 0, 0.5), 0 0 35px rgba(255, 215, 0, 0.18)',
     transform: 'translateY(-4px)',
     borderColor: 'rgba(255, 215, 0, 0.6)',
@@ -66,7 +66,7 @@ function CustomLabel({ dataLength }) {
         textTransform: 'uppercase',
       }}
     >
-      🎄 PAUSE DE NOËL 🎄
+      🥂 PAUSE DÉJEUNER 🥂
     </text>
   );
 }
@@ -100,7 +100,7 @@ function LegendComponent() {
         <span style={squareStyle('#FFD700')}></span> Sortants
       </div>
       <div style={itemStyle}>
-        <span style={squareStyle('#C41E3A')}></span> Transférés Absys
+        <span style={squareStyle('#DC143C')}></span> Transférés Absys
       </div>
     </Box>
   );
@@ -121,8 +121,8 @@ const renderCustomLabel = ({ x, y, width, value, dataKey }) => {
       fontWeight="bold"
       fontFamily='"Orbitron", sans-serif'
       style={{
-        animation: isAbsysCritical ? 'pulse-critical-xmas 1.5s infinite alternate' : 'none',
-        filter: isAbsysCritical ? 'drop-shadow(0 0 6px rgba(196, 30, 58, 0.8))' : 'none',
+        animation: isAbsysCritical ? 'pulse-critical-alert 1.5s infinite alternate' : 'none',
+        filter: isAbsysCritical ? 'drop-shadow(0 0 6px rgba(220, 20, 60, 0.8))' : 'none',
       }}
     >
       {value}
@@ -135,7 +135,7 @@ const CustomTooltip = ({ active, payload, label, halfHourSlots }) => {
     return (
       <Box
         sx={{
-          backgroundColor: 'rgba(11, 30, 54, 0.6)',
+          backgroundColor: 'rgba(10, 15, 30, 0.6)',
           border: '1px solid rgba(255, 215, 0, 0.4)',
           borderTop: '2px solid #FFD700',
           borderRadius: 2,
@@ -169,12 +169,12 @@ const CustomTooltip = ({ active, payload, label, halfHourSlots }) => {
           const colors = {
             CDS_IN: '#37b36a',
             CDS_OUT: '#FFD700',
-            ABSYS: '#C41E3A',
+            ABSYS: '#DC143C',
           };
           const icons = {
-            CDS_IN: '🎁',
+            CDS_IN: '📥',
             CDS_OUT: '🦉',
-            ABSYS: '🌨️',
+            ABSYS: '❌',
           };
           return (
             <Typography
@@ -234,11 +234,11 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               letterSpacing: '0.08em',
             }}
           >
-            🎄 Volume d'Appels
+            🎆 Volume d'Appels
           </Typography>
           <Box sx={{ textAlign: 'center', py: 2 }}>
             <Chip
-              label={wsConnected ? 'Le traîneau est vide pour le moment...' : 'Préparation des cadeaux en cours...'}
+              label={wsConnected ? "Les flûtes sont prêtes, en attente d'appels..." : 'Préparation du réveillon en cours...'}
               size="small"
               sx={{
                 mb: 2,
@@ -257,7 +257,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               width="100%"
               height={350}
               sx={{
-                backgroundColor: 'rgba(11, 30, 54, 0.16)',
+                backgroundColor: 'rgba(10, 15, 30, 0.16)',
                 borderRadius: 2,
               }}
             />
@@ -284,7 +284,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
         left: '-60%',
         width: '220%',
         height: '100%',
-        background: 'radial-gradient(circle at 30% 40%, rgba(15, 81, 50, 0.08), transparent 80%)',
+        background: 'radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.07), transparent 80%)',
         animation: 'festive-drift 20s linear infinite',
         pointerEvents: 'none',
         zIndex: 0,
@@ -295,7 +295,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
         right: '-70%',
         width: '240%',
         height: '60%',
-        background: 'radial-gradient(circle at 70% 30%, rgba(196, 30, 58, 0.06), transparent 85%)',
+        background: 'radial-gradient(circle at 70% 30%, rgba(247, 231, 206, 0.05), transparent 85%)',
         animation: 'festive-drift-reverse 28s linear infinite',
         pointerEvents: 'none',
         zIndex: 0,
@@ -325,23 +325,23 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               letterSpacing: '0.08em',
             }}
           >
-            🎄 Volume d'Appels
+            🎆 Volume d'Appels
           </Typography>
           <Chip
-            label={wsConnected ? '🎄 Connecté' : '⛄ Déconnecté'}
+            label={wsConnected ? '🎆 Connecté' : '🥂 Déconnecté'}
             size="small"
             sx={{
               fontSize: 12,
               background: wsConnected
                 ? 'rgba(55, 179, 106, 0.08)'
-                : 'rgba(154, 209, 255, 0.08)',
+                : 'rgba(247, 231, 206, 0.08)',
               backdropFilter: 'blur(6px)',
-              color: wsConnected ? '#37b36a' : '#9AD1FF',
+              color: wsConnected ? '#37b36a' : '#F7E7CE',
               fontWeight: 700,
               fontFamily: '"Rajdhani", sans-serif',
               letterSpacing: '1px',
-              animation: wsConnected ? 'pulse-status-gold 2s infinite' : 'none',
-              border: `1px solid ${wsConnected ? 'rgba(55, 179, 106, 0.45)' : 'rgba(154, 209, 255, 0.4)'}`,
+              animation: wsConnected ? 'pulse-status-connected 2s infinite' : 'none',
+              border: `1px solid ${wsConnected ? 'rgba(55, 179, 106, 0.45)' : 'rgba(247, 231, 206, 0.4)'}`,
             }}
           />
         </Box>
@@ -436,7 +436,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
               <Bar
                 dataKey="ABSYS"
                 name="Appels perdus"
-                fill="#C41E3A"
+                fill="#DC143C"
                 fillOpacity={0.9}
                 label={renderCustomLabel}
                 radius={[4, 4, 0, 0]}
@@ -461,7 +461,7 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
             100% { transform: scale(1.03); box-shadow: 0 0 22px rgba(255, 215, 0, 0.45); }
           }
 
-          @keyframes pulse-status-gold {
+          @keyframes pulse-status-connected {
             0%, 100% { box-shadow: 0 0 0 0 rgba(55, 179, 106, 0.5); }
             50% { box-shadow: 0 0 0 8px rgba(55, 179, 106, 0); }
           }
@@ -478,9 +478,9 @@ function CallVolumeChart({ callVolumes = [], wsConnected = false, halfHourSlots 
             100% { transform: translateX(0) translateY(0); }
           }
 
-          @keyframes pulse-critical-xmas {
-            0% { transform: scale(1); box-shadow: 0 0 8px rgba(196, 30, 58, 0.4); opacity: 1; }
-            100% { transform: scale(1.05); box-shadow: 0 0 18px rgba(196, 30, 58, 0.75); opacity: 0.85; }
+          @keyframes pulse-critical-alert {
+            0% { transform: scale(1); box-shadow: 0 0 8px rgba(220, 20, 60, 0.4); opacity: 1; }
+            100% { transform: scale(1.05); box-shadow: 0 0 18px rgba(220, 20, 60, 0.75); opacity: 0.85; }
           }
         `}
       </style>
